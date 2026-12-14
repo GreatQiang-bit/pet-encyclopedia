@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>哈士奇软萌图鉴 · Siberian Husky</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+/* ===== 基础与主题 ===== */
+:root{
+  --pink:#9fc4e0; --pink-deep:#5b8cb4; --cream:#f6fafd; --milk:#fffdf9;
+  --lav:#c9d6e4; --lav-deep:#8296ac; --blue:#8fb4d8; --blue-deep:#3f6b96;
+  --ink:#36434f; --ink-soft:#78889a; --card:#ffffff;
+  --shadow:0 10px 30px rgba(205,150,180,.18);
+  --radius:26px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  color:var(--ink); background:var(--cream); overflow-x:hidden; line-height:1.8;
+}
+h1,h2,h3,.cute{font-family:"ZCOOL KuaiLe","Noto Sans SC","Microsoft YaHei",sans-serif;font-weight:400}
+img{display:block;max-width:100%}
+::selection{background:var(--pink);color:#fff}
+
+/* ===== 漂浮装饰 ===== */
+.floaties{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.floaties span{position:absolute;font-size:26px;opacity:.16;animation:drift 14s ease-in-out infinite}
+@keyframes drift{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-34px) rotate(10deg)}}
+
+/* ===== 顶部导航（sticky）===== */
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,253,249,.9);backdrop-filter:blur(10px);
+  border-bottom:2px dashed var(--pink);
+}
+.nav{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:10px 18px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;font-size:20px;color:var(--pink-deep)}
+.logo .cat{font-size:26px;animation:wiggle 3s ease-in-out infinite;display:inline-block}
+@keyframes wiggle{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+.nav nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.nav nav a{
+  text-decoration:none;color:var(--ink-soft);font-size:14px;padding:6px 12px;border-radius:999px;
+  transition:.25s;display:flex;align-items:center;
+}
+.nav nav a:hover{background:#ffe9ef;color:var(--pink-deep)}
+.nav nav a.on{background:var(--pink-deep);color:#fff}
+#progress{height:4px;background:linear-gradient(90deg,var(--pink),var(--lav),var(--blue));width:0%;transition:width .15s;border-radius:0 4px 4px 0}
+
+/* ===== 通用区块 ===== */
+main{position:relative;z-index:1}
+section{max-width:1080px;margin:0 auto;padding:88px 20px 40px}
+.sec-head{text-align:center;margin-bottom:38px}
+.sec-tag{
+  display:inline-flex;align-items:center;gap:6px;background:#fff;border:2px solid var(--pink);
+  color:var(--pink-deep);border-radius:999px;padding:4px 16px;font-size:14px;margin-bottom:12px;
+}
+.sec-head h2{font-size:clamp(26px,4vw,38px);color:var(--ink)}
+.sec-head p{color:var(--ink-soft);font-size:15px;margin-top:8px}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+
+/* 滚动显现动画 */
+.reveal{opacity:0;transform:translateY(46px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.3,1)}
+.reveal.show{opacity:1;transform:none}
+.reveal.d1{transition-delay:.12s}.reveal.d2{transition-delay:.24s}.reveal.d3{transition-delay:.36s}
+
+/* 图片框 */
+.ph{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);position:relative;cursor:pointer}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.ph:hover img{transform:scale(1.05)}
+.ph .badge{
+  position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.92);
+  border-radius:999px;padding:4px 14px;font-size:13px;color:var(--pink-deep);
+  display:flex;align-items:center;gap:5px;
+}
+
+/* ===== Hero ===== */
+#hero{
+  min-height:92vh;display:flex;align-items:center;justify-content:center;gap:48px;
+  max-width:1080px;margin:0 auto;padding:60px 20px;flex-wrap:wrap;
+}
+.hero-txt{flex:1 1 340px;max-width:520px}
+.hero-txt .hi{font-size:18px;color:var(--lav-deep);letter-spacing:2px}
+.hero-txt h1{font-size:clamp(40px,7vw,68px);line-height:1.25;margin:10px 0 16px}
+.hero-txt h1 em{font-style:normal;color:var(--pink-deep);position:relative}
+.hero-txt p{color:var(--ink-soft);font-size:16px}
+.hero-chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.hero-chips span{
+  background:#fff;border-radius:999px;padding:7px 16px;font-size:14px;box-shadow:var(--shadow);
+  display:inline-flex;align-items:center;gap:6px;
+}
+.hero-ph{flex:0 1 360px;position:relative}
+.hero-ph .ph{border-radius:46% 46% 40px 40px;border:6px solid #fff;aspect-ratio:3/4}
+.ear{position:absolute;top:-24px;width:64px;height:64px;background:#fff;border-radius:12px;transform:rotate(45deg);box-shadow:var(--shadow);z-index:-1}
+.ear.l{left:36px}.ear.r{right:36px}
+.scroll-hint{
+  margin-top:30px;display:inline-flex;align-items:center;gap:8px;color:var(--pink-deep);
+  font-size:15px;text-decoration:none;
+}
+.scroll-hint .arr{display:inline-block;animation:bounce 1.4s infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+
+/* ===== 定义 ===== */
+.def-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:stretch}
+.def-txt{padding:34px}
+.def-txt h3{font-size:24px;color:var(--pink-deep);margin-bottom:14px}
+.def-txt p{font-size:15px;color:var(--ink);margin-bottom:12px}
+.def-txt strong{color:var(--pink-deep)}
+.trait{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.trait div{
+  background:#fff3f6;border-radius:18px;padding:12px 14px;font-size:14px;
+  display:flex;align-items:center;gap:8px;
+}
+.def-ph .ph{height:100%;min-height:380px}
+
+/* ===== 历史时间线 ===== */
+.his-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:start}
+.timeline{position:relative;padding-left:26px}
+.timeline::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:3px;border-radius:3px;
+  background:linear-gradient(var(--pink),var(--lav),var(--blue))}
+.tl-item{position:relative;margin-bottom:22px;background:#fff;border-radius:20px;padding:16px 20px;box-shadow:var(--shadow)}
+.tl-item::before{content:"🐾";position:absolute;left:-30px;top:14px;font-size:16px}
+.tl-item .yr{font-family:"ZCOOL KuaiLe";color:var(--lav-deep);font-size:18px}
+.tl-item p{font-size:14px;color:var(--ink-soft)}
+.his-ph .ph{aspect-ratio:4/3}
+.his-note{margin-top:16px;background:#f3edff;border-radius:20px;padding:16px 18px;font-size:14px;color:var(--ink)}
+.his-note b{color:var(--lav-deep)}
+
+/* ===== 花色卡片 ===== */
+.pat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.pat{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;transition:transform .35s}
+.pat:hover{transform:translateY(-8px) rotate(-1deg)}
+.pat .ph{border-radius:0;box-shadow:none;aspect-ratio:4/5}
+.pat-body{padding:18px}
+.pat-body h3{font-size:20px;display:flex;align-items:center;gap:8px}
+.pat-body .en{font-size:12px;color:var(--ink-soft);letter-spacing:1px}
+.pat-body p{font-size:13.5px;color:var(--ink-soft);margin-top:8px}
+.pat-tag{display:inline-flex;align-items:center;font-size:12px;border-radius:999px;padding:2px 10px;margin-top:10px;color:#fff}
+.t-pink{background:var(--pink-deep)}.t-blue{background:var(--blue-deep)}.t-lav{background:var(--lav-deep)}.t-ink{background:#9b8794}
+.color-bar{margin-top:28px;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 26px}
+.color-bar h3{font-size:18px;color:var(--pink-deep);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.dots{display:flex;gap:14px;flex-wrap:wrap}
+.dots span{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;color:var(--ink-soft)}
+.dots i{width:20px;height:20px;border-radius:50%;display:inline-block;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.color-bar .extra{margin-top:12px;font-size:13.5px;color:var(--ink-soft)}
+
+/* ===== 品相 ===== */
+.look-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:30px;align-items:start}
+.look-phs{display:grid;gap:20px}
+.look-phs .ph.a{aspect-ratio:3/4}
+.look-phs .ph.b{aspect-ratio:16/9}
+.check-list{display:grid;gap:14px}
+.check{background:#fff;border-radius:20px;box-shadow:var(--shadow);padding:16px 20px;display:flex;gap:14px;align-items:flex-start}
+.check .ico{font-size:24px;line-height:1.4}
+.check h4{font-size:16px;color:var(--ink);display:flex;align-items:center;gap:6px}
+.check p{font-size:13.5px;color:var(--ink-soft)}
+.warn{margin-top:18px;background:#fff0f3;border:2px dashed var(--pink-deep);border-radius:20px;padding:16px 20px;font-size:14px}
+.warn b{color:var(--pink-deep)}
+
+/* ===== 挑选步骤 ===== */
+.pick-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:start}
+.steps{display:grid;gap:16px;counter-reset:step}
+.step{background:#fff;border-radius:20px;box-shadow:var(--shadow);padding:18px 20px 18px 66px;position:relative}
+.step::before{
+  counter-increment:step;content:counter(step);
+  position:absolute;left:18px;top:18px;width:34px;height:34px;border-radius:50%;
+  background:linear-gradient(135deg,var(--pink-deep),var(--lav-deep));color:#fff;
+  display:flex;align-items:center;justify-content:center;font-family:"ZCOOL KuaiLe";font-size:18px;
+}
+.step h4{font-size:16px;margin-bottom:4px}
+.step p{font-size:13.5px;color:var(--ink-soft)}
+.pick-phs{display:grid;gap:20px}
+.pick-phs .ph.a{aspect-ratio:1/1}
+.pick-phs .ph.b{aspect-ratio:3/2}
+.budget{margin-top:20px;background:#eef7ff;border-radius:20px;padding:16px 20px;font-size:13.5px}
+.budget b{color:var(--blue-deep)}
+
+/* ===== 全家福 ===== */
+#family{padding-bottom:70px}
+.fam-main .ph{aspect-ratio:16/8.6;background:#fff}
+.fam-main img{object-fit:contain;background:#fff}
+.fam-row{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px;align-items:stretch}
+.fam-row .ph{aspect-ratio:3/2}
+.fam-cap{
+  background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:26px 30px;
+  display:flex;flex-direction:column;justify-content:center;gap:8px;
+}
+.fam-cap h3{font-size:22px;color:var(--pink-deep)}
+.fam-cap p{font-size:14px;color:var(--ink-soft)}
+
+/* ===== 页脚 ===== */
+footer{background:#ffe9ef;text-align:center;padding:34px 20px;color:var(--ink-soft);font-size:13px}
+footer .cute{font-size:18px;color:var(--pink-deep);margin-bottom:6px}
+
+/* ===== 喵叫按钮 ===== */
+#meowBtn{
+  position:fixed;right:22px;bottom:24px;z-index:60;width:64px;height:64px;border-radius:50%;
+  border:none;cursor:pointer;background:linear-gradient(135deg,var(--pink-deep),var(--lav-deep));
+  color:#fff;font-size:26px;box-shadow:0 8px 24px rgba(255,143,171,.45);
+  display:flex;align-items:center;justify-content:center;transition:transform .25s;
+}
+#meowBtn:hover{transform:scale(1.1)}
+#meowBtn.playing{animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,143,171,.55)}70%{box-shadow:0 0 0 16px rgba(255,143,171,0)}}
+#meowTip{
+  position:fixed;right:96px;bottom:40px;z-index:60;background:#fff;color:var(--pink-deep);
+  border-radius:999px;padding:6px 16px;font-size:13px;box-shadow:var(--shadow);
+  opacity:0;pointer-events:none;transition:opacity .4s;white-space:nowrap;
+}
+#meowTip.show{opacity:1}
+
+/* ===== 响应式 ===== */
+@media (max-width:900px){
+  .pat-grid{grid-template-columns:1fr 1fr}
+  .def-grid,.his-grid,.look-grid,.pick-grid{grid-template-columns:1fr}
+  .fam-row{grid-template-columns:1fr}
+  section{padding-top:70px}
+}
+@media (max-width:520px){
+  .pat-grid{grid-template-columns:1fr}
+  .nav nav{margin-left:0}
+  .trait{grid-template-columns:1fr}
+}
+
+  .ear{display:none !important;}
+  .hero-ph .ph{border-radius:34px;aspect-ratio:4/5;}
+
+</style>
+</head>
+<body>
+
+<div class="floaties" aria-hidden="true">
+  <span style="left:5%;top:12%">❄️</span>
+  <span style="left:90%;top:9%;animation-delay:2s">🐾</span>
+  <span style="left:10%;top:60%;animation-delay:4s">🌨️</span>
+  <span style="left:93%;top:58%;animation-delay:1s">🦴</span>
+  <span style="left:44%;top:88%;animation-delay:3s">🐾</span>
+  <span style="left:72%;top:34%;animation-delay:5s">❄️</span>
+</div>
+
+<!-- ===== 顶部导航 ===== -->
+<header>
+  <div class="nav">
+    <div class="logo cute"><span class="cat">🐱</span><span>布偶猫软萌图鉴</span></div>
+    <nav id="nav">
+      <a href="#define"><span><span>🐾 定义</span></span></a>
+      <a href="#history"><span><span>📜 历史</span></span></a>
+      <a href="#breeds"><span><span>🎨 花色</span></span></a>
+      <a href="#looks"><span><span>✨ 品相</span></span></a>
+      <a href="#pick"><span><span>🛒 挑选</span></span></a>
+      <a href="#family"><span><span>📸 全家福</span></span></a>
+    </nav>
+  </div>
+  <div id="progress"></div>
+</header>
+
+<main>
+
+<!-- ===== 视图：Hero ===== -->
+<section id="hero">
+<div class="hero-txt reveal show">
+    <div class="hi cute">SIBERIAN HUSKY · 西伯利亚雪橇犬</div>
+    <h1>你好呀，<br>我是<em>哈士奇</em>汪！</h1>
+    <p>冰蓝色的眼睛、狼一样的外表、一开口就是「嗷呜——」。我拉得动雪橇，也拆得动你的家。我是哈士奇，一只让人又爱又笑的狗。</p>
+    <div class="hero-chips">
+      <span>❄️ 极地雪橇犬</span><span>👀 冰蓝眼睛</span><span>🎤 话痨本痨</span><span>😂 互联网顶流</span>
+    </div>
+    <a class="scroll-hint cute" href="#define"><span>开始探索</span><span class="arr">⬇️</span></a>
+  </div>
+  <div class="hero-ph reveal show d1">
+    <i class="ear l"></i><i class="ear r"></i>
+    <div class="ph" data-meow>
+      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TNGebP2k1olog4xmuB7cHHMPnDe" alt="哈士奇微笑特写">
+      <div class="badge"><span>🐾 点我会嗷一声</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：定义 ===== -->
+<section id="define">
+<div class="sec-head reveal">
+    <div class="sec-tag"><span>🐾 第一站</span></div>
+    <h2>什么是哈士奇？</h2>
+    <p>长得像狼，心里住着一只猫</p>
+  </div>
+  <div class="def-grid">
+    <div class="card def-txt reveal">
+      <h3 class="cute">雪橇三傻之一，但一点都不傻 🐺</h3>
+      <p>哈士奇正式名叫<b>西伯利亚雪橇犬</b>（Siberian Husky），起源于俄罗斯东北部楚科奇人的聚居地，是一种为长途拉橇而生的中型工作犬。</p>
+      <p>它耐力惊人、能量利用效率极高，能长时间小跑而不疲惫；性格友好、社交欲强、几乎不护家。它不凶也不认生，所以让它看门，基本等于「欢迎光临」。</p>
+      <div class="trait">
+        <div><span>⚖️</span><span>成年 16–27 kg，中型体格</span></div>
+        <div><span>⏳</span><span>寿命约 12–14 年</span></div>
+        <div><span>🏃</span><span>需大量运动，每天 1.5 小时以上</span></div>
+        <div><span>🗣️</span><span>爱叫、爱嚎、表情极其丰富</span></div>
+      </div>
+    </div>
+    <div class="def-ph reveal d1">
+      <div class="ph" data-meow>
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GA09b4YtSomBhMx9Dz1cyfdincc" alt="哈士奇搞笑吐舌表情">
+        <div class="badge"><span>😂 全靠这张脸上热搜</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：历史 ===== -->
+<section id="history">
+<div class="sec-head reveal">
+    <div class="sec-tag"><span>📜 第二站</span></div>
+    <h2>哈士奇的历史</h2>
+    <p>从零下五十度的雪原，到你的客厅</p>
+  </div>
+  <div class="his-grid">
+    <div class="timeline">
+      <div class="tl-item reveal"><div class="yr">数千年前 · 楚科奇人</div><p>西伯利亚东北部的楚科奇人培育出这种中型雪橇犬：吃得少、跑得远、能在极寒里和人一起生活，甚至会和孩子挤在帐篷里取暖。</p></div>
+      <div class="tl-item reveal d1"><div class="yr">1909 · 登陆阿拉斯加</div><p>哈士奇被带到阿拉斯加参加雪橇犬比赛。它们体型比当地犬小，起初被嘲笑，却在长距离赛里靠耐力一次次赢下来。</p></div>
+      <div class="tl-item reveal d2"><div class="yr">1925 · 血清接力</div><p>阿拉斯加诺姆爆发白喉疫情，雪橇犬队接力千余公里送血清。领头的哈士奇队伍成了英雄，这也是今天艾迪塔罗德雪橇赛的由来。</p></div>
+      <div class="tl-item reveal d3"><div class="yr">1930 · 被承认为品种</div><p>美国犬业俱乐部（AKC）正式承认西伯利亚雪橇犬。「Husky」这个名字来自水手对极地犬的旧称，原意是「沙哑的」。</p></div>
+      <div class="tl-item reveal d3"><div class="yr">21 世纪 · 表情包顶流</div><p>它靠「嗷呜」「翻白眼」「不听话」成了互联网上最受欢迎的狗。可爱是真可爱，难养也是真难养。</p></div>
+    </div>
+    <div class="his-ph reveal d1">
+      <div class="ph" data-meow>
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PX3EbBNtHoJCrZxiKgWc0vV6n8b" alt="女子在雪地抚摸哈士奇">
+        <div class="badge"><span>❄️ 为极寒而生的身体</span></div>
+      </div>
+      <div class="his-note">🐾 <b>冷知识：</b>哈士奇的双层被毛能扛住零下 50℃ 的严寒，还能把雪踩实当床睡。也正因为毛太厚，它在我国南方夏天非常怕热，必须长期待在空调房里。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：花色品种 ===== -->
+<section id="breeds">
+<div class="sec-head reveal">
+    <div class="sec-tag"><span>🎨 第三站</span></div>
+    <h2>哈士奇的颜色家族</h2>
+    <p>同一种狼脸，能穿出好几种画风</p>
+  </div>
+  <div class="pat-grid">
+    <div class="pat reveal">
+      <div class="ph" data-meow><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Bd7ob1K0Lovg47xaUwJcgg7rn6e" alt="黑白哈士奇"></div>
+      <div class="pat-body">
+        <h3 class="cute"><span>🖤 黑白哈士奇</span></h3>
+        <div class="en"><span>Black &amp; White</span></div>
+        <p><span>最经典的一款，黑背白腹、面部黑白分明，狼感最强，也最像电影里的那只。</span></p>
+        <span class="pat-tag t-pink"><span>最经典</span></span>
+      </div>
+    </div>
+    <div class="pat reveal d1">
+      <div class="ph" data-meow><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XPGxb3otho79CkxoDYacwqljnql" alt="灰白哈士奇"></div>
+      <div class="pat-body">
+        <h3 class="cute"><span>🩶 灰白哈士奇</span></h3>
+        <div class="en"><span>Gray &amp; White</span></div>
+        <p><span>银灰底配白腹白爪，毛色层次最柔，阳光下像撒了一层霜，非常上镜。</span></p>
+        <span class="pat-tag t-blue"><span>最出片</span></span>
+      </div>
+    </div>
+    <div class="pat reveal d2">
+      <div class="ph" data-meow><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Nqbpb6h3OosIrnxkcxycGSALnac" alt="红棕色哈士奇"></div>
+      <div class="pat-body">
+        <h3 class="cute"><span>🧡 红棕哈士奇</span></h3>
+        <div class="en"><span>Red &amp; White</span></div>
+        <p><span>红铜色被毛，眼睛多为琥珀或蓝，看起来更暖一点，反差萌最强的一型。</span></p>
+        <span class="pat-tag t-lav"><span>反差萌</span></span>
+      </div>
+    </div>
+    <div class="pat reveal d3">
+      <div class="ph" data-meow><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DThdbpVT6oSLNkxKU9HcV4JYnE2" alt="纯白哈士奇"></div>
+      <div class="pat-body">
+        <h3 class="cute"><span>🤍 纯白哈士奇</span></h3>
+        <div class="en"><span>Pure White</span></div>
+        <p><span>全身近乎纯白，配上冰蓝眼睛像只小雪狼，比较少见，也更显贵气。</span></p>
+        <span class="pat-tag t-ink"><span>稀有款</span></span>
+      </div>
+    </div>
+  </div>
+  <div class="color-bar reveal">
+    <h3 class="cute"><span>👀 眼睛，才是哈士奇的招牌</span></h3>
+    <div class="dots">
+      <span><i style="background:#7fb8dd"></i><span>冰蓝</span></span>
+      <span><i style="background:#8a6a45"></i><span>棕色</span></span>
+      <span><i style="background:linear-gradient(90deg,#7fb8dd 50%,#8a6a45 50%)"></i><span>鸳鸯眼</span></span>
+    </div>
+    <p class="extra"><span>哈士奇的眼睛有<b>蓝、棕、鸳鸯眼（一蓝一棕）</b>三种，都属于正常。不少新手会以为「蓝眼才纯」，其实颜色不影响健康与纯度，只影响颜值偏好。</span></p>
+  </div>
+</section>
+
+<!-- ===== 视图：品相 ===== -->
+<section id="looks">
+<div class="sec-head reveal">
+    <div class="sec-tag"><span>✨ 第四站</span></div>
+    <h2>品相怎么看？</h2>
+    <p>五个部位，分辨「狼相」与「串相」</p>
+  </div>
+  <div class="look-grid">
+    <div class="look-phs">
+      <div class="ph a reveal" data-meow>
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Pvzubwqmao1iY2xjU4WcfkXanBe" alt="哈士奇鸳鸯眼头部特写">
+        <div class="badge"><span>👀 头版与眼位</span></div>
+      </div>
+      <div class="ph b reveal d1" data-meow>
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/IL4xbGO79otNtKxNIEMcEQuMnhf" alt="哈士奇全身站姿">
+        <div class="badge"><span>🦴 体态与尾位</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="check-list">
+        <div class="check reveal"><span class="ico">🐺</span><div><h4><span>头部与口吻</span></h4><p><span>头骨中等宽、略圆，口吻中等长度逐渐收窄、不尖。过尖过长的口吻常是混血痕迹，过方则失去狼感。</span></p></div></div>
+        <div class="check reveal"><span class="ico">👀</span><div><h4><span>眼睛形状</span></h4><p><span>杏仁形、略斜置，眼神清亮。眼睛太圆太大反而不像哈士奇，那是阿拉斯加或萨摩耶的特征。</span></p></div></div>
+        <div class="check reveal"><span class="ico">👂</span><div><h4><span>耳朵</span></h4><p><span>中等大小、三角形、直立且间距较宽，耳内毛厚。耳朵过大、间距过窄，或半垂，都不算标准。</span></p></div></div>
+        <div class="check reveal"><span class="ico">🦴</span><div><h4><span>体型与四肢</span></h4><p><span>中型、身长略大于身高，胸深肋弓好，四肢直而有力。它不该像阿拉斯加那样厚重壮硕，也不该单薄纤细。</span></p></div></div>
+        <div class="check reveal"><span class="ico">🪶</span><div><h4><span>被毛与尾巴</span></h4><p><span>双层被毛、毛量中等偏厚；尾巴呈狐狸尾，自然下垂，兴奋时上举但不卷到背上。卷尾多是串了其他犬种。</span></p></div></div>
+      </div>
+      <div class="warn reveal d1"><span><b>⚠️ 小提醒：</b>哈士奇和阿拉斯加常被混淆。看三点就够了——<b>体型</b>（哈士奇中型、阿拉斯加大型）、<b>耳朵</b>（哈士奇耳距宽、阿拉斯加耳距窄更小）、<b>尾巴</b>（哈士奇垂尾，阿拉斯加常上卷）。别花大价钱买回一只「加大号」。</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：如何挑选 ===== -->
+<section id="pick">
+<div class="sec-head reveal">
+    <div class="sec-tag"><span>🛒 第五站</span></div>
+    <h2>如何选到适合自己的哈士奇？</h2>
+    <p>先认清自己，再挑狗</p>
+  </div>
+  <div class="pick-grid">
+    <div>
+      <div class="steps">
+        <div class="step reveal"><h4><span>先算清楚运动量</span></h4><p><span>它每天至少需要 1.5 小时高强度活动，否则精力会转向拆家、嚎叫、翻垃圾桶。住小户型、常加班的人，先想清楚谁来遛它。</span></p></div>
+        <div class="step reveal d1"><h4><span>接受它的「不听话」</span></h4><p><span>哈士奇独立、好奇、服从性一般，撒手没是真事。必须牵绳、做好围栏与门窗防护，别指望它像金毛一样随叫随到。</span></p></div>
+        <div class="step reveal d2"><h4><span>看父母与骨架</span></h4><p><span>要求看父母犬：性格稳定、体型中等、毛量适中。幼犬 2 月龄应已断奶、完成首针疫苗与驱虫，能主动靠近人。</span></p></div>
+        <div class="step reveal d3"><h4><span>检查健康细节</span></h4><p><span>眼睛清亮无分泌物、耳道干净、鼻头湿润、被毛无秃斑、步态协调。哈士奇易有眼部与皮肤问题，务必看现场。</span></p></div>
+        <div class="step reveal d3"><h4><span>南方饲养先解决降温</span></h4><p><span>双层厚毛不耐热，夏天必须空调 + 大量饮水，遛狗避开正午。家里若有老人小孩，也可放心——它对人极友好。</span></p></div>
+      </div>
+      <div class="budget reveal d3"><span><b>💰 参考预算（国内）：</b>普通宠物级 1500–4000 元，血统与毛色好的 5000 元以上；每月饲养成本约 500–900 元（吃得多、护理贵）。价格仅供参考。</span></div>
+    </div>
+    <div class="pick-phs">
+      <div class="ph a reveal d1" data-meow>
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Ko6ubtAYfo4FioxqnBAcLVmTnTe" alt="哈士奇幼犬">
+        <div class="badge"><span>🍼 看父母，看骨架</span></div>
+      </div>
+      <div class="ph b reveal d2" data-meow>
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BTC6b36CYoxrR8xVsrEczSl6nog" alt="两只哈士奇幼犬在草地">
+        <div class="badge"><span>🏃 运动量先算清楚</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：全家福 ===== -->
+<section id="family">
+<div class="sec-head reveal">
+    <div class="sec-tag"><span>📸 终点站</span></div>
+    <h2>哈士奇家族大合照！</h2>
+    <p>三只、四只，一群狼脸排排坐</p>
+  </div>
+  <div class="fam-main reveal" >
+    <div class="ph" data-meow>
+      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PQiybsyAHoi2cuxfF0ScJ89fnqg" alt="三只不同颜色哈士奇站在雪中">
+      <div class="badge"><span>❄️ 黑、红棕、灰白，齐了</span></div>
+    </div>
+  </div>
+  <div class="fam-row">
+    <div class="ph reveal d1" data-meow>
+      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KjsJbJEpFo9EauxaiiNcdgqunCc" alt="四只哈士奇并排合影">
+      <div class="badge"><span>🐺 四只狼脸，集体营业</span></div>
+    </div>
+    <div class="fam-cap reveal d2">
+      <h3 class="cute">看完啦，还想养吗？🐾</h3>
+      <p><span>它长得像狼，脾气像喜剧演员，叫声像在开演唱会。它会拆掉你的沙发、翻掉你的垃圾桶，也会在你回家时激动得原地转圈。</span></p>
+      <p><span>哈士奇不是「好看就行」的狗。它的可爱，建立在你愿意每天陪它跑、陪它叫、陪它闹的前提上。想清楚了，再带它回家。</span></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="cute">🐾 哈士奇软萌图鉴 · 用爱发电的云吸狗页面 🐾</div>
+  <div><span>图片来源于网络搜索，仅作科普展示 · 价格与健康信息仅供参考，请以专业机构与兽医意见为准</span></div>
+</footer>
+
+<!-- ===== 嚎叫背景音 ===== -->
+<audio id="meowLoop" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Qdt2bA6ECod3YOxZjGrc9flhnzd" loop preload="auto"></audio>
+<audio id="meowOnce" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Qdt2bA6ECod3YOxZjGrc9flhnzd" preload="auto"></audio>
+<button id="meowBtn" title="开关嚎叫背景音" aria-label="开关嚎叫背景音">🔇</button>
+<div id="meowTip"><span>点我开启嚎叫背景音～</span></div>
+
+<script>
+/* ===== 滚动显现 ===== */
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target);} });
+},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ===== 进度条 + 导航高亮 ===== */
+const bar = document.getElementById('progress');
+const links = [...document.querySelectorAll('#nav a')];
+const secs = links.map(a=>document.querySelector(a.getAttribute('href')));
+function onScroll(){
+  const h = document.documentElement;
+  bar.style.width = (h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+  let idx = -1;
+  secs.forEach((s,i)=>{ if(s && s.getBoundingClientRect().top < innerHeight*0.4) idx = i; });
+  links.forEach((a,i)=>a.classList.toggle('on', i===idx));
+}
+addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+/* ===== 喵叫逻辑 ===== */
+const loop = document.getElementById('meowLoop');
+const once = document.getElementById('meowOnce');
+const btn = document.getElementById('meowBtn');
+const tip = document.getElementById('meowTip');
+let playing = false;
+loop.volume = .55; once.volume = .8;
+
+btn.addEventListener('click', ()=>{
+  if(playing){ loop.pause(); playing=false; btn.textContent='🔇'; btn.classList.remove('playing'); }
+  else{
+    loop.play().then(()=>{
+      playing=true; btn.textContent='🔊'; btn.classList.add('playing'); tip.classList.remove('show');
+    }).catch(()=>{ tip.querySelector('span').textContent='音频加载失败，稍后再试汪'; tip.classList.add('show'); });
+  }
+});
+/* 点击任意猫咪照片喵一声 */
+document.querySelectorAll('[data-meow]').forEach(el=>{
+  el.addEventListener('click', ()=>{ once.currentTime=0; once.play().catch(()=>{}); });
+});
+/* 入场小提示 */
+setTimeout(()=>{ if(!playing) tip.classList.add('show'); }, 1800);
+setTimeout(()=>tip.classList.remove('show'), 8000);
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "金毛",
+  "species": "dog",
+  "emoji": "🦮",
+  "tagline": "自带阳光的大暖男，对谁都热情，包括小偷。",
+  "alias": [
+    "金毛寻回犬",
+    "大金毛",
+    "golden retriever"
+  ],
+  "order": 70,
+  "page": "index.html",
+  "cover": "cover.jpg"
+}

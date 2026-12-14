@@ -1,0 +1,14 @@
+{
+  "name": "柯基",
+  "species": "dog",
+  "emoji": "🍞",
+  "tagline": "四条小短腿，一个面包臀，走路哒哒响。",
+  "alias": [
+    "威尔士柯基",
+    "短腿",
+    "corgi"
+  ],
+  "order": 90,
+  "page": "index.html",
+  "cover": "cover.jpg"
+}

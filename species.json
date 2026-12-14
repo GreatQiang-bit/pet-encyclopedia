@@ -1,0 +1,23 @@
+[
+  {
+    "key": "cat",
+    "label": "猫",
+    "emoji": "🐱",
+    "tag": "猫",
+    "class": ""
+  },
+  {
+    "key": "dog",
+    "label": "狗",
+    "emoji": "🐶",
+    "tag": "狗",
+    "class": "dog"
+  },
+  {
+    "key": "rabbit",
+    "label": "兔",
+    "emoji": "🐰",
+    "tag": "兔",
+    "class": "rabbit"
+  }
+]

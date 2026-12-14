@@ -1,0 +1,15 @@
+{
+  "name": "橘猫",
+  "species": "cat",
+  "emoji": "🍊",
+  "tagline": "十只橘猫九只胖，还有一只在路上。",
+  "alias": [
+    "橘",
+    "大橘",
+    "黄猫",
+    "orange"
+  ],
+  "order": 50,
+  "page": "index.html",
+  "cover": "cover.jpg"
+}

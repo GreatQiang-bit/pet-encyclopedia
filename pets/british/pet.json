@@ -1,0 +1,15 @@
+{
+  "name": "英短蓝猫",
+  "species": "cat",
+  "emoji": "🫐",
+  "tagline": "一张圆脸的灰色沙发垫，安静、好养、掉毛多。",
+  "alias": [
+    "英短",
+    "蓝猫",
+    "蓝胖子",
+    "british shorthair"
+  ],
+  "order": 40,
+  "page": "index.html",
+  "cover": "cover.jpg"
+}

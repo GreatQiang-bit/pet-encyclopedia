@@ -1,0 +1,14 @@
+{
+  "name": "缅因猫",
+  "species": "cat",
+  "emoji": "🦁",
+  "tagline": "家里的温柔巨无霸，一只顶别人两只大。",
+  "alias": [
+    "缅因",
+    "巨猫",
+    "maine coon"
+  ],
+  "order": 20,
+  "page": "index.html",
+  "cover": "cover.jpg"
+}

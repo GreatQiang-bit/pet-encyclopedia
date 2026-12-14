@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>英短蓝猫软萌图鉴 · British Shorthair</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+/* ===== 基础与主题 ===== */
+:root{
+  --pink:#a8c6e8; --pink-deep:#5b86b8; --cream:#f6fafe; --milk:#fffdf9;
+  --lav:#c9d9ec; --lav-deep:#7c96b6; --blue:#b7cbe3; --blue-deep:#5f7f9f;
+  --ink:#2f3d4d; --ink-soft:#77899b; --card:#ffffff;
+  --shadow:0 10px 30px rgba(205,150,180,.18);
+  --radius:26px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  color:var(--ink); background:var(--cream); overflow-x:hidden; line-height:1.8;
+}
+h1,h2,h3,.cute{font-family:"ZCOOL KuaiLe","Noto Sans SC","Microsoft YaHei",sans-serif;font-weight:400}
+img{display:block;max-width:100%}
+::selection{background:var(--pink);color:#fff}
+
+/* ===== 漂浮装饰 ===== */
+.floaties{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.floaties span{position:absolute;font-size:26px;opacity:.16;animation:drift 14s ease-in-out infinite}
+@keyframes drift{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-34px) rotate(10deg)}}
+
+/* ===== 顶部导航（sticky）===== */
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,253,249,.9);backdrop-filter:blur(10px);
+  border-bottom:2px dashed var(--pink);
+}
+.nav{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:10px 18px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;font-size:20px;color:var(--pink-deep)}
+.logo .cat{font-size:26px;animation:wiggle 3s ease-in-out infinite;display:inline-block}
+@keyframes wiggle{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+.nav nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.nav nav a{
+  text-decoration:none;color:var(--ink-soft);font-size:14px;padding:6px 12px;border-radius:999px;
+  transition:.25s;display:flex;align-items:center;
+}
+.nav nav a:hover{background:#ffe9ef;color:var(--pink-deep)}
+.nav nav a.on{background:var(--pink-deep);color:#fff}
+#progress{height:4px;background:linear-gradient(90deg,var(--pink),var(--lav),var(--blue));width:0%;transition:width .15s;border-radius:0 4px 4px 0}
+
+/* ===== 通用区块 ===== */
+main{position:relative;z-index:1}
+section{max-width:1080px;margin:0 auto;padding:88px 20px 40px}
+.sec-head{text-align:center;margin-bottom:38px}
+.sec-tag{
+  display:inline-flex;align-items:center;gap:6px;background:#fff;border:2px solid var(--pink);
+  color:var(--pink-deep);border-radius:999px;padding:4px 16px;font-size:14px;margin-bottom:12px;
+}
+.sec-head h2{font-size:clamp(26px,4vw,38px);color:var(--ink)}
+.sec-head p{color:var(--ink-soft);font-size:15px;margin-top:8px}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+
+/* 滚动显现动画 */
+.reveal{opacity:0;transform:translateY(46px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.3,1)}
+.reveal.show{opacity:1;transform:none}
+.reveal.d1{transition-delay:.12s}.reveal.d2{transition-delay:.24s}.reveal.d3{transition-delay:.36s}
+
+/* 图片框 */
+.ph{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);position:relative;cursor:pointer}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.ph:hover img{transform:scale(1.05)}
+.ph .badge{
+  position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.92);
+  border-radius:999px;padding:4px 14px;font-size:13px;color:var(--pink-deep);
+  display:flex;align-items:center;gap:5px;
+}
+
+/* ===== Hero ===== */
+#hero{
+  min-height:92vh;display:flex;align-items:center;justify-content:center;gap:48px;
+  max-width:1080px;margin:0 auto;padding:60px 20px;flex-wrap:wrap;
+}
+.hero-txt{flex:1 1 340px;max-width:520px}
+.hero-txt .hi{font-size:18px;color:var(--lav-deep);letter-spacing:2px}
+.hero-txt h1{font-size:clamp(40px,7vw,68px);line-height:1.25;margin:10px 0 16px}
+.hero-txt h1 em{font-style:normal;color:var(--pink-deep);position:relative}
+.hero-txt p{color:var(--ink-soft);font-size:16px}
+.hero-chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.hero-chips span{
+  background:#fff;border-radius:999px;padding:7px 16px;font-size:14px;box-shadow:var(--shadow);
+  display:inline-flex;align-items:center;gap:6px;
+}
+.hero-ph{flex:0 1 360px;position:relative}
+.hero-ph .ph{border-radius:46% 46% 40px 40px;border:6px solid #fff;aspect-ratio:3/4}
+.ear{position:absolute;top:-24px;width:64px;height:64px;background:#fff;border-radius:12px;transform:rotate(45deg);box-shadow:var(--shadow);z-index:-1}
+.ear.l{left:36px}.ear.r{right:36px}
+.scroll-hint{
+  margin-top:30px;display:inline-flex;align-items:center;gap:8px;color:var(--pink-deep);
+  font-size:15px;text-decoration:none;
+}
+.scroll-hint .arr{display:inline-block;animation:bounce 1.4s infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+
+/* ===== 定义 ===== */
+.def-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:stretch}
+.def-txt{padding:34px}
+.def-txt h3{font-size:24px;color:var(--pink-deep);margin-bottom:14px}
+.def-txt p{font-size:15px;color:var(--ink);margin-bottom:12px}
+.def-txt strong{color:var(--pink-deep)}
+.trait{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.trait div{
+  background:#fff3f6;border-radius:18px;padding:12px 14px;font-size:14px;
+  display:flex;align-items:center;gap:8px;
+}
+.def-ph .ph{height:100%;min-height:380px}
+
+/* ===== 历史时间线 ===== */
+.his-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:start}
+.timeline{position:relative;padding-left:26px}
+.timeline::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:3px;border-radius:3px;
+  background:linear-gradient(var(--pink),var(--lav),var(--blue))}
+.tl-item{position:relative;margin-bottom:22px;background:#fff;border-radius:20px;padding:16px 20px;box-shadow:var(--shadow)}
+.tl-item::before{content:"🐾";position:absolute;left:-30px;top:14px;font-size:16px}
+.tl-item .yr{font-family:"ZCOOL KuaiLe";color:var(--lav-deep);font-size:18px}
+.tl-item p{font-size:14px;color:var(--ink-soft)}
+.his-ph .ph{aspect-ratio:4/3}
+.his-note{margin-top:16px;background:#f3edff;border-radius:20px;padding:16px 18px;font-size:14px;color:var(--ink)}
+.his-note b{color:var(--lav-deep)}
+
+/* ===== 花色卡片 ===== */
+.pat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.pat{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;transition:transform .35s}
+.pat:hover{transform:translateY(-8px) rotate(-1deg)}
+.pat .ph{border-radius:0;box-shadow:none;aspect-ratio:4/5}
+.pat-body{padding:18px}
+.pat-body h3{font-size:20px;display:flex;align-items:center;gap:8px}
+.pat-body .en{font-size:12px;color:var(--ink-soft);letter-spacing:1px}
+.pat-body p{font-size:13.5px;color:var(--ink-soft);margin-top:8px}
+.pat-tag{display:inline-flex;align-items:center;font-size:12px;border-radius:999px;padding:2px 10px;margin-top:10px;color:#fff}
+.t-pink{background:var(--pink-deep)}.t-blue{background:var(--blue-deep)}.t-lav{background:var(--lav-deep)}.t-ink{background:#9b8794}
+.color-bar{margin-top:28px;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 26px}
+.color-bar h3{font-size:18px;color:var(--pink-deep);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.dots{display:flex;gap:14px;flex-wrap:wrap}
+.dots span{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;color:var(--ink-soft)}
+.dots i{width:20px;height:20px;border-radius:50%;display:inline-block;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.color-bar .extra{margin-top:12px;font-size:13.5px;color:var(--ink-soft)}
+
+/* ===== 品相 ===== */
+.look-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:30px;align-items:start}
+.look-phs{display:grid;gap:20px}
+.look-phs .ph.a{aspect-ratio:3/4}
+.look-phs .ph.b{aspect-ratio:16/9}
+.check-list{display:grid;gap:14px}
+.check{background:#fff;border-radius:20px;box-shadow:var(--shadow);padding:16px 20px;display:flex;gap:14px;align-items:flex-start}
+.check .ico{font-size:24px;line-height:1.4}
+.check h4{font-size:16px;color:var(--ink);display:flex;align-items:center;gap:6px}
+.check p{font-size:13.5px;color:var(--ink-soft)}
+.warn{margin-top:18px;background:#fff0f3;border:2px dashed var(--pink-deep);border-radius:20px;padding:16px 20px;font-size:14px}
+.warn b{color:var(--pink-deep)}
+
+/* ===== 挑选步骤 ===== */
+.pick-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:start}
+.steps{display:grid;gap:16px;counter-reset:step}
+.step{background:#fff;border-radius:20px;box-shadow:var(--shadow);padding:18px 20px 18px 66px;position:relative}
+.step::before{
+  counter-increment:step;content:counter(step);
+  position:absolute;left:18px;top:18px;width:34px;height:34px;border-radius:50%;
+  background:linear-gradient(135deg,var(--pink-deep),var(--lav-deep));color:#fff;
+  display:flex;align-items:center;justify-content:center;font-family:"ZCOOL KuaiLe";font-size:18px;
+}
+.step h4{font-size:16px;margin-bottom:4px}
+.step p{font-size:13.5px;color:var(--ink-soft)}
+.pick-phs{display:grid;gap:20px}
+.pick-phs .ph.a{aspect-ratio:1/1}
+.pick-phs .ph.b{aspect-ratio:3/2}
+.budget{margin-top:20px;background:#eef7ff;border-radius:20px;padding:16px 20px;font-size:13.5px}
+.budget b{color:var(--blue-deep)}
+
+/* ===== 全家福 ===== */
+#family{padding-bottom:70px}
+.fam-main .ph{aspect-ratio:16/8.6;background:#fff}
+.fam-main img{object-fit:contain;background:#fff}
+.fam-row{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px;align-items:stretch}
+.fam-row .ph{aspect-ratio:3/2}
+.fam-cap{
+  background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:26px 30px;
+  display:flex;flex-direction:column;justify-content:center;gap:8px;
+}
+.fam-cap h3{font-size:22px;color:var(--pink-deep)}
+.fam-cap p{font-size:14px;color:var(--ink-soft)}
+
+/* ===== 页脚 ===== */
+footer{background:#ffe9ef;text-align:center;padding:34px 20px;color:var(--ink-soft);font-size:13px}
+footer .cute{font-size:18px;color:var(--pink-deep);margin-bottom:6px}
+
+/* ===== 喵叫按钮 ===== */
+#meowBtn{
+  position:fixed;right:22px;bottom:24px;z-index:60;width:64px;height:64px;border-radius:50%;
+  border:none;cursor:pointer;background:linear-gradient(135deg,var(--pink-deep),var(--lav-deep));
+  color:#fff;font-size:26px;box-shadow:0 8px 24px rgba(255,143,171,.45);
+  display:flex;align-items:center;justify-content:center;transition:transform .25s;
+}
+#meowBtn:hover{transform:scale(1.1)}
+#meowBtn.playing{animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,143,171,.55)}70%{box-shadow:0 0 0 16px rgba(255,143,171,0)}}
+#meowTip{
+  position:fixed;right:96px;bottom:40px;z-index:60;background:#fff;color:var(--pink-deep);
+  border-radius:999px;padding:6px 16px;font-size:13px;box-shadow:var(--shadow);
+  opacity:0;pointer-events:none;transition:opacity .4s;white-space:nowrap;
+}
+#meowTip.show{opacity:1}
+
+/* ===== 响应式 ===== */
+@media (max-width:900px){
+  .pat-grid{grid-template-columns:1fr 1fr}
+  .def-grid,.his-grid,.look-grid,.pick-grid{grid-template-columns:1fr}
+  .fam-row{grid-template-columns:1fr}
+  section{padding-top:70px}
+}
+@media (max-width:520px){
+  .pat-grid{grid-template-columns:1fr}
+  .nav nav{margin-left:0}
+  .trait{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="floaties" aria-hidden="true">
+  <span style="left:5%;top:14%">🐾</span>
+  <span style="left:91%;top:10%;animation-delay:2s">☁️</span>
+  <span style="left:8%;top:58%;animation-delay:4s">🧶</span>
+  <span style="left:94%;top:52%;animation-delay:1s">🐾</span>
+  <span style="left:46%;top:86%;animation-delay:3s">💙</span>
+  <span style="left:70%;top:36%;animation-delay:5s">🫧</span>
+</div>
+
+<!-- ===== 顶部导航 ===== -->
+<header>
+  <div class="nav">
+    <div class="logo cute"><span class="cat">🐱</span><span>布偶猫软萌图鉴</span></div>
+    <nav id="nav">
+      <a href="#define"><span><span>🐾 定义</span></span></a>
+      <a href="#history"><span><span>📜 历史</span></span></a>
+      <a href="#breeds"><span><span>🎨 花色</span></span></a>
+      <a href="#looks"><span><span>✨ 品相</span></span></a>
+      <a href="#pick"><span><span>🛒 挑选</span></span></a>
+      <a href="#family"><span><span>📸 全家福</span></span></a>
+    </nav>
+  </div>
+  <div id="progress"></div>
+</header>
+
+<main>
+
+<!-- ===== 视图：Hero ===== -->
+<section id="hero">
+<div class="hero-txt reveal show">
+    <div class="hi cute">BRITISH SHORTHAIR · 英国短毛猫</div>
+    <h1>你好呀，<br>我是<em>英短蓝猫</em>喵～</h1>
+    <p>一张圆脸，一身蓝灰短毛，抱着像一床厚毯子。我不太爱叫，也不太爱闹，最喜欢的就是在你旁边坐着，安静地看你忙。</p>
+    <div class="hero-chips">
+      <span>🔵 蓝灰短毛</span><span>😌 佛系安静</span><span>🧸 毛绒手感</span><span>🏠 公寓友好</span>
+    </div>
+    <a class="scroll-hint cute" href="#define"><span>开始探索</span><span class="arr">⬇️</span></a>
+  </div>
+  <div class="hero-ph reveal show d1">
+    <i class="ear l"></i><i class="ear r"></i>
+    <div class="ph" data-meow>
+      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WT0ebUf3fodWPfx1zOpcCDGrnZb" alt="英短蓝猫在沙发抱枕旁的正脸">
+      <div class="badge"><span>🐾 点我会喵一声</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：定义 ===== -->
+<section id="define">
+<div class="sec-head reveal">
+    <div class="sec-tag"><span>🐾 第一站</span></div>
+    <h2>什么是英短蓝猫？</h2>
+    <p>一只把「圆」写到极致的短毛猫</p>
+  </div>
+  <div class="def-grid">
+    <div class="card def-txt reveal">
+      <h3 class="cute">三个圆：头圆、脸圆、身子圆 ⚪</h3>
+      <p>英短蓝猫不是一个独立品种，而是<b>英国短毛猫（British Shorthair）里的蓝色色型</b>。它的「蓝」其实是被稀释过的黑色——同一套稀释基因，也造出了奶油色、蓝乳色的英短。</p>
+      <p>它属于中大型猫，骨架粗、胸宽、四肢短而结实，成年公猫能有 5–8 公斤。性格是典型的「室友型」：不黏人但始终在附近，很少高声叫，孩子们拽它尾巴它多半也只是走开。</p>
+      <div class="trait">
+        <div><span>⚖️</span><span>公猫 5–8 kg，母猫 3.5–5.5 kg</span></div>
+        <div><span>⏳</span><span>寿命约 12–16 年</span></div>
+        <div><span>🛋️</span><span>运动需求低，但需要每天陪玩</span></div>
+        <div><span>🧶</span><span>短而密的双层被毛，换毛季掉毛明显</span></div>
+      </div>
+    </div>
+    <div class="def-ph reveal d1">
+      <div class="ph" data-meow>
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NoWBbdmaroCD55xtt5ScS2Ybnae" alt="英短蓝猫抬头包子脸特写">
+        <div class="badge"><span>😌 包子脸本脸</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：历史 ===== -->
+<section id="history">
+<div class="sec-head reveal">
+    <div class="sec-tag"><span>📜 第二站</span></div>
+    <h2>英短的历史</h2>
+    <p>从罗马军团的随军猫，到猫展上的圆脸明星</p>
+  </div>
+  <div class="his-grid">
+    <div class="timeline">
+      <div class="tl-item reveal"><div class="yr">公元 1 世纪 · 不列颠</div><p>罗马人把体型结实、能看仓护粮的短毛猫带到不列颠。它们与本土猫混居繁衍，形成了后来「英短」的体格底子：粗骨、厚毛、耐寒。</p></div>
+      <div class="tl-item reveal d1"><div class="yr">1871 · 伦敦水晶宫猫展</div><p>英国首届大型猫展上，短毛猫被单独分组展出。蓝灰色个体因为毛色罕见、毛质如绒，一出现就被围观。</p></div>
+      <div class="tl-item reveal d2"><div class="yr">20 世纪初 · 险些消失</div><p>两次世界大战期间，纯种猫舍大量中断。为了保住血统，育犬者引入波斯猫等长毛品种回交——英短从此得到了更厚的底层绒毛和更圆的脸，也顺带带来了今天「包子脸」的雏形。</p></div>
+      <div class="tl-item reveal d3"><div class="yr">1960s · 蓝色成为招牌</div><p>各猫协陆续为「蓝色短毛」单独立标准，蓝猫名气反超其他花色，成了英短在大众心里最标准的形象。</p></div>
+      <div class="tl-item reveal d3"><div class="yr">今天 · 都市最稳的选择</div><p>在公寓养猫的人越来越多，英短凭「安静 + 抗造 + 上镜」成为热门首选。代价是：它掉毛、它易胖、它需要你主动陪玩。</p></div>
+    </div>
+    <div class="his-ph reveal d1">
+      <div class="ph" data-meow>
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/I7Ttb7jgJo4NxCxxm6CcE91WnNb" alt="女士怀抱体型结实的英短蓝猫">
+        <div class="badge"><span>🫶 抱起来沉甸甸</span></div>
+      </div>
+      <div class="his-note">🐾 <b>冷知识：</b>英短蓝猫的「蓝」在基因上就是黑色，靠稀释基因（dilute）把黑色颗粒拉稀，黑就成了灰蓝。所以严格说，你抱的是一只「被调淡的黑猫」。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：花色品种 ===== -->
+<section id="breeds">
+<div class="sec-head reveal">
+    <div class="sec-tag"><span>🎨 第三站</span></div>
+    <h2>英短的颜色家族</h2>
+    <p>蓝猫只是最出名的那一个</p>
+  </div>
+  <div class="pat-grid">
+    <div class="pat reveal">
+      <div class="ph" data-meow><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/UcnibjJKDoBQbpxFuAvc2QS1nAb" alt="英短蓝猫白底侧卧全身"></div>
+      <div class="pat-body">
+        <h3 class="cute"><span>🔵 蓝猫（英短蓝）</span></h3>
+        <div class="en"><span>Blue</span></div>
+        <p><span>通体均匀的灰蓝，毛尖带一点银，脚垫和鼻头偏深灰。最经典的英短，也是最考验毛质的一款——好毛质看着像天鹅绒。</span></p>
+        <span class="pat-tag t-blue"><span>最经典</span></span>
+      </div>
+    </div>
+    <div class="pat reveal d1">
+      <div class="ph" data-meow><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/IEhwbEgTyo5G2rxD88scc0hRnqf" alt="英短蓝白双色幼猫坐姿"></div>
+      <div class="pat-body">
+        <h3 class="cute"><span>🤍 蓝白双色</span></h3>
+        <div class="en"><span>Blue &amp; White</span></div>
+        <p><span>蓝灰配白，讲究「白不压蓝、边界干净」：胸前的白围兜、四只白手套、脸上一道倒 V。花色对称的很上镜，花纹乱的也别有喜感。</span></p>
+        <span class="pat-tag t-lav"><span>上镜王</span></span>
+      </div>
+    </div>
+    <div class="pat reveal d2">
+      <div class="ph" data-meow><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XcvNbKJodoC2wQx74rAcslT6neg" alt="英短银渐层白底坐姿"></div>
+      <div class="pat-body">
+        <h3 class="cute"><span>🩶 银渐层</span></h3>
+        <div class="en"><span>Silver Shaded</span></div>
+        <p><span>白底上浮一层黑灰毛尖，走动时像蒙了层月光。眼睛多为绿或蓝绿，配黑色眼线，是英短里「冷感美」的代表。</span></p>
+        <span class="pat-tag t-ink"><span>清冷感</span></span>
+      </div>
+    </div>
+    <div class="pat reveal d3">
+      <div class="ph" data-meow><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QuVGbYXuyoza8GxiKAbcnrVnnpd" alt="英短金渐层室内站姿"></div>
+      <div class="pat-body">
+        <h3 class="cute"><span>🌟 金渐层</span></h3>
+        <div class="en"><span>Golden Shaded</span></div>
+        <p><span>暖金底色 + 黑毛尖，眼睛通常是漂亮的绿。近年人气极高，价格也最飘——同一窝里颜色深浅能差出一倍价钱。</span></p>
+        <span class="pat-tag t-pink"><span>人气高</span></span>
+      </div>
+    </div>
+  </div>
+  <div class="color-bar reveal">
+    <h3 class="cute"><span>🎨 毛色小知识</span></h3>
+    <div class="dots">
+      <span><i style="background:#9aabbd"></i><span>蓝</span></span>
+      <span><i style="background:#cdd8e4"></i><span>蓝白</span></span>
+      <span><i style="background:#dfe3e0"></i><span>银渐层</span></span>
+      <span><i style="background:#e8c98d"></i><span>金渐层</span></span>
+    </div>
+    <p class="extra"><span>英短官方认可的颜色有几十种，从纯白、乳色到三花都有。<b>蓝猫不是「正宗」，蓝白也不是「串」</b>，只是色型不同。挑颜色只看两件事：你喜不喜欢，以及毛质够不够厚。</span></p>
+  </div>
+</section>
+
+<!-- ===== 视图：品相 ===== -->
+<section id="looks">
+<div class="sec-head reveal">
+    <div class="sec-tag"><span>✨ 第四站</span></div>
+    <h2>品相怎么看？</h2>
+    <p>五个部位，看出一只「正经英短」</p>
+  </div>
+  <div class="look-grid">
+    <div class="look-phs">
+      <div class="ph a reveal" data-meow>
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/H7v1bE5KNo1JuVxYIURcSaLjnbe" alt="英短蓝猫金色眼睛正脸特写">
+        <div class="badge"><span>👀 头版与眼睛</span></div>
+      </div>
+      <div class="ph b reveal d1" data-meow>
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QJ5eb7ZQmoz5KJxEYejcaCHGn6e" alt="英短蓝猫白底站立全身">
+        <div class="badge"><span>🦴 骨架与体态</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="check-list">
+        <div class="check reveal"><span class="ico">😺</span><div><h4><span>头版：圆而宽</span></h4><p><span>头骨宽圆、脸颊饱满，从正面看近乎一个圆；额段平缓不塌，鼻子短而宽，侧面看鼻梁有轻微凹陷但<b>不能像波斯猫那样塌进去</b>。</span></p></div></div>
+        <div class="check reveal"><span class="ico">👀</span><div><h4><span>眼睛：大、圆、铜金</span></h4><p><span>蓝猫标准是铜色到橙金色，眼睛要大而圆、眼距宽。银渐层、金渐层则为绿色系。<b>眼睛小而尖、眼色发灰，是常见的降级点。</b></span></p></div></div>
+        <div class="check reveal"><span class="ico">👂</span><div><h4><span>耳朵：小而宽间距</span></h4><p><span>中等偏小、耳尖圆润，两耳间距宽，耳朵不能高高竖在头顶像兔耳。耳朵过大、过尖，脸就会显长显瘦，失去「包子」感。</span></p></div></div>
+        <div class="check reveal"><span class="ico">🦴</span><div><h4><span>骨架：粗、短、厚</span></h4><p><span>胸宽、背短、四肢粗壮，爪子大而圆。抱起来应该有明显的「坠手感」。腿细长、身型修长，多半混了别的血统。</span></p></div></div>
+        <div class="check reveal"><span class="ico">🧶</span><div><h4><span>被毛：短而密，有厚度</span></h4><p><span>手按下去有回弹感，毛要「站得住」，不能贴皮油塌。尾巴粗、尾尖圆钝。<b>毛稀疏、贴背、露皮，是最直观的品相减分。</b></span></p></div></div>
+      </div>
+      <div class="warn reveal d1"><span><b>⚠️ 小提醒：</b>英短是肥厚型心肌病（HCM）和多囊肾的高发品种，正规猫舍会做基因与心超筛查。另外它极易发胖，<b>成年后要按体重喂、每周称一次</b>——胖英短很可爱，但关节和心脏不觉得可爱。</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：如何挑选 ===== -->
+<section id="pick">
+<div class="sec-head reveal">
+    <div class="sec-tag"><span>🛒 第五站</span></div>
+    <h2>如何选到适合自己的英短？</h2>
+    <p>五步走，把这只「毛绒沙发垫」接回家</p>
+  </div>
+  <div class="pick-grid">
+    <div>
+      <div class="steps">
+        <div class="step reveal"><h4><span>先确认你想要「安静」还是「黏人」</span></h4><p><span>英短是陪伴型，不是黏人型。它会坐在你两米外，但不太会一直要抱。如果你想要一只整天贴着你、跟你说话的猫，它可能会让你有点失落。</span></p></div>
+        <div class="step reveal d1"><h4><span>接受掉毛和「梳毛日常」</span></h4><p><span>短毛不等于不掉毛。换毛季一天一梳是基本操作，否则毛球会被它自己舔进肚子。家里备好粘毛滚筒和化毛膏。</span></p></div>
+        <div class="step reveal d2"><h4><span>选颜色：蓝 / 蓝白 / 渐层</span></h4><p><span>蓝猫最耐脏、价格最稳；蓝白更上镜但对花色对称度要求高，价格浮动大；渐层好看但最容易「照片和实物差一档」，一定要看视频或现场。</span></p></div>
+        <div class="step reveal d3"><h4><span>看父母、看筛查报告</span></h4><p><span>要求看父母猫、看 HCM 心超与 PKD 基因报告。3 月龄幼猫应完成两针疫苗与驱虫，眼睛干净无泪痕、鼻头微湿、肛门周围清爽。</span></p></div>
+        <div class="step reveal d3"><h4><span>别买「越小越可爱」的猫</span></h4><p><span>低于 2 个半月离乳的幼猫，免疫力与社交都没长成，后期容易生病、怕人。<b>宁可多等一个月，也别抢「奶猫」。</b></span></p></div>
+      </div>
+      <div class="budget reveal d3"><span><b>💰 参考预算（国内）：</b>宠物级蓝猫 2000–5000 元，蓝白 3000–8000 元，品相好的金渐层常见 8000 元以上；每月饲养 300–600 元。价格仅供参考。</span></div>
+    </div>
+    <div class="pick-phs">
+      <div class="ph a reveal d1" data-meow>
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JatCbGzFKoqq8Ex4i1ecLIC1nsg" alt="英短蓝猫幼猫趴卧">
+        <div class="badge"><span>🍼 看父母，别抢奶猫</span></div>
+      </div>
+      <div class="ph b reveal d2" data-meow>
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/PhsAbQRQKoyU2kx4T8ScKRTnnwf" alt="英短蓝猫幼猫坐在白毯上">
+        <div class="badge"><span>🪮 一天一梳，别省</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：全家福 ===== -->
+<section id="family">
+<div class="sec-head reveal">
+    <div class="sec-tag"><span>📸 终点站</span></div>
+    <h2>英短家族大合照！</h2>
+    <p>四只小蓝猫，各自霸占一个角落</p>
+  </div>
+  <div class="fam-main reveal" >
+    <div class="ph" data-meow>
+      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WaTUbrYRrovGAXxd3yfcMbqnnCd" alt="四只英短蓝猫幼猫在围栏里各占一角">
+      <div class="badge"><span>☁️ 一窝四只，一个圆</span></div>
+    </div>
+  </div>
+  <div class="fam-row">
+    <div class="ph reveal d1" data-meow>
+      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RZLObB26VoCjtKxhyBRciCASnSf" alt="两只英短幼猫贴着脸打盹">
+      <div class="badge"><span>😴 睡成一团毛球</span></div>
+    </div>
+    <div class="fam-cap reveal d2">
+      <h3 class="cute">看完啦，心动了吗？🐾</h3>
+      <p><span>它不会天天缠着你，但你加班到深夜回头看，它一定在沙发扶手上，眼睛半睁着等你。</span></p>
+      <p><span>英短的好，是「稳」。它不上房揭瓦、不整夜嚎叫，只用一身厚毛和一张圆脸，把家变软。你要做的，也就是每天梳一次毛、每周称一次体重、每年做一次体检。</span></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="cute">🐾 英短蓝猫软萌图鉴 · 用爱发电的云吸猫页面 🐾</div>
+  <div><span>图片来源于网络搜索，仅作科普展示 · 价格与健康信息仅供参考，请以专业机构与兽医意见为准</span></div>
+</footer>
+
+<!-- ===== 喵叫背景音 ===== -->
+<audio id="meowLoop" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HnrHb1nr7o3zU2xFOydcBUEqncw" loop preload="auto"></audio>
+<audio id="meowOnce" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HnrHb1nr7o3zU2xFOydcBUEqncw" preload="auto"></audio>
+<button id="meowBtn" title="开关喵叫背景音" aria-label="开关喵叫背景音">🔇</button>
+<div id="meowTip"><span>点我开启喵叫背景音～</span></div>
+
+<script>
+/* ===== 滚动显现 ===== */
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target);} });
+},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ===== 进度条 + 导航高亮 ===== */
+const bar = document.getElementById('progress');
+const links = [...document.querySelectorAll('#nav a')];
+const secs = links.map(a=>document.querySelector(a.getAttribute('href')));
+function onScroll(){
+  const h = document.documentElement;
+  bar.style.width = (h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+  let idx = -1;
+  secs.forEach((s,i)=>{ if(s && s.getBoundingClientRect().top < innerHeight*0.4) idx = i; });
+  links.forEach((a,i)=>a.classList.toggle('on', i===idx));
+}
+addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+/* ===== 喵叫逻辑 ===== */
+const loop = document.getElementById('meowLoop');
+const once = document.getElementById('meowOnce');
+const btn = document.getElementById('meowBtn');
+const tip = document.getElementById('meowTip');
+let playing = false;
+loop.volume = .55; once.volume = .8;
+
+btn.addEventListener('click', ()=>{
+  if(playing){ loop.pause(); playing=false; btn.textContent='🔇'; btn.classList.remove('playing'); }
+  else{
+    loop.play().then(()=>{
+      playing=true; btn.textContent='🔊'; btn.classList.add('playing'); tip.classList.remove('show');
+    }).catch(()=>{ tip.querySelector('span').textContent='音频加载失败，稍后再试喵'; tip.classList.add('show'); });
+  }
+});
+/* 点击任意猫咪照片喵一声 */
+document.querySelectorAll('[data-meow]').forEach(el=>{
+  el.addEventListener('click', ()=>{ once.currentTime=0; once.play().catch(()=>{}); });
+});
+/* 入场小提示 */
+setTimeout(()=>{ if(!playing) tip.classList.add('show'); }, 1800);
+setTimeout(()=>tip.classList.remove('show'), 8000);
+</script>
+</body>
+</html>

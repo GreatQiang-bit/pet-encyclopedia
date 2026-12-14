@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>缅因猫软萌图鉴 · Maine Coon</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+/* ===== 基础与主题 ===== */
+:root{
+  --pink:#f0b775; --pink-deep:#d1893c; --cream:#fffaf3; --milk:#fffdf9;
+  --lav:#e3c9a0; --lav-deep:#a8845a; --blue:#9cc3b0; --blue-deep:#5e8f79;
+  --ink:#4a3b2c; --ink-soft:#8b7761; --card:#ffffff;
+  --shadow:0 10px 30px rgba(205,150,180,.18);
+  --radius:26px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  color:var(--ink); background:var(--cream); overflow-x:hidden; line-height:1.8;
+}
+h1,h2,h3,.cute{font-family:"ZCOOL KuaiLe","Noto Sans SC","Microsoft YaHei",sans-serif;font-weight:400}
+img{display:block;max-width:100%}
+::selection{background:var(--pink);color:#fff}
+
+/* ===== 漂浮装饰 ===== */
+.floaties{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.floaties span{position:absolute;font-size:26px;opacity:.16;animation:drift 14s ease-in-out infinite}
+@keyframes drift{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-34px) rotate(10deg)}}
+
+/* ===== 顶部导航（sticky）===== */
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,253,249,.9);backdrop-filter:blur(10px);
+  border-bottom:2px dashed var(--pink);
+}
+.nav{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:10px 18px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;font-size:20px;color:var(--pink-deep)}
+.logo .cat{font-size:26px;animation:wiggle 3s ease-in-out infinite;display:inline-block}
+@keyframes wiggle{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+.nav nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.nav nav a{
+  text-decoration:none;color:var(--ink-soft);font-size:14px;padding:6px 12px;border-radius:999px;
+  transition:.25s;display:flex;align-items:center;
+}
+.nav nav a:hover{background:#ffe9ef;color:var(--pink-deep)}
+.nav nav a.on{background:var(--pink-deep);color:#fff}
+#progress{height:4px;background:linear-gradient(90deg,var(--pink),var(--lav),var(--blue));width:0%;transition:width .15s;border-radius:0 4px 4px 0}
+
+/* ===== 通用区块 ===== */
+main{position:relative;z-index:1}
+section{max-width:1080px;margin:0 auto;padding:88px 20px 40px}
+.sec-head{text-align:center;margin-bottom:38px}
+.sec-tag{
+  display:inline-flex;align-items:center;gap:6px;background:#fff;border:2px solid var(--pink);
+  color:var(--pink-deep);border-radius:999px;padding:4px 16px;font-size:14px;margin-bottom:12px;
+}
+.sec-head h2{font-size:clamp(26px,4vw,38px);color:var(--ink)}
+.sec-head p{color:var(--ink-soft);font-size:15px;margin-top:8px}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+
+/* 滚动显现动画 */
+.reveal{opacity:0;transform:translateY(46px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.3,1)}
+.reveal.show{opacity:1;transform:none}
+.reveal.d1{transition-delay:.12s}.reveal.d2{transition-delay:.24s}.reveal.d3{transition-delay:.36s}
+
+/* 图片框 */
+.ph{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);position:relative;cursor:pointer}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.ph:hover img{transform:scale(1.05)}
+.ph .badge{
+  position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.92);
+  border-radius:999px;padding:4px 14px;font-size:13px;color:var(--pink-deep);
+  display:flex;align-items:center;gap:5px;
+}
+
+/* ===== Hero ===== */
+#hero{
+  min-height:92vh;display:flex;align-items:center;justify-content:center;gap:48px;
+  max-width:1080px;margin:0 auto;padding:60px 20px;flex-wrap:wrap;
+}
+.hero-txt{flex:1 1 340px;max-width:520px}
+.hero-txt .hi{font-size:18px;color:var(--lav-deep);letter-spacing:2px}
+.hero-txt h1{font-size:clamp(40px,7vw,68px);line-height:1.25;margin:10px 0 16px}
+.hero-txt h1 em{font-style:normal;color:var(--pink-deep);position:relative}
+.hero-txt p{color:var(--ink-soft);font-size:16px}
+.hero-chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.hero-chips span{
+  background:#fff;border-radius:999px;padding:7px 16px;font-size:14px;box-shadow:var(--shadow);
+  display:inline-flex;align-items:center;gap:6px;
+}
+.hero-ph{flex:0 1 360px;position:relative}
+.hero-ph .ph{border-radius:46% 46% 40px 40px;border:6px solid #fff;aspect-ratio:3/4}
+.ear{position:absolute;top:-24px;width:64px;height:64px;background:#fff;border-radius:12px;transform:rotate(45deg);box-shadow:var(--shadow);z-index:-1}
+.ear.l{left:36px}.ear.r{right:36px}
+.scroll-hint{
+  margin-top:30px;display:inline-flex;align-items:center;gap:8px;color:var(--pink-deep);
+  font-size:15px;text-decoration:none;
+}
+.scroll-hint .arr{display:inline-block;animation:bounce 1.4s infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+
+/* ===== 定义 ===== */
+.def-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:stretch}
+.def-txt{padding:34px}
+.def-txt h3{font-size:24px;color:var(--pink-deep);margin-bottom:14px}
+.def-txt p{font-size:15px;color:var(--ink);margin-bottom:12px}
+.def-txt strong{color:var(--pink-deep)}
+.trait{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.trait div{
+  background:#fff3f6;border-radius:18px;padding:12px 14px;font-size:14px;
+  display:flex;align-items:center;gap:8px;
+}
+.def-ph .ph{height:100%;min-height:380px}
+
+/* ===== 历史时间线 ===== */
+.his-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:start}
+.timeline{position:relative;padding-left:26px}
+.timeline::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:3px;border-radius:3px;
+  background:linear-gradient(var(--pink),var(--lav),var(--blue))}
+.tl-item{position:relative;margin-bottom:22px;background:#fff;border-radius:20px;padding:16px 20px;box-shadow:var(--shadow)}
+.tl-item::before{content:"🐾";position:absolute;left:-30px;top:14px;font-size:16px}
+.tl-item .yr{font-family:"ZCOOL KuaiLe";color:var(--lav-deep);font-size:18px}
+.tl-item p{font-size:14px;color:var(--ink-soft)}
+.his-ph .ph{aspect-ratio:4/3}
+.his-note{margin-top:16px;background:#f3edff;border-radius:20px;padding:16px 18px;font-size:14px;color:var(--ink)}
+.his-note b{color:var(--lav-deep)}
+
+/* ===== 花色卡片 ===== */
+.pat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.pat{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;transition:transform .35s}
+.pat:hover{transform:translateY(-8px) rotate(-1deg)}
+.pat .ph{border-radius:0;box-shadow:none;aspect-ratio:4/5}
+.pat-body{padding:18px}
+.pat-body h3{font-size:20px;display:flex;align-items:center;gap:8px}
+.pat-body .en{font-size:12px;color:var(--ink-soft);letter-spacing:1px}
+.pat-body p{font-size:13.5px;color:var(--ink-soft);margin-top:8px}
+.pat-tag{display:inline-flex;align-items:center;font-size:12px;border-radius:999px;padding:2px 10px;margin-top:10px;color:#fff}
+.t-pink{background:var(--pink-deep)}.t-blue{background:var(--blue-deep)}.t-lav{background:var(--lav-deep)}.t-ink{background:#9b8794}
+.color-bar{margin-top:28px;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 26px}
+.color-bar h3{font-size:18px;color:var(--pink-deep);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.dots{display:flex;gap:14px;flex-wrap:wrap}
+.dots span{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;color:var(--ink-soft)}
+.dots i{width:20px;height:20px;border-radius:50%;display:inline-block;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.color-bar .extra{margin-top:12px;font-size:13.5px;color:var(--ink-soft)}
+
+/* ===== 品相 ===== */
+.look-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:30px;align-items:start}
+.look-phs{display:grid;gap:20px}
+.look-phs .ph.a{aspect-ratio:3/4}
+.look-phs .ph.b{aspect-ratio:16/9}
+.check-list{display:grid;gap:14px}
+.check{background:#fff;border-radius:20px;box-shadow:var(--shadow);padding:16px 20px;display:flex;gap:14px;align-items:flex-start}
+.check .ico{font-size:24px;line-height:1.4}
+.check h4{font-size:16px;color:var(--ink);display:flex;align-items:center;gap:6px}
+.check p{font-size:13.5px;color:var(--ink-soft)}
+.warn{margin-top:18px;background:#fff0f3;border:2px dashed var(--pink-deep);border-radius:20px;padding:16px 20px;font-size:14px}
+.warn b{color:var(--pink-deep)}
+
+/* ===== 挑选步骤 ===== */
+.pick-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:start}
+.steps{display:grid;gap:16px;counter-reset:step}
+.step{background:#fff;border-radius:20px;box-shadow:var(--shadow);padding:18px 20px 18px 66px;position:relative}
+.step::before{
+  counter-increment:step;content:counter(step);
+  position:absolute;left:18px;top:18px;width:34px;height:34px;border-radius:50%;
+  background:linear-gradient(135deg,var(--pink-deep),var(--lav-deep));color:#fff;
+  display:flex;align-items:center;justify-content:center;font-family:"ZCOOL KuaiLe";font-size:18px;
+}
+.step h4{font-size:16px;margin-bottom:4px}
+.step p{font-size:13.5px;color:var(--ink-soft)}
+.pick-phs{display:grid;gap:20px}
+.pick-phs .ph.a{aspect-ratio:1/1}
+.pick-phs .ph.b{aspect-ratio:3/2}
+.budget{margin-top:20px;background:#eef7ff;border-radius:20px;padding:16px 20px;font-size:13.5px}
+.budget b{color:var(--blue-deep)}
+
+/* ===== 全家福 ===== */
+#family{padding-bottom:70px}
+.fam-main .ph{aspect-ratio:16/8.6;background:#fff}
+.fam-main img{object-fit:contain;background:#fff}
+.fam-row{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px;align-items:stretch}
+.fam-row .ph{aspect-ratio:3/2}
+.fam-cap{
+  background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:26px 30px;
+  display:flex;flex-direction:column;justify-content:center;gap:8px;
+}
+.fam-cap h3{font-size:22px;color:var(--pink-deep)}
+.fam-cap p{font-size:14px;color:var(--ink-soft)}
+
+/* ===== 页脚 ===== */
+footer{background:#ffe9ef;text-align:center;padding:34px 20px;color:var(--ink-soft);font-size:13px}
+footer .cute{font-size:18px;color:var(--pink-deep);margin-bottom:6px}
+
+/* ===== 喵叫按钮 ===== */
+#meowBtn{
+  position:fixed;right:22px;bottom:24px;z-index:60;width:64px;height:64px;border-radius:50%;
+  border:none;cursor:pointer;background:linear-gradient(135deg,var(--pink-deep),var(--lav-deep));
+  color:#fff;font-size:26px;box-shadow:0 8px 24px rgba(255,143,171,.45);
+  display:flex;align-items:center;justify-content:center;transition:transform .25s;
+}
+#meowBtn:hover{transform:scale(1.1)}
+#meowBtn.playing{animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,143,171,.55)}70%{box-shadow:0 0 0 16px rgba(255,143,171,0)}}
+#meowTip{
+  position:fixed;right:96px;bottom:40px;z-index:60;background:#fff;color:var(--pink-deep);
+  border-radius:999px;padding:6px 16px;font-size:13px;box-shadow:var(--shadow);
+  opacity:0;pointer-events:none;transition:opacity .4s;white-space:nowrap;
+}
+#meowTip.show{opacity:1}
+
+/* ===== 响应式 ===== */
+@media (max-width:900px){
+  .pat-grid{grid-template-columns:1fr 1fr}
+  .def-grid,.his-grid,.look-grid,.pick-grid{grid-template-columns:1fr}
+  .fam-row{grid-template-columns:1fr}
+  section{padding-top:70px}
+}
+@media (max-width:520px){
+  .pat-grid{grid-template-columns:1fr}
+  .nav nav{margin-left:0}
+  .trait{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="floaties" aria-hidden="true">
+  <span style="left:6%;top:14%">🐾</span>
+  <span style="left:88%;top:10%;animation-delay:2s">🌲</span>
+  <span style="left:12%;top:64%;animation-delay:4s">🦁</span>
+  <span style="left:92%;top:56%;animation-delay:1s">🐾</span>
+  <span style="left:46%;top:86%;animation-delay:3s">💛</span>
+  <span style="left:70%;top:30%;animation-delay:5s">🐾</span>
+</div>
+
+<!-- ===== 顶部导航 ===== -->
+<header>
+  <div class="nav">
+    <div class="logo cute"><span class="cat">🐱</span><span>布偶猫软萌图鉴</span></div>
+    <nav id="nav">
+      <a href="#define"><span><span>🐾 定义</span></span></a>
+      <a href="#history"><span><span>📜 历史</span></span></a>
+      <a href="#breeds"><span><span>🎨 花色</span></span></a>
+      <a href="#looks"><span><span>✨ 品相</span></span></a>
+      <a href="#pick"><span><span>🛒 挑选</span></span></a>
+      <a href="#family"><span><span>📸 全家福</span></span></a>
+    </nav>
+  </div>
+  <div id="progress"></div>
+</header>
+
+<main>
+
+<!-- ===== 视图：Hero ===== -->
+<section id="hero">
+<div class="hero-txt reveal show">
+    <div class="hi cute">MAINE COON · 温柔的巨人</div>
+    <h1>你好呀，<br>我是<em>缅因猫</em>嗷～</h1>
+    <p>我有一圈像狮子的鬃毛围脖，耳朵尖上还翘着两撮小毛簇，尾巴蓬松得能当围巾。别被我这张「小老虎」的脸骗了——我可是猫界的温柔巨人。</p>
+    <div class="hero-chips">
+      <span>🦁 猫界巨人</span><span>👂 猞猁尖耳朵</span><span>🐕 性格像狗</span><span>🌲 森林之子</span>
+    </div>
+    <a class="scroll-hint cute" href="#define"><span>开始探索</span><span class="arr">⬇️</span></a>
+  </div>
+  <div class="hero-ph reveal show d1">
+    <i class="ear l"></i><i class="ear r"></i>
+    <div class="ph" data-meow>
+      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/IEh4bLdlkouL0WxYLrlcFjOyn1f" alt="缅因猫特写">
+      <div class="badge"><span>🐾 点我会喵一声</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：定义 ===== -->
+<section id="define">
+<div class="sec-head reveal">
+    <div class="sec-tag"><span>🐾 第一站</span></div>
+    <h2>什么是缅因猫？</h2>
+    <p>北美最古老的长毛猫，也是最大的家猫之一</p>
+  </div>
+  <div class="def-grid">
+    <div class="card def-txt reveal">
+      <h3 class="cute">「Maine Coon」= 缅因州的「浣熊猫」🦁</h3>
+      <p>缅因猫（Maine Coon）原产于美国缅因州，是<b>北美最古老的自然品种之一</b>。传说它和浣熊（raccoon）沾亲带故，名字里才带了「Coon」——当然，这只是个可爱的误会。</p>
+      <p>它是吉尼斯「最长家猫」纪录的常客：成年公猫体重约 <b>6–11 kg</b>，从鼻尖到尾巴可超过 1 米。标志特征是<b>方正的口吻、高耸带猞猁毛簇的耳朵、厚实的围脖，和一条能盖住背的蓬松尾巴</b>。</p>
+      <div class="trait">
+        <div><span>⚖️</span><span>公猫 6–11 kg，母猫 4–7 kg</span></div>
+        <div><span>⏳</span><span>寿命约 12–15 年</span></div>
+        <div><span>🌲</span><span>祖先来自寒冷的新英格兰</span></div>
+        <div><span>🗣️</span><span>叫声是颤音「咕噜噜」不是喵</span></div>
+      </div>
+    </div>
+    <div class="def-ph reveal d1">
+      <div class="ph" data-meow>
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NwE4bwEOmow3zmxAu9rcRplynff" alt="被抱起的巨大缅因猫">
+        <div class="badge"><span>🦁 抱起来才知道有多大</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：历史 ===== -->
+<section id="history">
+<div class="sec-head reveal">
+    <div class="sec-tag"><span>📜 第二站</span></div>
+    <h2>缅因猫的历史</h2>
+    <p>从农场捕鼠猫，到猫展上的「巨人明星」</p>
+  </div>
+  <div class="his-grid">
+    <div class="timeline">
+      <div class="tl-item reveal"><div class="yr">19 世纪 · 自然形成</div><p>在美国缅因州严酷的寒冬里，当地农场猫自然演化出长毛、大骨架、抗寒的体型，是农舍与船上的捕鼠能手。民间流传它混着浣熊甚至猞猁的血统——其实是误会。</p></div>
+      <div class="tl-item reveal d1"><div class="yr">1861 · 首次登上猫展</div><p>缅因猫出现在美国早期的猫咪展示会上，一只名叫「Captain Jenks of the Horse Marines」的缅因猫成为当时的明星。</p></div>
+      <div class="tl-item reveal d2"><div class="yr">1895 · 拿下首届大奖</div><p>在纽约麦迪逊广场花园的首届大型猫展上，一只棕色虎斑缅因猫夺得冠军，风头一度盖过后来的波斯猫。</p></div>
+      <div class="tl-item reveal d3"><div class="yr">1950s–60s · 一度濒危</div><p>随着波斯猫等外来品种流行，缅因猫数量锐减、几乎消失，爱好者开始重新提纯复壮，才把这个品种救了回来。</p></div>
+      <div class="tl-item reveal d3"><div class="yr">1976 至今 · 全球走红</div><p>CFA 正式承认并制定品种标准，TICA、FIFe 陆续跟进。凭借「猛兽的脸 + 大狗的心」，缅因猫成为全球最受欢迎的大型猫。</p></div>
+    </div>
+    <div class="his-ph reveal d1">
+      <div class="ph" data-meow>
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VRebbMhgLo1ORRxbdNFcEJX5nAe" alt="主人抱着缅因猫">
+        <div class="badge"><span>🌲 为寒冷而生的猫</span></div>
+      </div>
+      <div class="his-note">🐾 <b>冷知识：</b>缅因猫发育极慢，通常要到 <b>3–5 岁</b>才完全长成。小时候那只「瘦长条」，几年后可能就是 10 公斤的大块头——养它是一场长跑。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：花色品种 ===== -->
+<section id="breeds">
+<div class="sec-head reveal">
+    <div class="sec-tag"><span>🎨 第三站</span></div>
+    <h2>缅因猫的花色家族</h2>
+    <p>虎斑、烟色、纯色，各有各的霸气</p>
+  </div>
+  <div class="pat-grid">
+    <div class="pat reveal">
+      <div class="ph" data-meow><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KP38bQJ3for5zbxA5wKckxsGnad" alt="棕虎斑缅因猫"></div>
+      <div class="pat-body">
+        <h3 class="cute"><span>🐯 棕虎斑</span></h3>
+        <div class="en"><span>Brown Tabby</span></div>
+        <p><span>最经典的「小老虎」配色，棕底黑纹，胸前一圈浅色围脖，像穿了件毛领大衣。</span></p>
+        <span class="pat-tag t-pink"><span>经典款</span></span>
+      </div>
+    </div>
+    <div class="pat reveal d1">
+      <div class="ph" data-meow><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DMRabz8xsoPUTaxI7hMc6Qa1nhf" alt="银虎斑缅因猫"></div>
+      <div class="pat-body">
+        <h3 class="cute"><span>🩶 银虎斑</span></h3>
+        <div class="en"><span>Silver Tabby</span></div>
+        <p><span>银白底配黑色虎纹，像披了件银灰大衣，冷冷的高级感，一拍照就出片。</span></p>
+        <span class="pat-tag t-blue"><span>冷艳系</span></span>
+      </div>
+    </div>
+    <div class="pat reveal d2">
+      <div class="ph" data-meow><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RvWub0vcEodk78xMxLdcq96knfg" alt="红虎斑缅因猫"></div>
+      <div class="pat-body">
+        <h3 class="cute"><span>🦊 红虎斑</span></h3>
+        <div class="en"><span>Red Tabby</span></div>
+        <p><span>橘红虎纹，阳光一照整只猫都在发光，是最有「小狮子」气场的一只。</span></p>
+        <span class="pat-tag t-lav"><span>暖阳系</span></span>
+      </div>
+    </div>
+    <div class="pat reveal d3">
+      <div class="ph" data-meow><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Ozv7bvVQholK9Bx1FOlc27Kmnfa" alt="黑烟色缅因猫"></div>
+      <div class="pat-body">
+        <h3 class="cute"><span>🖤 黑烟色</span></h3>
+        <div class="en"><span>Black Smoke</span></div>
+        <p><span>表面纯黑，一扒开毛根却是银白，走动时隐约有暗纹流光，神秘感拉满。</span></p>
+        <span class="pat-tag t-ink"><span>神秘系</span></span>
+      </div>
+    </div>
+  </div>
+  <div class="color-bar reveal">
+    <h3 class="cute"><span>🎨 除了虎斑，还有这些底色</span></h3>
+    <div class="dots">
+      <span><i style="background:#2b2724"></i><span>纯黑</span></span>
+      <span><i style="background:#f4f1ea"></i><span>纯白</span></span>
+      <span><i style="background:#8e9aa5"></i><span>蓝灰</span></span>
+      <span><i style="background:#e8d3ac"></i><span>奶油</span></span>
+      <span><i style="background:#6b5346"></i><span>玳瑁</span></span>
+      <span><i style="background:#d8cdbf"></i><span>三花</span></span>
+    </div>
+    <p class="extra"><span>再叠加 <b>加白（Bicolor）</b>、<b>梵色（Van）</b>的白斑分布，缅因猫能组合出上百种外观。但无论什么颜色，<b>大骨架、方口吻、猞猁尖耳朵</b>这三样都不会变。</span></p>
+  </div>
+</section>
+
+<!-- ===== 视图：品相 ===== -->
+<section id="looks">
+<div class="sec-head reveal">
+    <div class="sec-tag"><span>✨ 第四站</span></div>
+    <h2>品相怎么看？</h2>
+    <p>五个部位，看出一只「赛级大猫」</p>
+  </div>
+  <div class="look-grid">
+    <div class="look-phs">
+      <div class="ph a reveal" data-meow>
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/J7NJbRmpiod9mSxMeKBcTPUpnmj" alt="缅因猫方口吻与猞猁尖耳特写">
+        <div class="badge"><span>👂 猞猁尖耳 + 方口吻</span></div>
+      </div>
+      <div class="ph b reveal d1" data-meow>
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CrF7bI9y5oaTq4xLmmwctOYLnvb" alt="缅因猫整体结构展示">
+        <div class="badge"><span>🦴 长身 + 大骨量</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="check-list">
+        <div class="check reveal"><span class="ico">👂</span><div><h4><span>耳朵</span></h4><p><span>大而高、基部宽，耳尖带一撮「猞猁毛簇」，耳内长毛向外探出——这是缅因最标志性的一笔。</span></p></div></div>
+        <div class="check reveal"><span class="ico">🎭</span><div><h4><span>口吻与头型</span></h4><p><span>头呈改良楔形，口吻方正、下巴结实，侧面看鼻梁有轻微凹陷。「方嘴」是判别的关键点。</span></p></div></div>
+        <div class="check reveal"><span class="ico">👀</span><div><h4><span>眼睛</span></h4><p><span>大而椭圆、略微倾斜，多为绿色、金色或铜色，与毛色相配；眼神要清亮有神，不能浑浊。</span></p></div></div>
+        <div class="check reveal"><span class="ico">🦴</span><div><h4><span>骨架与尾巴</span></h4><p><span>身体长、胸宽、腿粗爪大（脚掌带雪地靴式脚毛），尾巴至少要能盖到肩胛。骨量不足是大缺陷。</span></p></div></div>
+        <div class="check reveal"><span class="ico">☁️</span><div><h4><span>毛量与围脖</span></h4><p><span>双层被毛，颈部「围脖」和前胸饰毛丰厚，后腿有灯笼裤。毛量随季节变化，别只看夏天。</span></p></div></div>
+      </div>
+      <div class="warn reveal d1"><span><b>⚠️ 小提醒：</b>缅因猫是 <b>HCM（肥厚型心肌病）</b>和髋关节发育不良的高发品种，选猫时务必看父母的心脏超声与基因检测报告。「宠物级」不影响可爱，但健康永远排第一。</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：如何挑选 ===== -->
+<section id="pick">
+<div class="sec-head reveal">
+    <div class="sec-tag"><span>🛒 第五站</span></div>
+    <h2>如何选到适合自己的缅因？</h2>
+    <p>五步走，接一只大猫回家</p>
+  </div>
+  <div class="pick-grid">
+    <div>
+      <div class="steps">
+        <div class="step reveal"><h4><span>先算清「大猫成本」</span></h4><p><span>缅因吃得多、猫砂用得快，还要超大猫砂盆和承重猫爬架，每月开销明显高于普通家猫；租房要先确认房东允许养大型猫。</span></p></div>
+        <div class="step reveal d1"><h4><span>空间和陪伴要给够</span></h4><p><span>它是活动量大的「狗系猫」，喜欢跟着人走、玩巡回、自己开柜门。每天至少 20–30 分钟互动，家里最好有一面墙的猫爬架。</span></p></div>
+        <div class="step reveal d2"><h4><span>认准正规猫舍与血统</span></h4><p><span>看猫舍注册资质、能否视频看猫爸猫妈和饲养环境。缅因繁育成本高，价格远低于市场、又催着付定金的，多半有问题。</span></p></div>
+        <div class="step reveal d3"><h4><span>重点查两项健康</span></h4><p><span>要求提供父母与幼猫的 HCM 心脏超声、髋关节评估、HCM/SMA/PKD 基因检测，以及疫苗本和驱虫记录。</span></p></div>
+        <div class="step reveal d3"><h4><span>满 4 月龄再接，签好合同</span></h4><p><span>缅因发育慢，建议完成三针疫苗、满 4 个月再接回家；签购买协议约定健康保障期，并索要过渡粮减少应激。</span></p></div>
+      </div>
+      <div class="budget reveal d3"><span><b>💰 参考预算（国内）：</b>宠物级约 6000–15000 元，血统品相好的 15000–30000 元，赛级更高。另备每月 600–1200 元口粮猫砂与体检开销。价格仅供参考，以当地实际为准。</span></div>
+    </div>
+    <div class="pick-phs">
+      <div class="ph a reveal d1" data-meow>
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FVSybQJtkoKak5xIdbwcStQDnJg" alt="缅因猫幼猫">
+        <div class="badge"><span>🍼 选主动贴贴的那只</span></div>
+      </div>
+      <div class="ph b reveal d2" data-meow>
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Ns39bAXFoo3RRRx1ulNcjHs8nIc" alt="缅因幼猫被托在手中">
+        <div class="badge"><span>🧶 大猫也爱逗猫棒</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：全家福 ===== -->
+<section id="family">
+<div class="sec-head reveal">
+    <div class="sec-tag"><span>📸 终点站</span></div>
+    <h2>缅因家族大合照！</h2>
+    <p>一屋子缅因，各有各的落脚点</p>
+  </div>
+  <div class="fam-main reveal" >
+    <div class="ph" data-meow>
+      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LHv8bSYEpoNw1zxP8C1cM7UlnUf" alt="几只缅因猫在猫爬架上各占一个位置">
+      <div class="badge"><span>📸 白 · 虎斑 · 玳瑁 各占一层</span></div>
+    </div>
+  </div>
+  <div class="fam-row">
+    <div class="ph reveal d1" data-meow>
+      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GYQEboh8iooAxuxho6KcCkGnncb" alt="一窝缅因猫幼崽合影">
+      <div class="badge"><span>🧺 一窝小巨人</span></div>
+    </div>
+    <div class="fam-cap reveal d2">
+      <h3 class="cute">看完啦，敢养吗？💪</h3>
+      <p><span>从缅因州的农场，到吉尼斯纪录里的「最长家猫」，缅因猫用一副大骨架，装了一颗最温柔的心。</span></p>
+      <p><span>它长着猛兽的脸，性格却像大狗：会到门口接你、会跟你「咕噜噜」聊天、会在你腿上摊成一张毯子。准备好了，就带它回家吧。</span></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="cute">🐾 缅因猫软萌图鉴 · 用爱发电的云吸猫页面 🐾</div>
+  <div><span>图片来源于网络搜索，仅作科普展示 · 价格与健康信息仅供参考，请以专业猫舍与兽医意见为准</span></div>
+</footer>
+
+<!-- ===== 喵叫背景音 ===== -->
+<audio id="meowLoop" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HnrHb1nr7o3zU2xFOydcBUEqncw" loop preload="auto"></audio>
+<audio id="meowOnce" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HnrHb1nr7o3zU2xFOydcBUEqncw" preload="auto"></audio>
+<button id="meowBtn" title="开关喵叫背景音" aria-label="开关喵叫背景音">🔇</button>
+<div id="meowTip"><span>点我开启喵叫背景音～</span></div>
+
+<script>
+/* ===== 滚动显现 ===== */
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target);} });
+},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ===== 进度条 + 导航高亮 ===== */
+const bar = document.getElementById('progress');
+const links = [...document.querySelectorAll('#nav a')];
+const secs = links.map(a=>document.querySelector(a.getAttribute('href')));
+function onScroll(){
+  const h = document.documentElement;
+  bar.style.width = (h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+  let idx = -1;
+  secs.forEach((s,i)=>{ if(s && s.getBoundingClientRect().top < innerHeight*0.4) idx = i; });
+  links.forEach((a,i)=>a.classList.toggle('on', i===idx));
+}
+addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+/* ===== 喵叫逻辑 ===== */
+const loop = document.getElementById('meowLoop');
+const once = document.getElementById('meowOnce');
+const btn = document.getElementById('meowBtn');
+const tip = document.getElementById('meowTip');
+let playing = false;
+loop.volume = .55; once.volume = .8;
+
+btn.addEventListener('click', ()=>{
+  if(playing){ loop.pause(); playing=false; btn.textContent='🔇'; btn.classList.remove('playing'); }
+  else{
+    loop.play().then(()=>{
+      playing=true; btn.textContent='🔊'; btn.classList.add('playing'); tip.classList.remove('show');
+    }).catch(()=>{ tip.querySelector('span').textContent='音频加载失败，稍后再试喵'; tip.classList.add('show'); });
+  }
+});
+/* 点击任意猫咪照片喵一声 */
+document.querySelectorAll('[data-meow]').forEach(el=>{
+  el.addEventListener('click', ()=>{ once.currentTime=0; once.play().catch(()=>{}); });
+});
+/* 入场小提示 */
+setTimeout(()=>{ if(!playing) tip.classList.add('show'); }, 1800);
+setTimeout(()=>tip.classList.remove('show'), 8000);
+</script>
+</body>
+</html>

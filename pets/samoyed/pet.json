@@ -1,0 +1,14 @@
+{
+  "name": "萨摩耶",
+  "species": "dog",
+  "emoji": "☁️",
+  "tagline": "笑得像块棉花糖，掉毛也像下雪。",
+  "alias": [
+    "萨摩",
+    "微笑天使",
+    "samoyed"
+  ],
+  "order": 80,
+  "page": "index.html",
+  "cover": "cover.jpg"
+}

@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>金毛软萌图鉴 · Golden Retriever</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+/* ===== 基础与主题 ===== */
+:root{
+  --pink:#e8c483; --pink-deep:#b98f42; --cream:#fffbf2; --milk:#fffdf9;
+  --lav:#e0cfa6; --lav-deep:#a8905e; --blue:#c9b98f; --blue-deep:#8a7648;
+  --ink:#4a3f28; --ink-soft:#8d8062; --card:#ffffff;
+  --shadow:0 10px 30px rgba(205,150,180,.18);
+  --radius:26px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  color:var(--ink); background:var(--cream); overflow-x:hidden; line-height:1.8;
+}
+h1,h2,h3,.cute{font-family:"ZCOOL KuaiLe","Noto Sans SC","Microsoft YaHei",sans-serif;font-weight:400}
+img{display:block;max-width:100%}
+::selection{background:var(--pink);color:#fff}
+
+/* ===== 漂浮装饰 ===== */
+.floaties{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.floaties span{position:absolute;font-size:26px;opacity:.16;animation:drift 14s ease-in-out infinite}
+@keyframes drift{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-34px) rotate(10deg)}}
+
+/* ===== 顶部导航（sticky）===== */
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,253,249,.9);backdrop-filter:blur(10px);
+  border-bottom:2px dashed var(--pink);
+}
+.nav{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:10px 18px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;font-size:20px;color:var(--pink-deep)}
+.logo .cat{font-size:26px;animation:wiggle 3s ease-in-out infinite;display:inline-block}
+@keyframes wiggle{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+.nav nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.nav nav a{
+  text-decoration:none;color:var(--ink-soft);font-size:14px;padding:6px 12px;border-radius:999px;
+  transition:.25s;display:flex;align-items:center;
+}
+.nav nav a:hover{background:#ffe9ef;color:var(--pink-deep)}
+.nav nav a.on{background:var(--pink-deep);color:#fff}
+#progress{height:4px;background:linear-gradient(90deg,var(--pink),var(--lav),var(--blue));width:0%;transition:width .15s;border-radius:0 4px 4px 0}
+
+/* ===== 通用区块 ===== */
+main{position:relative;z-index:1}
+section{max-width:1080px;margin:0 auto;padding:88px 20px 40px}
+.sec-head{text-align:center;margin-bottom:38px}
+.sec-tag{
+  display:inline-flex;align-items:center;gap:6px;background:#fff;border:2px solid var(--pink);
+  color:var(--pink-deep);border-radius:999px;padding:4px 16px;font-size:14px;margin-bottom:12px;
+}
+.sec-head h2{font-size:clamp(26px,4vw,38px);color:var(--ink)}
+.sec-head p{color:var(--ink-soft);font-size:15px;margin-top:8px}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+
+/* 滚动显现动画 */
+.reveal{opacity:0;transform:translateY(46px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.3,1)}
+.reveal.show{opacity:1;transform:none}
+.reveal.d1{transition-delay:.12s}.reveal.d2{transition-delay:.24s}.reveal.d3{transition-delay:.36s}
+
+/* 图片框 */
+.ph{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);position:relative;cursor:pointer}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.ph:hover img{transform:scale(1.05)}
+.ph .badge{
+  position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.92);
+  border-radius:999px;padding:4px 14px;font-size:13px;color:var(--pink-deep);
+  display:flex;align-items:center;gap:5px;
+}
+
+/* ===== Hero ===== */
+#hero{
+  min-height:92vh;display:flex;align-items:center;justify-content:center;gap:48px;
+  max-width:1080px;margin:0 auto;padding:60px 20px;flex-wrap:wrap;
+}
+.hero-txt{flex:1 1 340px;max-width:520px}
+.hero-txt .hi{font-size:18px;color:var(--lav-deep);letter-spacing:2px}
+.hero-txt h1{font-size:clamp(40px,7vw,68px);line-height:1.25;margin:10px 0 16px}
+.hero-txt h1 em{font-style:normal;color:var(--pink-deep);position:relative}
+.hero-txt p{color:var(--ink-soft);font-size:16px}
+.hero-chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.hero-chips span{
+  background:#fff;border-radius:999px;padding:7px 16px;font-size:14px;box-shadow:var(--shadow);
+  display:inline-flex;align-items:center;gap:6px;
+}
+.hero-ph{flex:0 1 360px;position:relative}
+.hero-ph .ph{border-radius:46% 46% 40px 40px;border:6px solid #fff;aspect-ratio:3/4}
+.ear{position:absolute;top:-24px;width:64px;height:64px;background:#fff;border-radius:12px;transform:rotate(45deg);box-shadow:var(--shadow);z-index:-1}
+.ear.l{left:36px}.ear.r{right:36px}
+.scroll-hint{
+  margin-top:30px;display:inline-flex;align-items:center;gap:8px;color:var(--pink-deep);
+  font-size:15px;text-decoration:none;
+}
+.scroll-hint .arr{display:inline-block;animation:bounce 1.4s infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+
+/* ===== 定义 ===== */
+.def-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:stretch}
+.def-txt{padding:34px}
+.def-txt h3{font-size:24px;color:var(--pink-deep);margin-bottom:14px}
+.def-txt p{font-size:15px;color:var(--ink);margin-bottom:12px}
+.def-txt strong{color:var(--pink-deep)}
+.trait{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.trait div{
+  background:#fff3f6;border-radius:18px;padding:12px 14px;font-size:14px;
+  display:flex;align-items:center;gap:8px;
+}
+.def-ph .ph{height:100%;min-height:380px}
+
+/* ===== 历史时间线 ===== */
+.his-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:start}
+.timeline{position:relative;padding-left:26px}
+.timeline::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:3px;border-radius:3px;
+  background:linear-gradient(var(--pink),var(--lav),var(--blue))}
+.tl-item{position:relative;margin-bottom:22px;background:#fff;border-radius:20px;padding:16px 20px;box-shadow:var(--shadow)}
+.tl-item::before{content:"🐾";position:absolute;left:-30px;top:14px;font-size:16px}
+.tl-item .yr{font-family:"ZCOOL KuaiLe";color:var(--lav-deep);font-size:18px}
+.tl-item p{font-size:14px;color:var(--ink-soft)}
+.his-ph .ph{aspect-ratio:4/3}
+.his-note{margin-top:16px;background:#f3edff;border-radius:20px;padding:16px 18px;font-size:14px;color:var(--ink)}
+.his-note b{color:var(--lav-deep)}
+
+/* ===== 花色卡片 ===== */
+.pat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.pat{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;transition:transform .35s}
+.pat:hover{transform:translateY(-8px) rotate(-1deg)}
+.pat .ph{border-radius:0;box-shadow:none;aspect-ratio:4/5}
+.pat-body{padding:18px}
+.pat-body h3{font-size:20px;display:flex;align-items:center;gap:8px}
+.pat-body .en{font-size:12px;color:var(--ink-soft);letter-spacing:1px}
+.pat-body p{font-size:13.5px;color:var(--ink-soft);margin-top:8px}
+.pat-tag{display:inline-flex;align-items:center;font-size:12px;border-radius:999px;padding:2px 10px;margin-top:10px;color:#fff}
+.t-pink{background:var(--pink-deep)}.t-blue{background:var(--blue-deep)}.t-lav{background:var(--lav-deep)}.t-ink{background:#9b8794}
+.color-bar{margin-top:28px;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 26px}
+.color-bar h3{font-size:18px;color:var(--pink-deep);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.dots{display:flex;gap:14px;flex-wrap:wrap}
+.dots span{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;color:var(--ink-soft)}
+.dots i{width:20px;height:20px;border-radius:50%;display:inline-block;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.color-bar .extra{margin-top:12px;font-size:13.5px;color:var(--ink-soft)}
+
+/* ===== 品相 ===== */
+.look-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:30px;align-items:start}
+.look-phs{display:grid;gap:20px}
+.look-phs .ph.a{aspect-ratio:3/4}
+.look-phs .ph.b{aspect-ratio:16/9}
+.check-list{display:grid;gap:14px}
+.check{background:#fff;border-radius:20px;box-shadow:var(--shadow);padding:16px 20px;display:flex;gap:14px;align-items:flex-start}
+.check .ico{font-size:24px;line-height:1.4}
+.check h4{font-size:16px;color:var(--ink);display:flex;align-items:center;gap:6px}
+.check p{font-size:13.5px;color:var(--ink-soft)}
+.warn{margin-top:18px;background:#fff0f3;border:2px dashed var(--pink-deep);border-radius:20px;padding:16px 20px;font-size:14px}
+.warn b{color:var(--pink-deep)}
+
+/* ===== 挑选步骤 ===== */
+.pick-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:start}
+.steps{display:grid;gap:16px;counter-reset:step}
+.step{background:#fff;border-radius:20px;box-shadow:var(--shadow);padding:18px 20px 18px 66px;position:relative}
+.step::before{
+  counter-increment:step;content:counter(step);
+  position:absolute;left:18px;top:18px;width:34px;height:34px;border-radius:50%;
+  background:linear-gradient(135deg,var(--pink-deep),var(--lav-deep));color:#fff;
+  display:flex;align-items:center;justify-content:center;font-family:"ZCOOL KuaiLe";font-size:18px;
+}
+.step h4{font-size:16px;margin-bottom:4px}
+.step p{font-size:13.5px;color:var(--ink-soft)}
+.pick-phs{display:grid;gap:20px}
+.pick-phs .ph.a{aspect-ratio:1/1}
+.pick-phs .ph.b{aspect-ratio:3/2}
+.budget{margin-top:20px;background:#eef7ff;border-radius:20px;padding:16px 20px;font-size:13.5px}
+.budget b{color:var(--blue-deep)}
+
+/* ===== 全家福 ===== */
+#family{padding-bottom:70px}
+.fam-main .ph{aspect-ratio:16/8.6;background:#fff}
+.fam-main img{object-fit:contain;background:#fff}
+.fam-row{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px;align-items:stretch}
+.fam-row .ph{aspect-ratio:3/2}
+.fam-cap{
+  background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:26px 30px;
+  display:flex;flex-direction:column;justify-content:center;gap:8px;
+}
+.fam-cap h3{font-size:22px;color:var(--pink-deep)}
+.fam-cap p{font-size:14px;color:var(--ink-soft)}
+
+/* ===== 页脚 ===== */
+footer{background:#ffe9ef;text-align:center;padding:34px 20px;color:var(--ink-soft);font-size:13px}
+footer .cute{font-size:18px;color:var(--pink-deep);margin-bottom:6px}
+
+/* ===== 喵叫按钮 ===== */
+#meowBtn{
+  position:fixed;right:22px;bottom:24px;z-index:60;width:64px;height:64px;border-radius:50%;
+  border:none;cursor:pointer;background:linear-gradient(135deg,var(--pink-deep),var(--lav-deep));
+  color:#fff;font-size:26px;box-shadow:0 8px 24px rgba(255,143,171,.45);
+  display:flex;align-items:center;justify-content:center;transition:transform .25s;
+}
+#meowBtn:hover{transform:scale(1.1)}
+#meowBtn.playing{animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,143,171,.55)}70%{box-shadow:0 0 0 16px rgba(255,143,171,0)}}
+#meowTip{
+  position:fixed;right:96px;bottom:40px;z-index:60;background:#fff;color:var(--pink-deep);
+  border-radius:999px;padding:6px 16px;font-size:13px;box-shadow:var(--shadow);
+  opacity:0;pointer-events:none;transition:opacity .4s;white-space:nowrap;
+}
+#meowTip.show{opacity:1}
+
+/* ===== 响应式 ===== */
+@media (max-width:900px){
+  .pat-grid{grid-template-columns:1fr 1fr}
+  .def-grid,.his-grid,.look-grid,.pick-grid{grid-template-columns:1fr}
+  .fam-row{grid-template-columns:1fr}
+  section{padding-top:70px}
+}
+@media (max-width:520px){
+  .pat-grid{grid-template-columns:1fr}
+  .nav nav{margin-left:0}
+  .trait{grid-template-columns:1fr}
+}
+
+  .ear{display:none !important;}
+  .hero-ph .ph{border-radius:34px;aspect-ratio:4/5;}
+
+</style>
+</head>
+<body>
+
+<div class="floaties" aria-hidden="true">
+  <span style="left:6%;top:12%">🐾</span>
+  <span style="left:90%;top:9%;animation-delay:2s">☀️</span>
+  <span style="left:10%;top:62%;animation-delay:4s">🦴</span>
+  <span style="left:93%;top:56%;animation-delay:1s">🐾</span>
+  <span style="left:44%;top:88%;animation-delay:3s">🌻</span>
+  <span style="left:72%;top:32%;animation-delay:5s">💛</span>
+</div>
+
+<!-- ===== 顶部导航 ===== -->
+<header>
+  <div class="nav">
+    <div class="logo cute"><span class="cat">🐱</span><span>布偶猫软萌图鉴</span></div>
+    <nav id="nav">
+      <a href="#define"><span><span>🐾 定义</span></span></a>
+      <a href="#history"><span><span>📜 历史</span></span></a>
+      <a href="#breeds"><span><span>🎨 花色</span></span></a>
+      <a href="#looks"><span><span>✨ 品相</span></span></a>
+      <a href="#pick"><span><span>🛒 挑选</span></span></a>
+      <a href="#family"><span><span>📸 全家福</span></span></a>
+    </nav>
+  </div>
+  <div id="progress"></div>
+</header>
+
+<main>
+
+<!-- ===== 视图：Hero ===== -->
+<section id="hero">
+<div class="hero-txt reveal show">
+    <div class="hi cute">GOLDEN RETRIEVER · 金毛寻回犬</div>
+    <h1>你好呀，<br>我是<em>金毛</em>汪！</h1>
+    <p>一身金黄长毛，见谁都想贴贴。别人家的狗看家，我只会摇尾巴认亲。我是金毛，被叫做「狗中大暖男」的那一只。</p>
+    <div class="hero-chips">
+      <span>💛 温柔亲人</span><span>🧠 好训练</span><span>🧸 治愈系</span><span>👨‍👩‍👧 家庭首选</span>
+    </div>
+    <a class="scroll-hint cute" href="#define"><span>开始探索</span><span class="arr">⬇️</span></a>
+  </div>
+  <div class="hero-ph reveal show d1">
+    <i class="ear l"></i><i class="ear r"></i>
+    <div class="ph" data-meow>
+      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MdSebPVdloEkLyxXEGccBgYWnib" alt="金毛微笑特写">
+      <div class="badge"><span>🐾 点我会汪一声</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：定义 ===== -->
+<section id="define">
+<div class="sec-head reveal">
+    <div class="sec-tag"><span>🐾 第一站</span></div>
+    <h2>什么是金毛？</h2>
+    <p>为「把猎物叼回来」而生的温柔大狗</p>
+  </div>
+  <div class="def-grid">
+    <div class="card def-txt reveal">
+      <h3 class="cute">「寻回犬」三个字，就是它的职业 🦆</h3>
+      <p>金毛寻回犬（Golden Retriever）是一种中大型运动犬，最初为水禽狩猎而培育：它要能下水、能穿过灌木、还能<b>轻轻叼起猎物不咬坏它</b>。这份「嘴很软」的教养，后来变成了它对人极温柔的性格底子。</p>
+      <p>它聪明、乐于取悦人、几乎无攻击性，是全球最受欢迎的家庭犬之一，也大量被用作导盲犬、治疗犬与搜救犬。</p>
+      <div class="trait">
+        <div><span>⚖️</span><span>公犬 29–34 kg，母犬 25–30 kg</span></div>
+        <div><span>⏳</span><span>寿命约 10–12 年</span></div>
+        <div><span>🏃</span><span>每天需 1 小时以上运动</span></div>
+        <div><span>🪶</span><span>长毛双层被毛，掉毛量大</span></div>
+      </div>
+    </div>
+    <div class="def-ph reveal d1">
+      <div class="ph" data-meow>
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HZyCbh62roeZa8xeA2OcFDItnih" alt="金毛叼着藤篮">
+        <div class="badge"><span>🦆 天生就爱叼东西</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：历史 ===== -->
+<section id="history">
+<div class="sec-head reveal">
+    <div class="sec-tag"><span>📜 第二站</span></div>
+    <h2>金毛的历史</h2>
+    <p>从苏格兰庄园的一窝黄毛小狗开始</p>
+  </div>
+  <div class="his-grid">
+    <div class="timeline">
+      <div class="tl-item reveal"><div class="yr">1865 前后 · 苏格兰</div><p>苏格兰贵族达德利·马乔里班克斯在庄园里尝试培育一种适合当地地形、能下水的寻回犬。关于血统来源有多种说法，常见的是用黄色寻回犬与特威德水猎犬杂交。</p></div>
+      <div class="tl-item reveal d1"><div class="yr">19 世纪末 · 定名 Golden</div><p>这批金黄色长毛犬在英格兰的犬展上初次亮相，因为毛色像金子反光，被称作「Golden Retriever」，中文译作金毛寻回犬。</p></div>
+      <div class="tl-item reveal d2"><div class="yr">20 世纪初 · 走向世界</div><p>金毛被引入北美与欧洲各地，育犬者分别朝「打猎用」与「展示用」两个方向培育，慢慢分化出今天的美系与英系。</p></div>
+      <div class="tl-item reveal d3"><div class="yr">20 世纪中 · 从猎犬到家人</div><p>随着家庭养犬兴起，金毛温和的性格被彻底发现。它开始出现在导盲犬、治疗犬、搜救犬的名单里。</p></div>
+      <div class="tl-item reveal d3"><div class="yr">今天 · 狗中大暖男</div><p>它是全球最受欢迎的家庭犬之一，也是无数人「第一只狗」的选择。代价是：它掉毛、它贪吃、它到三岁都像个孩子。</p></div>
+    </div>
+    <div class="his-ph reveal d1">
+      <div class="ph" data-meow>
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/RRC5bwZ26oeePdxYEdYcgLRdnEg" alt="女子在公园拥抱金毛">
+        <div class="badge"><span>☀️ 见谁都像老朋友</span></div>
+      </div>
+      <div class="his-note">🐾 <b>冷知识：</b>金毛的「软嘴」是繁育时刻意保留的特质——叼猎物不能留齿痕。所以它叼玩具、叼快递、甚至叼你的手，都非常轻，这也是它适合陪小孩的原因之一。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：花色品种 ===== -->
+<section id="breeds">
+<div class="sec-head reveal">
+    <div class="sec-tag"><span>🎨 第三站</span></div>
+    <h2>金毛的颜色家族</h2>
+    <p>从奶白到深红，都是正经金毛</p>
+  </div>
+  <div class="pat-grid">
+    <div class="pat reveal">
+      <div class="ph" data-meow><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/EHs1bzyrAowDm5xz0ECc4lUCnMb" alt="英系奶油色金毛"></div>
+      <div class="pat-body">
+        <h3 class="cute"><span>🍦 奶油色（英系）</span></h3>
+        <div class="en"><span>English Cream</span></div>
+        <p><span>毛色接近奶白，骨架更粗壮、头骨更方、毛量更厚，气质憨厚，是近年最受欢迎的一款。</span></p>
+        <span class="pat-tag t-lav"><span>憨厚萌</span></span>
+      </div>
+    </div>
+    <div class="pat reveal d1">
+      <div class="ph" data-meow><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/V5xQbrgm7op7gfxca8kcU0mmnRh" alt="美系金色金毛"></div>
+      <div class="pat-body">
+        <h3 class="cute"><span>🌟 标准金色（美系）</span></h3>
+        <div class="en"><span>American Golden</span></div>
+        <p><span>最经典的「金毛色」，体型更高挑、线条更利落，运动感强，跑起来像一团流动的金光。</span></p>
+        <span class="pat-tag t-pink"><span>最经典</span></span>
+      </div>
+    </div>
+    <div class="pat reveal d2">
+      <div class="ph" data-meow><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/V1tab40zyo0rLXxAvinc7IhonOh" alt="深红金色金毛"></div>
+      <div class="pat-body">
+        <h3 class="cute"><span>🍁 深红金</span></h3>
+        <div class="en"><span>Dark Golden / Red</span></div>
+        <p><span>毛色偏红棕，阳光下近乎铜色，气场更足。深色金毛在阳光下最好看，但也更容易显灰尘。</span></p>
+        <span class="pat-tag t-ink"><span>气场足</span></span>
+      </div>
+    </div>
+    <div class="pat reveal d3">
+      <div class="ph" data-meow><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GRj6b3jO9oSaQsxqHeGcsl41nDb" alt="浅金金毛坐姿"></div>
+      <div class="pat-body">
+        <h3 class="cute"><span>🌾 浅金 / 蜜色</span></h3>
+        <div class="en"><span>Light Golden</span></div>
+        <p><span>介于奶油与标准金之间，颜色柔和百搭，日常最耐脏、也最不挑拍照光线的一型。</span></p>
+        <span class="pat-tag t-blue"><span>百搭款</span></span>
+      </div>
+    </div>
+  </div>
+  <div class="color-bar reveal">
+    <h3 class="cute"><span>🎨 毛色小知识</span></h3>
+    <div class="dots">
+      <span><i style="background:#f4e8cf"></i><span>奶油</span></span>
+      <span><i style="background:#e8c483"></i><span>浅金</span></span>
+      <span><i style="background:#cf9b45"></i><span>标准金</span></span>
+      <span><i style="background:#a86a2c"></i><span>深红金</span></span>
+    </div>
+    <p class="extra"><span>金毛的毛色从奶白到深红都属正常，<b>没有「越金越纯」这回事</b>。真正的差别在体型与头版：英系更粗壮圆润，美系更高挑利落。选哪种，看你更喜欢「憨」还是「飒」。</span></p>
+  </div>
+</section>
+
+<!-- ===== 视图：品相 ===== -->
+<section id="looks">
+<div class="sec-head reveal">
+    <div class="sec-tag"><span>✨ 第四站</span></div>
+    <h2>品相怎么看？</h2>
+    <p>五个部位，看出一只「正经金毛」</p>
+  </div>
+  <div class="look-grid">
+    <div class="look-phs">
+      <div class="ph a reveal" data-meow>
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XizebUAAbocSCyxuHhqcWbX7nQc" alt="金毛头部与眼神特写">
+        <div class="badge"><span>👀 头版与眼神</span></div>
+      </div>
+      <div class="ph b reveal d1" data-meow>
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SxKNb9z21oVHg2xhqOpcOC6inXe" alt="金毛全身站姿">
+        <div class="badge"><span>🦴 骨架与背线</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="check-list">
+        <div class="check reveal"><span class="ico">🐕</span><div><h4><span>头骨与口吻</span></h4><p><span>头骨宽而略拱，额段明显；口吻直、宽、有力，不上翘也不尖细。整个头看起来应该「宽厚」，而不是「尖长」。</span></p></div></div>
+        <div class="check reveal"><span class="ico">👀</span><div><h4><span>眼睛与表情</span></h4><p><span>中等大小、深色、杏仁形，眼距适中；眼神应<b>温和友善</b>。眼圈色素深、黑鼻头，是健康与品相的加分项。</span></p></div></div>
+        <div class="check reveal"><span class="ico">👂</span><div><h4><span>耳朵位置</span></h4><p><span>中等大小、自然下垂，耳根大致与眼睛齐平、略靠后。耳朵位置过高、过小，会显得脸尖，不够「金毛味」。</span></p></div></div>
+        <div class="check reveal"><span class="ico">🦴</span><div><h4><span>骨架与背线</span></h4><p><span>胸深、肋弓好，背线水平，四肢直而骨量足。从侧面看，前后腿落地应稳，不出现「外八」或后腿过直。</span></p></div></div>
+        <div class="check reveal"><span class="ico">🪶</span><div><h4><span>被毛与尾巴</span></h4><p><span>双层被毛，外层毛直或微卷、有防水感，胸前、腿后、尾巴有丰厚饰毛；尾巴自然下垂，兴奋时平举，<b>不会卷到背上</b>。</span></p></div></div>
+      </div>
+      <div class="warn reveal d1"><span><b>⚠️ 小提醒：</b>金毛是髋关节发育不良、皮肤过敏、耳道感染的高发犬种。挑选时务必<b>看父母犬的步态</b>、确认有无关节问题；日常要勤梳毛、勤擦耳朵、控制体重——胖金毛的关节会坏得很快。</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：如何挑选 ===== -->
+<section id="pick">
+<div class="sec-head reveal">
+    <div class="sec-tag"><span>🛒 第五站</span></div>
+    <h2>如何选到适合自己的金毛？</h2>
+    <p>五步走，把「暖男」接回家</p>
+  </div>
+  <div class="pick-grid">
+    <div>
+      <div class="steps">
+        <div class="step reveal"><h4><span>先接受「掉毛」这件事</span></h4><p><span>金毛一年掉两次毛，一次掉半年。家里要有吸尘器、粘毛滚筒，并接受沙发和衣服上永远有金色毛发。</span></p></div>
+        <div class="step reveal d1"><h4><span>想清楚空间与时间</span></h4><p><span>它是中大型犬，需要每天 1 小时以上户外活动。公寓能养，但要保证遛狗与训练的时间，否则它会用拆家来消耗精力。</span></p></div>
+        <div class="step reveal d2"><h4><span>选英系还是美系</span></h4><p><span>喜欢憨厚圆润、毛量厚选英系奶油；喜欢高挑利落、运动感强选美系金色。两者性格差别不大，主要看你的审美。</span></p></div>
+        <div class="step reveal d3"><h4><span>务必看父母与关节</span></h4><p><span>要求看父母犬、看它们走路。2 月龄幼犬应完成首针疫苗与驱虫，眼睛清亮、鼻子湿润、被毛干净无皮屑。</span></p></div>
+        <div class="step reveal d3"><h4><span>做好「三岁前是小孩」的准备</span></h4><p><span>金毛成熟晚，1–2 岁最闹，会咬东西、扑人、兴奋失控。耐心做基础训练，三岁后会突然变得非常懂事。</span></p></div>
+      </div>
+      <div class="budget reveal d3"><span><b>💰 参考预算（国内）：</b>宠物级 1500–5000 元，英系奶油或带血统的 6000 元以上；每月饲养 500–1000 元（食量大、美容与医疗开销高）。价格仅供参考。</span></div>
+    </div>
+    <div class="pick-phs">
+      <div class="ph a reveal d1" data-meow>
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ZtuvbLTzpo8fBQxviBscegOanSf" alt="金毛幼犬坐姿">
+        <div class="badge"><span>🍼 看父母，看步态</span></div>
+      </div>
+      <div class="ph b reveal d2" data-meow>
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HKoOb5YWko9tzGx4XXTc6nZCnvc" alt="金毛幼犬在石台上吐舌">
+        <div class="badge"><span>🪮 梳毛是每天的事</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：全家福 ===== -->
+<section id="family">
+<div class="sec-head reveal">
+    <div class="sec-tag"><span>📸 终点站</span></div>
+    <h2>金毛家族大合照！</h2>
+    <p>一片金光，晃得人眼睛都软了</p>
+  </div>
+  <div class="fam-main reveal" >
+    <div class="ph" data-meow>
+      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VUs4bVTaFokVMmxy7QacMJaPnVc" alt="一大群金毛在草地聚集">
+      <div class="badge"><span>☀️ 一片会摇尾巴的金色</span></div>
+    </div>
+  </div>
+  <div class="fam-row">
+    <div class="ph reveal d1" data-meow>
+      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BubbbdquioXnxex4Ie5czbfbn7f" alt="四只金毛并排坐在木台上">
+      <div class="badge"><span>🧺 四只金毛，排排坐</span></div>
+    </div>
+    <div class="fam-cap reveal d2">
+      <h3 class="cute">看完啦，心动了吗？🐾</h3>
+      <p><span>它会掉毛、会贪吃、会把你的拖鞋叼到沙发上，也会在你难过的时候把头搁在你腿上，一动不动地陪着你。</span></p>
+      <p><span>金毛的好，是需要用时间和耐心换来的。它愿意把一辈子都用来对你好——你只要愿意每天带它出去走走就好。</span></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="cute">🐾 金毛软萌图鉴 · 用爱发电的云吸狗页面 🐾</div>
+  <div><span>图片来源于网络搜索，仅作科普展示 · 价格与健康信息仅供参考，请以专业机构与兽医意见为准</span></div>
+</footer>
+
+<!-- ===== 吠叫背景音 ===== -->
+<audio id="meowLoop" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SoQUb8GKZoLpGnxuM6hcmRetnoc" loop preload="auto"></audio>
+<audio id="meowOnce" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SoQUb8GKZoLpGnxuM6hcmRetnoc" preload="auto"></audio>
+<button id="meowBtn" title="开关吠叫背景音" aria-label="开关吠叫背景音">🔇</button>
+<div id="meowTip"><span>点我开启吠叫背景音～</span></div>
+
+<script>
+/* ===== 滚动显现 ===== */
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target);} });
+},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ===== 进度条 + 导航高亮 ===== */
+const bar = document.getElementById('progress');
+const links = [...document.querySelectorAll('#nav a')];
+const secs = links.map(a=>document.querySelector(a.getAttribute('href')));
+function onScroll(){
+  const h = document.documentElement;
+  bar.style.width = (h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+  let idx = -1;
+  secs.forEach((s,i)=>{ if(s && s.getBoundingClientRect().top < innerHeight*0.4) idx = i; });
+  links.forEach((a,i)=>a.classList.toggle('on', i===idx));
+}
+addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+/* ===== 喵叫逻辑 ===== */
+const loop = document.getElementById('meowLoop');
+const once = document.getElementById('meowOnce');
+const btn = document.getElementById('meowBtn');
+const tip = document.getElementById('meowTip');
+let playing = false;
+loop.volume = .55; once.volume = .8;
+
+btn.addEventListener('click', ()=>{
+  if(playing){ loop.pause(); playing=false; btn.textContent='🔇'; btn.classList.remove('playing'); }
+  else{
+    loop.play().then(()=>{
+      playing=true; btn.textContent='🔊'; btn.classList.add('playing'); tip.classList.remove('show');
+    }).catch(()=>{ tip.querySelector('span').textContent='音频加载失败，稍后再试汪'; tip.classList.add('show'); });
+  }
+});
+/* 点击任意猫咪照片喵一声 */
+document.querySelectorAll('[data-meow]').forEach(el=>{
+  el.addEventListener('click', ()=>{ once.currentTime=0; once.play().catch(()=>{}); });
+});
+/* 入场小提示 */
+setTimeout(()=>{ if(!playing) tip.classList.add('show'); }, 1800);
+setTimeout(()=>tip.classList.remove('show'), 8000);
+</script>
+</body>
+</html>

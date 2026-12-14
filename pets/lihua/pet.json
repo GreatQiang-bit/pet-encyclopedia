@@ -1,0 +1,15 @@
+{
+  "name": "狸花猫",
+  "species": "cat",
+  "emoji": "🐯",
+  "tagline": "中国土生土长的战神，虎斑一披就自带气场。",
+  "alias": [
+    "狸花",
+    "中华田园猫",
+    "土猫",
+    "lihua"
+  ],
+  "order": 30,
+  "page": "index.html",
+  "cover": "cover.jpg"
+}

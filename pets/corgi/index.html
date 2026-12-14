@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>柯基软萌图鉴 · Welsh Corgi</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+/* ===== 基础与主题 ===== */
+:root{
+  --pink:#f2b64a; --pink-deep:#c07d13; --cream:#fffbf0; --milk:#fffdf9;
+  --lav:#f6dda6; --lav-deep:#bb9a54; --blue:#e8cfa0; --blue-deep:#a3833c;
+  --ink:#45331b; --ink-soft:#8f7a55; --card:#ffffff;
+  --shadow:0 10px 30px rgba(205,150,180,.18);
+  --radius:26px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  color:var(--ink); background:var(--cream); overflow-x:hidden; line-height:1.8;
+}
+h1,h2,h3,.cute{font-family:"ZCOOL KuaiLe","Noto Sans SC","Microsoft YaHei",sans-serif;font-weight:400}
+img{display:block;max-width:100%}
+::selection{background:var(--pink);color:#fff}
+
+/* ===== 漂浮装饰 ===== */
+.floaties{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.floaties span{position:absolute;font-size:26px;opacity:.16;animation:drift 14s ease-in-out infinite}
+@keyframes drift{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-34px) rotate(10deg)}}
+
+/* ===== 顶部导航（sticky）===== */
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,253,249,.9);backdrop-filter:blur(10px);
+  border-bottom:2px dashed var(--pink);
+}
+.nav{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:10px 18px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;font-size:20px;color:var(--pink-deep)}
+.logo .cat{font-size:26px;animation:wiggle 3s ease-in-out infinite;display:inline-block}
+@keyframes wiggle{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+.nav nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.nav nav a{
+  text-decoration:none;color:var(--ink-soft);font-size:14px;padding:6px 12px;border-radius:999px;
+  transition:.25s;display:flex;align-items:center;
+}
+.nav nav a:hover{background:#ffe9ef;color:var(--pink-deep)}
+.nav nav a.on{background:var(--pink-deep);color:#fff}
+#progress{height:4px;background:linear-gradient(90deg,var(--pink),var(--lav),var(--blue));width:0%;transition:width .15s;border-radius:0 4px 4px 0}
+
+/* ===== 通用区块 ===== */
+main{position:relative;z-index:1}
+section{max-width:1080px;margin:0 auto;padding:88px 20px 40px}
+.sec-head{text-align:center;margin-bottom:38px}
+.sec-tag{
+  display:inline-flex;align-items:center;gap:6px;background:#fff;border:2px solid var(--pink);
+  color:var(--pink-deep);border-radius:999px;padding:4px 16px;font-size:14px;margin-bottom:12px;
+}
+.sec-head h2{font-size:clamp(26px,4vw,38px);color:var(--ink)}
+.sec-head p{color:var(--ink-soft);font-size:15px;margin-top:8px}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+
+/* 滚动显现动画 */
+.reveal{opacity:0;transform:translateY(46px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.3,1)}
+.reveal.show{opacity:1;transform:none}
+.reveal.d1{transition-delay:.12s}.reveal.d2{transition-delay:.24s}.reveal.d3{transition-delay:.36s}
+
+/* 图片框 */
+.ph{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);position:relative;cursor:pointer}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.ph:hover img{transform:scale(1.05)}
+.ph .badge{
+  position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.92);
+  border-radius:999px;padding:4px 14px;font-size:13px;color:var(--pink-deep);
+  display:flex;align-items:center;gap:5px;
+}
+
+/* ===== Hero ===== */
+#hero{
+  min-height:92vh;display:flex;align-items:center;justify-content:center;gap:48px;
+  max-width:1080px;margin:0 auto;padding:60px 20px;flex-wrap:wrap;
+}
+.hero-txt{flex:1 1 340px;max-width:520px}
+.hero-txt .hi{font-size:18px;color:var(--lav-deep);letter-spacing:2px}
+.hero-txt h1{font-size:clamp(40px,7vw,68px);line-height:1.25;margin:10px 0 16px}
+.hero-txt h1 em{font-style:normal;color:var(--pink-deep);position:relative}
+.hero-txt p{color:var(--ink-soft);font-size:16px}
+.hero-chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.hero-chips span{
+  background:#fff;border-radius:999px;padding:7px 16px;font-size:14px;box-shadow:var(--shadow);
+  display:inline-flex;align-items:center;gap:6px;
+}
+.hero-ph{flex:0 1 360px;position:relative}
+.hero-ph .ph{border-radius:46% 46% 40px 40px;border:6px solid #fff;aspect-ratio:3/4}
+.ear{position:absolute;top:-24px;width:64px;height:64px;background:#fff;border-radius:12px;transform:rotate(45deg);box-shadow:var(--shadow);z-index:-1}
+.ear.l{left:36px}.ear.r{right:36px}
+.scroll-hint{
+  margin-top:30px;display:inline-flex;align-items:center;gap:8px;color:var(--pink-deep);
+  font-size:15px;text-decoration:none;
+}
+.scroll-hint .arr{display:inline-block;animation:bounce 1.4s infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+
+/* ===== 定义 ===== */
+.def-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:stretch}
+.def-txt{padding:34px}
+.def-txt h3{font-size:24px;color:var(--pink-deep);margin-bottom:14px}
+.def-txt p{font-size:15px;color:var(--ink);margin-bottom:12px}
+.def-txt strong{color:var(--pink-deep)}
+.trait{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.trait div{
+  background:#fff3f6;border-radius:18px;padding:12px 14px;font-size:14px;
+  display:flex;align-items:center;gap:8px;
+}
+.def-ph .ph{height:100%;min-height:380px}
+
+/* ===== 历史时间线 ===== */
+.his-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:start}
+.timeline{position:relative;padding-left:26px}
+.timeline::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:3px;border-radius:3px;
+  background:linear-gradient(var(--pink),var(--lav),var(--blue))}
+.tl-item{position:relative;margin-bottom:22px;background:#fff;border-radius:20px;padding:16px 20px;box-shadow:var(--shadow)}
+.tl-item::before{content:"🐾";position:absolute;left:-30px;top:14px;font-size:16px}
+.tl-item .yr{font-family:"ZCOOL KuaiLe";color:var(--lav-deep);font-size:18px}
+.tl-item p{font-size:14px;color:var(--ink-soft)}
+.his-ph .ph{aspect-ratio:4/3}
+.his-note{margin-top:16px;background:#f3edff;border-radius:20px;padding:16px 18px;font-size:14px;color:var(--ink)}
+.his-note b{color:var(--lav-deep)}
+
+/* ===== 花色卡片 ===== */
+.pat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.pat{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;transition:transform .35s}
+.pat:hover{transform:translateY(-8px) rotate(-1deg)}
+.pat .ph{border-radius:0;box-shadow:none;aspect-ratio:4/5}
+.pat-body{padding:18px}
+.pat-body h3{font-size:20px;display:flex;align-items:center;gap:8px}
+.pat-body .en{font-size:12px;color:var(--ink-soft);letter-spacing:1px}
+.pat-body p{font-size:13.5px;color:var(--ink-soft);margin-top:8px}
+.pat-tag{display:inline-flex;align-items:center;font-size:12px;border-radius:999px;padding:2px 10px;margin-top:10px;color:#fff}
+.t-pink{background:var(--pink-deep)}.t-blue{background:var(--blue-deep)}.t-lav{background:var(--lav-deep)}.t-ink{background:#9b8794}
+.color-bar{margin-top:28px;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 26px}
+.color-bar h3{font-size:18px;color:var(--pink-deep);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.dots{display:flex;gap:14px;flex-wrap:wrap}
+.dots span{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;color:var(--ink-soft)}
+.dots i{width:20px;height:20px;border-radius:50%;display:inline-block;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.color-bar .extra{margin-top:12px;font-size:13.5px;color:var(--ink-soft)}
+
+/* ===== 品相 ===== */
+.look-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:30px;align-items:start}
+.look-phs{display:grid;gap:20px}
+.look-phs .ph.a{aspect-ratio:3/4}
+.look-phs .ph.b{aspect-ratio:16/9}
+.check-list{display:grid;gap:14px}
+.check{background:#fff;border-radius:20px;box-shadow:var(--shadow);padding:16px 20px;display:flex;gap:14px;align-items:flex-start}
+.check .ico{font-size:24px;line-height:1.4}
+.check h4{font-size:16px;color:var(--ink);display:flex;align-items:center;gap:6px}
+.check p{font-size:13.5px;color:var(--ink-soft)}
+.warn{margin-top:18px;background:#fff0f3;border:2px dashed var(--pink-deep);border-radius:20px;padding:16px 20px;font-size:14px}
+.warn b{color:var(--pink-deep)}
+
+/* ===== 挑选步骤 ===== */
+.pick-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:start}
+.steps{display:grid;gap:16px;counter-reset:step}
+.step{background:#fff;border-radius:20px;box-shadow:var(--shadow);padding:18px 20px 18px 66px;position:relative}
+.step::before{
+  counter-increment:step;content:counter(step);
+  position:absolute;left:18px;top:18px;width:34px;height:34px;border-radius:50%;
+  background:linear-gradient(135deg,var(--pink-deep),var(--lav-deep));color:#fff;
+  display:flex;align-items:center;justify-content:center;font-family:"ZCOOL KuaiLe";font-size:18px;
+}
+.step h4{font-size:16px;margin-bottom:4px}
+.step p{font-size:13.5px;color:var(--ink-soft)}
+.pick-phs{display:grid;gap:20px}
+.pick-phs .ph.a{aspect-ratio:1/1}
+.pick-phs .ph.b{aspect-ratio:3/2}
+.budget{margin-top:20px;background:#eef7ff;border-radius:20px;padding:16px 20px;font-size:13.5px}
+.budget b{color:var(--blue-deep)}
+
+/* ===== 全家福 ===== */
+#family{padding-bottom:70px}
+.fam-main .ph{aspect-ratio:16/8.6;background:#fff}
+.fam-main img{object-fit:contain;background:#fff}
+.fam-row{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px;align-items:stretch}
+.fam-row .ph{aspect-ratio:3/2}
+.fam-cap{
+  background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:26px 30px;
+  display:flex;flex-direction:column;justify-content:center;gap:8px;
+}
+.fam-cap h3{font-size:22px;color:var(--pink-deep)}
+.fam-cap p{font-size:14px;color:var(--ink-soft)}
+
+/* ===== 页脚 ===== */
+footer{background:#ffe9ef;text-align:center;padding:34px 20px;color:var(--ink-soft);font-size:13px}
+footer .cute{font-size:18px;color:var(--pink-deep);margin-bottom:6px}
+
+/* ===== 喵叫按钮 ===== */
+#meowBtn{
+  position:fixed;right:22px;bottom:24px;z-index:60;width:64px;height:64px;border-radius:50%;
+  border:none;cursor:pointer;background:linear-gradient(135deg,var(--pink-deep),var(--lav-deep));
+  color:#fff;font-size:26px;box-shadow:0 8px 24px rgba(255,143,171,.45);
+  display:flex;align-items:center;justify-content:center;transition:transform .25s;
+}
+#meowBtn:hover{transform:scale(1.1)}
+#meowBtn.playing{animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,143,171,.55)}70%{box-shadow:0 0 0 16px rgba(255,143,171,0)}}
+#meowTip{
+  position:fixed;right:96px;bottom:40px;z-index:60;background:#fff;color:var(--pink-deep);
+  border-radius:999px;padding:6px 16px;font-size:13px;box-shadow:var(--shadow);
+  opacity:0;pointer-events:none;transition:opacity .4s;white-space:nowrap;
+}
+#meowTip.show{opacity:1}
+
+/* ===== 响应式 ===== */
+@media (max-width:900px){
+  .pat-grid{grid-template-columns:1fr 1fr}
+  .def-grid,.his-grid,.look-grid,.pick-grid{grid-template-columns:1fr}
+  .fam-row{grid-template-columns:1fr}
+  section{padding-top:70px}
+}
+@media (max-width:520px){
+  .pat-grid{grid-template-columns:1fr}
+  .nav nav{margin-left:0}
+  .trait{grid-template-columns:1fr}
+}
+
+  .ear{display:none !important;}
+  .hero-ph .ph{border-radius:34px;aspect-ratio:4/5;}
+
+</style>
+</head>
+<body>
+
+<div class="floaties" aria-hidden="true">
+  <span style="left:6%;top:11%">🍑</span>
+  <span style="left:91%;top:9%;animation-delay:2s">🐾</span>
+  <span style="left:9%;top:59%;animation-delay:4s">👑</span>
+  <span style="left:93%;top:53%;animation-delay:1s">🧦</span>
+  <span style="left:46%;top:86%;animation-delay:3s">🍞</span>
+  <span style="left:69%;top:35%;animation-delay:5s">🐕</span>
+</div>
+
+<!-- ===== 顶部导航 ===== -->
+<header>
+  <div class="nav">
+    <div class="logo cute"><span class="cat">🐱</span><span>布偶猫软萌图鉴</span></div>
+    <nav id="nav">
+      <a href="#define"><span><span>🐾 定义</span></span></a>
+      <a href="#history"><span><span>📜 历史</span></span></a>
+      <a href="#breeds"><span><span>🎨 花色</span></span></a>
+      <a href="#looks"><span><span>✨ 品相</span></span></a>
+      <a href="#pick"><span><span>🛒 挑选</span></span></a>
+      <a href="#family"><span><span>📸 全家福</span></span></a>
+    </nav>
+  </div>
+  <div id="progress"></div>
+</header>
+
+<main>
+
+<!-- ===== 视图：Hero ===== -->
+<section id="hero">
+<div class="hero-txt reveal show">
+    <div class="hi cute">WELSH CORGI · 威尔士柯基犬</div>
+    <h1>你好呀，<br>我是<em>短腿柯基</em>汪！</h1>
+    <p>四条腿不长，一颗心很大。我祖上是在威尔士牧场上追牛的小个子，靠咬牛脚跟把牛群赶回家。现在牛没了，我就改追你——反正你跑不过我。</p>
+    <div class="hero-chips">
+      <span>🍞 面包屁股</span><span>🦵 小短腿</span><span>👑 女王同款</span><span>🔊 爱叫</span>
+    </div>
+    <a class="scroll-hint cute" href="#define"><span>开始探索</span><span class="arr">⬇️</span></a>
+  </div>
+  <div class="hero-ph reveal show d1">
+    <i class="ear l"></i><i class="ear r"></i>
+    <div class="ph" data-meow>
+      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Ks0pbVykToSM9LxwXENc62J3nVg" alt="柯基微笑坐姿">
+      <div class="badge"><span>🐾 点我会汪一声</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：定义 ===== -->
+<section id="define">
+<div class="sec-head reveal">
+    <div class="sec-tag"><span>🐾 第一站</span></div>
+    <h2>什么是柯基？</h2>
+    <p>一只为了在牛蹄边活下来而设计的狗</p>
+  </div>
+  <div class="def-grid">
+    <div class="card def-txt reveal">
+      <h3 class="cute">腿短不是缺陷，是工作需求 🐄</h3>
+      <p>柯基是<b>小型牧牛犬</b>。矮个子让它能贴着地面移动，在牛腿之间灵活穿行，牛踢起来的后蹄扫不到它；它靠轻咬牛的后脚跟把牛群赶向指定方向。这个「矮 + 灵活 + 大胆」的组合，是几百年牧场筛选出来的。</p>
+      <p>它其实是力气不小的运动犬，不是抱在怀里的玩偶——一只成年柯基能有 12 公斤，跑起来速度惊人。</p>
+      <div class="trait">
+        <div><span>⚖️</span><span>公犬 10–14 kg，母犬 9–12 kg</span></div>
+        <div><span>⏳</span><span>寿命约 12–15 年</span></div>
+        <div><span>🏃</span><span>每天需 1 小时运动，但忌跳跃</span></div>
+        <div><span>🦴</span><span>身长腿短，脊椎负担大</span></div>
+      </div>
+    </div>
+    <div class="def-ph reveal d1">
+      <div class="ph" data-meow>
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DZwobbjp2onFegx4DOVcfiKJnBb" alt="柯基背影走在草地上">
+        <div class="badge"><span>🍑 这就是那个屁股</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：历史 ===== -->
+<section id="history">
+<div class="sec-head reveal">
+    <div class="sec-tag"><span>📜 第二站</span></div>
+    <h2>柯基的历史</h2>
+    <p>从威尔士牧场，到白金汉宫</p>
+  </div>
+  <div class="his-grid">
+    <div class="timeline">
+      <div class="tl-item reveal"><div class="yr">公元 10 世纪 · 威尔士</div><p>威尔士的牧民需要一只矮小、耐跑、敢跟牛较劲的狗。柯基就在这样的需求里被培育出来，长期在两地独立繁衍，形成了后来两个不同的支系。</p></div>
+      <div class="tl-item reveal d1"><div class="yr">两个支系 · 彭布罗克与卡迪根</div><p>彭布罗克体型更小、多为短尾；卡迪根骨架更重、有长尾、耳朵更大更圆。两者血统不同，被当作两个品种看待。</p></div>
+      <div class="tl-item reveal d2"><div class="yr">1934 · 正式分家</div><p>英国犬业俱乐部把两者分开登记，「柯基」从此特指两个不同品种。此前它们常被混着繁育，甚至与腊肠犬杂交来缩短腿长。</p></div>
+      <div class="tl-item reveal d3"><div class="yr">20 世纪 · 女王带火</div><p>伊丽莎白二世从少女时代开始养彭布罗克柯基，一生养过三十多只。白金汉宫里的小短腿成了全球媒体常客，柯基也因此彻底出圈。</p></div>
+      <div class="tl-item reveal d3"><div class="yr">今天 · 网红屁股</div><p>社交平台上「面包屁股」的传播力惊人。但热度背后是繁殖乱象：过度追求短腿、大体型、夸张毛色，会让脊椎和关节问题更严重。</p></div>
+    </div>
+    <div class="his-ph reveal d1">
+      <div class="ph" data-meow>
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ATh6buHfCoUAj9x8OZfcTpDlndf" alt="女子在床上抱着柯基贴脸">
+        <div class="badge"><span>🫶 其实是黏人精</span></div>
+      </div>
+      <div class="his-note">🐾 <b>冷知识：</b>柯基那个著名的「大屁股」，很大一部分是<b>厚毛和脂肪垫</b>造成的视觉效果，不是骨头大。也正因为如此，它特别容易胖，而胖会直接压垮它本就吃力的脊椎。</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：花色品种 ===== -->
+<section id="breeds">
+<div class="sec-head reveal">
+    <div class="sec-tag"><span>🎨 第三站</span></div>
+    <h2>柯基的颜色家族</h2>
+    <p>黄白是大众脸，三色与陨石才是隐藏款</p>
+  </div>
+  <div class="pat-grid">
+    <div class="pat reveal">
+      <div class="ph" data-meow><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VBbxb6SVhoHzeSx1IUdcWdbMn0g" alt="黄白双色柯基白底迈步全身"></div>
+      <div class="pat-body">
+        <h3 class="cute"><span>🧈 黄白（红白）</span></h3>
+        <div class="en"><span>Red &amp; White</span></div>
+        <p><span>最常见的配色：背与耳为暖黄褐，胸、腿、脸中线和尾下为白。花纹对称、脸上没有杂色斑块的，视觉上最讨喜。</span></p>
+        <span class="pat-tag t-pink"><span>大众脸</span></span>
+      </div>
+    </div>
+    <div class="pat reveal d1">
+      <div class="ph" data-meow><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MdxJb579roPLWHxo1vKcGO9OnL9" alt="三色柯基白底站立微笑"></div>
+      <div class="pat-body">
+        <h3 class="cute"><span>🖤 三色（黑黄白）</span></h3>
+        <div class="en"><span>Tricolor</span></div>
+        <p><span>头与背为黑，眉点、脸颊、腿部为黄褐，胸腹为白。三色的眉点最明显，「表情」最丰富，也最容易拍出神情。</span></p>
+        <span class="pat-tag t-ink"><span>表情包</span></span>
+      </div>
+    </div>
+    <div class="pat reveal d2">
+      <div class="ph" data-meow><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/O61AbGbRVoQEEcxoYDGcLewEnnc" alt="卡迪根柯基在公园行走，长尾"></div>
+      <div class="pat-body">
+        <h3 class="cute"><span>🦊 卡迪根（长尾）</span></h3>
+        <div class="en"><span>Cardigan Welsh Corgi</span></div>
+        <p><span>另一支柯基：骨架更重、耳朵更大更圆，<b>天生一条长尾</b>。性格比彭布罗克更沉稳一些，也更像「小牧羊犬」。</span></p>
+        <span class="pat-tag t-lav"><span>有尾巴</span></span>
+      </div>
+    </div>
+    <div class="pat reveal d3">
+      <div class="ph" data-meow><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LZcablfego2LNFxJWxjc2Vltnkc" alt="蓝陨石色卡迪根柯基白底"></div>
+      <div class="pat-body">
+        <h3 class="cute"><span>💠 蓝陨石</span></h3>
+        <div class="en"><span>Blue Merle</span></div>
+        <p><span>灰蓝底带黑斑与白纹，只在卡迪根里被认可，彭布罗克没有这个颜色。漂亮但要注意：陨石基因相关繁育有健康风险，别追这个色。</span></p>
+        <span class="pat-tag t-blue"><span>少见款</span></span>
+      </div>
+    </div>
+  </div>
+  <div class="color-bar reveal">
+    <h3 class="cute"><span>🎨 花色小知识</span></h3>
+    <div class="dots">
+      <span><i style="background:#e8b878"></i><span>黄白</span></span>
+      <span><i style="background:#2f2a26"></i><span>三色</span></span>
+      <span><i style="background:#8f96a3"></i><span>蓝陨石</span></span>
+      <span><i style="background:#f2d9a8"></i><span>浅黄</span></span>
+    </div>
+    <p class="extra"><span>彭布罗克的标准颜色只有<b>红、貂色、浅黄、黑以及带白斑</b>，<b>不含陨石色</b>；陨石属于卡迪根。市面上把「陨石彭布罗克」卖高价的，多半是跨品种混血。买狗时先问清是哪个品种，比看颜色重要得多。</span></p>
+  </div>
+</section>
+
+<!-- ===== 视图：品相 ===== -->
+<section id="looks">
+<div class="sec-head reveal">
+    <div class="sec-tag"><span>✨ 第四站</span></div>
+    <h2>品相怎么看？</h2>
+    <p>五个部位，看出一只「正经柯基」</p>
+  </div>
+  <div class="look-grid">
+    <div class="look-phs">
+      <div class="ph a reveal" data-meow>
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ZI6XbRC2zoHfEsxdE0fcfjDRnYg" alt="柯基三角耳正脸特写">
+        <div class="badge"><span>👀 头版与耳朵</span></div>
+      </div>
+      <div class="ph b reveal d1" data-meow>
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Mna0bI3Woo30ugx48PHccl6Gnic" alt="柯基在池塘边草地侧身站立">
+        <div class="badge"><span>🦴 身长与腿短</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="check-list">
+        <div class="check reveal"><span class="ico">🦊</span><div><h4><span>头版：狐形，不圆不方</span></h4><p><span>头骨略宽、口吻略尖，整体像狐狸而不是熊。额头到鼻梁的比例要匀称，<b>口吻过长像腊肠、过短像斗牛，都不对</b>。</span></p></div></div>
+        <div class="check reveal"><span class="ico">👂</span><div><h4><span>耳朵：大而立的三角</span></h4><p><span>耳朵要大、直立、耳尖略圆，耳根宽。彭布罗克耳尖更尖挺，卡迪根更圆更大。<b>垂耳、小耳、耳根过高都是减分。</b></span></p></div></div>
+        <div class="check reveal"><span class="ico">🦵</span><div><h4><span>比例：身长腿短，但不能「趴」</span></h4><p><span>标准是「长身短腿」，身体长度约是肩高的 1.4 倍，胸骨要低、几乎贴地。<b>但腿不能短到走路擦地、肚子拖地</b>，那是过度追求短腿的繁殖后果。</span></p></div></div>
+        <div class="check reveal"><span class="ico">🦴</span><div><h4><span>背线与四肢</span></h4><p><span>背线水平、不能塌腰或拱背；前腿直、骨量足、脚掌圆厚。走路时<b>步伐要顺，不能左右摇摆或后腿拖步</b>——这往往是髋关节或脊椎的信号。</span></p></div></div>
+        <div class="check reveal"><span class="ico">🧦</span><div><h4><span>被毛与白纹</span></h4><p><span>双层被毛，外层略粗、底层厚软。白纹讲究「不压主色」：脸上白纹不能盖过眼睛，胸口白不过肩。尾巴（或断尾后的圆端）与身体比例协调。</span></p></div></div>
+      </div>
+      <div class="warn reveal d1"><span><b>⚠️ 小提醒：</b>柯基是<b>椎间盘突出</b>的头号高发犬种，短腿长背让它的脊椎长期吃力。<b>请从小禁止它上下楼梯、跳沙发、频繁站立作揖</b>，家里最好加斜坡或台阶。同时它极易发胖，超重会让脊椎问题提前十年发生。</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：如何挑选 ===== -->
+<section id="pick">
+<div class="sec-head reveal">
+    <div class="sec-tag"><span>🛒 第五站</span></div>
+    <h2>如何选到适合自己的柯基？</h2>
+    <p>五步走，别被一个屁股骗了</p>
+  </div>
+  <div class="pick-grid">
+    <div>
+      <div class="steps">
+        <div class="step reveal"><h4><span>先问自己：家里有楼梯吗</span></h4><p><span>柯基最怕上下楼梯和跳上跳下。如果你住复式、或者它必须每天爬楼，那就要准备抱它、装围栏或做斜坡。<b>这不是小事，是它后半生能不能走路的事。</b></span></p></div>
+        <div class="step reveal d1"><h4><span>接受「掉毛 + 爱叫」</span></h4><p><span>柯基掉毛量大，换毛季一天一梳；同时它警觉、爱叫，门铃、脚步声都能触发。公寓养要提前做「安静」训练，别等邻居投诉。</span></p></div>
+        <div class="step reveal d2"><h4><span>分清彭布罗克还是卡迪根</span></h4><p><span>想要小巧、短尾、表情包脸，选彭布罗克；想要骨架更重、长尾、性格稳，选卡迪根。两者价格与需求都不同，别被商家混着卖。</span></p></div>
+        <div class="step reveal d3"><h4><span>看父母走路，别只看腿短</span></h4><p><span>让父母犬走一段，观察有没有跛行、摇摆、后腿无力。要求看脊椎与髋关节的检查记录。<b>「腿越短越可爱」是坑，短到影响行走就是病。</b></span></p></div>
+        <div class="step reveal d3"><h4><span>从小管住体重</span></h4><p><span>柯基的可爱和它的健康在同一条线上：体重每多一公斤，脊椎压力就多一分。定量喂食、每周称重、用嗅闻游戏代替零食奖励。</span></p></div>
+      </div>
+      <div class="budget reveal d3"><span><b>💰 参考预算（国内）：</b>宠物级彭布罗克 3000–8000 元，带血统或三色对称的 1 万元以上；卡迪根更少见、价格更高；每月饲养 400–800 元。价格仅供参考。</span></div>
+    </div>
+    <div class="pick-phs">
+      <div class="ph a reveal d1" data-meow>
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WkJmbaK27o4sH4x3kRRcAj9InUF" alt="有尾柯基幼犬在木地板行走">
+        <div class="badge"><span>🍼 看它怎么走路</span></div>
+      </div>
+      <div class="ph b reveal d2" data-meow>
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CdwNbdpx2oXCQJxHJ5ocL43ynnc" alt="柯基幼犬在桌面上吐舌微笑">
+        <div class="badge"><span>⚖️ 体重从幼犬就要管</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：全家福 ===== -->
+<section id="family">
+<div class="sec-head reveal">
+    <div class="sec-tag"><span>📸 终点站</span></div>
+    <h2>柯基家族大合照！</h2>
+    <p>一排面包，整齐地坐在长凳上</p>
+  </div>
+  <div class="fam-main reveal" >
+    <div class="ph" data-meow>
+      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GH0UbKiozoNejpxsWaocVPo7nDe" alt="四只柯基并排坐在长凳">
+      <div class="badge"><span>🍞 四条面包，一起烤好了</span></div>
+    </div>
+  </div>
+  <div class="fam-row">
+    <div class="ph reveal d1" data-meow>
+      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/OCtcb9HakowmCwxSWVecYidbnmc" alt="三只柯基幼犬窝在黄色软床里">
+      <div class="badge"><span>🐾 三只小短腿</span></div>
+    </div>
+    <div class="fam-cap reveal d2">
+      <h3 class="cute">看完啦，心动了吗？🐾</h3>
+      <p><span>它会跟在你后面「哒哒哒」地走，会在你回家时扭着屁股迎接，也会在你吃饭时坐得笔直、眼睛一眨不眨地盯着你。</span></p>
+      <p><span>柯基的好，是「热闹」。它个子小，但存在感强，家里从此不缺笑声。你只要记住两件事：别让它爬楼梯，别让它吃太胖。做到这两点，它能陪你走很久。</span></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="cute">🐾 柯基软萌图鉴 · 用爱发电的云吸狗页面 🐾</div>
+  <div><span>图片来源于网络搜索，仅作科普展示 · 价格与健康信息仅供参考，请以专业机构与兽医意见为准</span></div>
+</footer>
+
+<!-- ===== 吠叫背景音 ===== -->
+<audio id="meowLoop" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HbCsb3tuHoxKVGxE2XUcWgbfnzg" loop preload="auto"></audio>
+<audio id="meowOnce" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HbCsb3tuHoxKVGxE2XUcWgbfnzg" preload="auto"></audio>
+<button id="meowBtn" title="开关吠叫背景音" aria-label="开关吠叫背景音">🔇</button>
+<div id="meowTip"><span>点我开启吠叫背景音～</span></div>
+
+<script>
+/* ===== 滚动显现 ===== */
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target);} });
+},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ===== 进度条 + 导航高亮 ===== */
+const bar = document.getElementById('progress');
+const links = [...document.querySelectorAll('#nav a')];
+const secs = links.map(a=>document.querySelector(a.getAttribute('href')));
+function onScroll(){
+  const h = document.documentElement;
+  bar.style.width = (h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+  let idx = -1;
+  secs.forEach((s,i)=>{ if(s && s.getBoundingClientRect().top < innerHeight*0.4) idx = i; });
+  links.forEach((a,i)=>a.classList.toggle('on', i===idx));
+}
+addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+/* ===== 喵叫逻辑 ===== */
+const loop = document.getElementById('meowLoop');
+const once = document.getElementById('meowOnce');
+const btn = document.getElementById('meowBtn');
+const tip = document.getElementById('meowTip');
+let playing = false;
+loop.volume = .55; once.volume = .8;
+
+btn.addEventListener('click', ()=>{
+  if(playing){ loop.pause(); playing=false; btn.textContent='🔇'; btn.classList.remove('playing'); }
+  else{
+    loop.play().then(()=>{
+      playing=true; btn.textContent='🔊'; btn.classList.add('playing'); tip.classList.remove('show');
+    }).catch(()=>{ tip.querySelector('span').textContent='音频加载失败，稍后再试汪'; tip.classList.add('show'); });
+  }
+});
+/* 点击任意猫咪照片喵一声 */
+document.querySelectorAll('[data-meow]').forEach(el=>{
+  el.addEventListener('click', ()=>{ once.currentTime=0; once.play().catch(()=>{}); });
+});
+/* 入场小提示 */
+setTimeout(()=>{ if(!playing) tip.classList.add('show'); }, 1800);
+setTimeout(()=>tip.classList.remove('show'), 8000);
+</script>
+</body>
+</html>

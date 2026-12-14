@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>橘猫软萌图鉴 · Orange Tabby</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+/* ===== 基础与主题 ===== */
+:root{
+  --pink:#f7b06a; --pink-deep:#d4741f; --cream:#fffaf2; --milk:#fffdf9;
+  --lav:#f5d3ac; --lav-deep:#c08a4a; --blue:#eec9a0; --blue-deep:#a8722f;
+  --ink:#4a3524; --ink-soft:#94795f; --card:#ffffff;
+  --shadow:0 10px 30px rgba(205,150,180,.18);
+  --radius:26px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  color:var(--ink); background:var(--cream); overflow-x:hidden; line-height:1.8;
+}
+h1,h2,h3,.cute{font-family:"ZCOOL KuaiLe","Noto Sans SC","Microsoft YaHei",sans-serif;font-weight:400}
+img{display:block;max-width:100%}
+::selection{background:var(--pink);color:#fff}
+
+/* ===== 漂浮装饰 ===== */
+.floaties{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.floaties span{position:absolute;font-size:26px;opacity:.16;animation:drift 14s ease-in-out infinite}
+@keyframes drift{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-34px) rotate(10deg)}}
+
+/* ===== 顶部导航（sticky）===== */
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,253,249,.9);backdrop-filter:blur(10px);
+  border-bottom:2px dashed var(--pink);
+}
+.nav{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:10px 18px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;font-size:20px;color:var(--pink-deep)}
+.logo .cat{font-size:26px;animation:wiggle 3s ease-in-out infinite;display:inline-block}
+@keyframes wiggle{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+.nav nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.nav nav a{
+  text-decoration:none;color:var(--ink-soft);font-size:14px;padding:6px 12px;border-radius:999px;
+  transition:.25s;display:flex;align-items:center;
+}
+.nav nav a:hover{background:#ffe9ef;color:var(--pink-deep)}
+.nav nav a.on{background:var(--pink-deep);color:#fff}
+#progress{height:4px;background:linear-gradient(90deg,var(--pink),var(--lav),var(--blue));width:0%;transition:width .15s;border-radius:0 4px 4px 0}
+
+/* ===== 通用区块 ===== */
+main{position:relative;z-index:1}
+section{max-width:1080px;margin:0 auto;padding:88px 20px 40px}
+.sec-head{text-align:center;margin-bottom:38px}
+.sec-tag{
+  display:inline-flex;align-items:center;gap:6px;background:#fff;border:2px solid var(--pink);
+  color:var(--pink-deep);border-radius:999px;padding:4px 16px;font-size:14px;margin-bottom:12px;
+}
+.sec-head h2{font-size:clamp(26px,4vw,38px);color:var(--ink)}
+.sec-head p{color:var(--ink-soft);font-size:15px;margin-top:8px}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+
+/* 滚动显现动画 */
+.reveal{opacity:0;transform:translateY(46px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.3,1)}
+.reveal.show{opacity:1;transform:none}
+.reveal.d1{transition-delay:.12s}.reveal.d2{transition-delay:.24s}.reveal.d3{transition-delay:.36s}
+
+/* 图片框 */
+.ph{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);position:relative;cursor:pointer}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.ph:hover img{transform:scale(1.05)}
+.ph .badge{
+  position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.92);
+  border-radius:999px;padding:4px 14px;font-size:13px;color:var(--pink-deep);
+  display:flex;align-items:center;gap:5px;
+}
+
+/* ===== Hero ===== */
+#hero{
+  min-height:92vh;display:flex;align-items:center;justify-content:center;gap:48px;
+  max-width:1080px;margin:0 auto;padding:60px 20px;flex-wrap:wrap;
+}
+.hero-txt{flex:1 1 340px;max-width:520px}
+.hero-txt .hi{font-size:18px;color:var(--lav-deep);letter-spacing:2px}
+.hero-txt h1{font-size:clamp(40px,7vw,68px);line-height:1.25;margin:10px 0 16px}
+.hero-txt h1 em{font-style:normal;color:var(--pink-deep);position:relative}
+.hero-txt p{color:var(--ink-soft);font-size:16px}
+.hero-chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.hero-chips span{
+  background:#fff;border-radius:999px;padding:7px 16px;font-size:14px;box-shadow:var(--shadow);
+  display:inline-flex;align-items:center;gap:6px;
+}
+.hero-ph{flex:0 1 360px;position:relative}
+.hero-ph .ph{border-radius:46% 46% 40px 40px;border:6px solid #fff;aspect-ratio:3/4}
+.ear{position:absolute;top:-24px;width:64px;height:64px;background:#fff;border-radius:12px;transform:rotate(45deg);box-shadow:var(--shadow);z-index:-1}
+.ear.l{left:36px}.ear.r{right:36px}
+.scroll-hint{
+  margin-top:30px;display:inline-flex;align-items:center;gap:8px;color:var(--pink-deep);
+  font-size:15px;text-decoration:none;
+}
+.scroll-hint .arr{display:inline-block;animation:bounce 1.4s infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+
+/* ===== 定义 ===== */
+.def-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:stretch}
+.def-txt{padding:34px}
+.def-txt h3{font-size:24px;color:var(--pink-deep);margin-bottom:14px}
+.def-txt p{font-size:15px;color:var(--ink);margin-bottom:12px}
+.def-txt strong{color:var(--pink-deep)}
+.trait{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.trait div{
+  background:#fff3f6;border-radius:18px;padding:12px 14px;font-size:14px;
+  display:flex;align-items:center;gap:8px;
+}
+.def-ph .ph{height:100%;min-height:380px}
+
+/* ===== 历史时间线 ===== */
+.his-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:start}
+.timeline{position:relative;padding-left:26px}
+.timeline::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:3px;border-radius:3px;
+  background:linear-gradient(var(--pink),var(--lav),var(--blue))}
+.tl-item{position:relative;margin-bottom:22px;background:#fff;border-radius:20px;padding:16px 20px;box-shadow:var(--shadow)}
+.tl-item::before{content:"🐾";position:absolute;left:-30px;top:14px;font-size:16px}
+.tl-item .yr{font-family:"ZCOOL KuaiLe";color:var(--lav-deep);font-size:18px}
+.tl-item p{font-size:14px;color:var(--ink-soft)}
+.his-ph .ph{aspect-ratio:4/3}
+.his-note{margin-top:16px;background:#f3edff;border-radius:20px;padding:16px 18px;font-size:14px;color:var(--ink)}
+.his-note b{color:var(--lav-deep)}
+
+/* ===== 花色卡片 ===== */
+.pat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.pat{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;transition:transform .35s}
+.pat:hover{transform:translateY(-8px) rotate(-1deg)}
+.pat .ph{border-radius:0;box-shadow:none;aspect-ratio:4/5}
+.pat-body{padding:18px}
+.pat-body h3{font-size:20px;display:flex;align-items:center;gap:8px}
+.pat-body .en{font-size:12px;color:var(--ink-soft);letter-spacing:1px}
+.pat-body p{font-size:13.5px;color:var(--ink-soft);margin-top:8px}
+.pat-tag{display:inline-flex;align-items:center;font-size:12px;border-radius:999px;padding:2px 10px;margin-top:10px;color:#fff}
+.t-pink{background:var(--pink-deep)}.t-blue{background:var(--blue-deep)}.t-lav{background:var(--lav-deep)}.t-ink{background:#9b8794}
+.color-bar{margin-top:28px;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 26px}
+.color-bar h3{font-size:18px;color:var(--pink-deep);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.dots{display:flex;gap:14px;flex-wrap:wrap}
+.dots span{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;color:var(--ink-soft)}
+.dots i{width:20px;height:20px;border-radius:50%;display:inline-block;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.color-bar .extra{margin-top:12px;font-size:13.5px;color:var(--ink-soft)}
+
+/* ===== 品相 ===== */
+.look-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:30px;align-items:start}
+.look-phs{display:grid;gap:20px}
+.look-phs .ph.a{aspect-ratio:3/4}
+.look-phs .ph.b{aspect-ratio:16/9}
+.check-list{display:grid;gap:14px}
+.check{background:#fff;border-radius:20px;box-shadow:var(--shadow);padding:16px 20px;display:flex;gap:14px;align-items:flex-start}
+.check .ico{font-size:24px;line-height:1.4}
+.check h4{font-size:16px;color:var(--ink);display:flex;align-items:center;gap:6px}
+.check p{font-size:13.5px;color:var(--ink-soft)}
+.warn{margin-top:18px;background:#fff0f3;border:2px dashed var(--pink-deep);border-radius:20px;padding:16px 20px;font-size:14px}
+.warn b{color:var(--pink-deep)}
+
+/* ===== 挑选步骤 ===== */
+.pick-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:start}
+.steps{display:grid;gap:16px;counter-reset:step}
+.step{background:#fff;border-radius:20px;box-shadow:var(--shadow);padding:18px 20px 18px 66px;position:relative}
+.step::before{
+  counter-increment:step;content:counter(step);
+  position:absolute;left:18px;top:18px;width:34px;height:34px;border-radius:50%;
+  background:linear-gradient(135deg,var(--pink-deep),var(--lav-deep));color:#fff;
+  display:flex;align-items:center;justify-content:center;font-family:"ZCOOL KuaiLe";font-size:18px;
+}
+.step h4{font-size:16px;margin-bottom:4px}
+.step p{font-size:13.5px;color:var(--ink-soft)}
+.pick-phs{display:grid;gap:20px}
+.pick-phs .ph.a{aspect-ratio:1/1}
+.pick-phs .ph.b{aspect-ratio:3/2}
+.budget{margin-top:20px;background:#eef7ff;border-radius:20px;padding:16px 20px;font-size:13.5px}
+.budget b{color:var(--blue-deep)}
+
+/* ===== 全家福 ===== */
+#family{padding-bottom:70px}
+.fam-main .ph{aspect-ratio:16/8.6;background:#fff}
+.fam-main img{object-fit:contain;background:#fff}
+.fam-row{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px;align-items:stretch}
+.fam-row .ph{aspect-ratio:3/2}
+.fam-cap{
+  background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:26px 30px;
+  display:flex;flex-direction:column;justify-content:center;gap:8px;
+}
+.fam-cap h3{font-size:22px;color:var(--pink-deep)}
+.fam-cap p{font-size:14px;color:var(--ink-soft)}
+
+/* ===== 页脚 ===== */
+footer{background:#ffe9ef;text-align:center;padding:34px 20px;color:var(--ink-soft);font-size:13px}
+footer .cute{font-size:18px;color:var(--pink-deep);margin-bottom:6px}
+
+/* ===== 喵叫按钮 ===== */
+#meowBtn{
+  position:fixed;right:22px;bottom:24px;z-index:60;width:64px;height:64px;border-radius:50%;
+  border:none;cursor:pointer;background:linear-gradient(135deg,var(--pink-deep),var(--lav-deep));
+  color:#fff;font-size:26px;box-shadow:0 8px 24px rgba(255,143,171,.45);
+  display:flex;align-items:center;justify-content:center;transition:transform .25s;
+}
+#meowBtn:hover{transform:scale(1.1)}
+#meowBtn.playing{animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,143,171,.55)}70%{box-shadow:0 0 0 16px rgba(255,143,171,0)}}
+#meowTip{
+  position:fixed;right:96px;bottom:40px;z-index:60;background:#fff;color:var(--pink-deep);
+  border-radius:999px;padding:6px 16px;font-size:13px;box-shadow:var(--shadow);
+  opacity:0;pointer-events:none;transition:opacity .4s;white-space:nowrap;
+}
+#meowTip.show{opacity:1}
+
+/* ===== 响应式 ===== */
+@media (max-width:900px){
+  .pat-grid{grid-template-columns:1fr 1fr}
+  .def-grid,.his-grid,.look-grid,.pick-grid{grid-template-columns:1fr}
+  .fam-row{grid-template-columns:1fr}
+  section{padding-top:70px}
+}
+@media (max-width:520px){
+  .pat-grid{grid-template-columns:1fr}
+  .nav nav{margin-left:0}
+  .trait{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="floaties" aria-hidden="true">
+  <span style="left:6%;top:10%">🍊</span>
+  <span style="left:89%;top:13%;animation-delay:2s">🐾</span>
+  <span style="left:9%;top:60%;animation-delay:4s">🧡</span>
+  <span style="left:92%;top:54%;animation-delay:1s">🍊</span>
+  <span style="left:47%;top:87%;animation-delay:3s">☀️</span>
+  <span style="left:68%;top:34%;animation-delay:5s">🐟</span>
+</div>
+
+<!-- ===== 顶部导航 ===== -->
+<header>
+  <div class="nav">
+    <div class="logo cute"><span class="cat">🐱</span><span>布偶猫软萌图鉴</span></div>
+    <nav id="nav">
+      <a href="#define"><span><span>🐾 定义</span></span></a>
+      <a href="#history"><span><span>📜 历史</span></span></a>
+      <a href="#breeds"><span><span>🎨 花色</span></span></a>
+      <a href="#looks"><span><span>✨ 品相</span></span></a>
+      <a href="#pick"><span><span>🛒 挑选</span></span></a>
+      <a href="#family"><span><span>📸 全家福</span></span></a>
+    </nav>
+  </div>
+  <div id="progress"></div>
+</header>
+
+<main>
+
+<!-- ===== 视图：Hero ===== -->
+<section id="hero">
+<div class="hero-txt reveal show">
+    <div class="hi cute">ORANGE TABBY · 橘色虎斑猫</div>
+    <h1>你好呀，<br>我是<em>大橘</em>喵～</h1>
+    <p>我身上有太阳的颜色，肚子上有一整块软肉，饭点比闹钟还准。别人说十个橘猫九个胖，那第十个，正在赶来吃下一顿的路上。</p>
+    <div class="hero-chips">
+      <span>🍊 阳光配色</span><span>🍚 干饭冠军</span><span>😸 话多亲人</span><span>😹 表情包鼻祖</span>
+    </div>
+    <a class="scroll-hint cute" href="#define"><span>开始探索</span><span class="arr">⬇️</span></a>
+  </div>
+  <div class="hero-ph reveal show d1">
+    <i class="ear l"></i><i class="ear r"></i>
+    <div class="ph" data-meow>
+      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XjIebZTsTob7gwxaJgTciALvnCd" alt="橘猫白底竖版肖像">
+      <div class="badge"><span>🐾 点我会喵一声</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：定义 ===== -->
+<section id="define">
+<div class="sec-head reveal">
+    <div class="sec-tag"><span>🐾 第一站</span></div>
+    <h2>什么是橘猫？</h2>
+    <p>它不是品种，是一种「颜色的人生」</p>
+  </div>
+  <div class="def-grid">
+    <div class="card def-txt reveal">
+      <h3 class="cute">「橘」是毛色，不是品种 🍊</h3>
+      <p>这是最容易被误解的一点：<b>橘猫没有独立品种</b>。中华田园猫、美短、波斯、缅因、英短……只要携带橘色基因，都能生出橘色小猫。所谓「橘猫」，指的是被毛呈橘黄、且几乎总带着虎斑纹的那类个体。</p>
+      <p>橘色基因（O）坐落在 X 染色体上，公猫只要一条 X 带 O 就全橘，母猫要两条都带才会全橘。所以街上遇到的橘猫，<b>大约 80% 是公猫</b>——这解释了为什么「大橘」多是壮汉。</p>
+      <div class="trait">
+        <div><span>⚖️</span><span>常见 4–7 kg，胖起来轻松破 8 kg</span></div>
+        <div><span>⏳</span><span>寿命约 12–15 年（控制体重可更长）</span></div>
+        <div><span>🍚</span><span>食欲旺盛，需严格定量</span></div>
+        <div><span>😸</span><span>性格外向、爱叫、亲人度高</span></div>
+      </div>
+    </div>
+    <div class="def-ph reveal d1">
+      <div class="ph" data-meow>
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WLtEbRvR5ocdoCxdoxxcaRuMnSt" alt="胖大橘圆脸被托起特写">
+        <div class="badge"><span>🍊 一抱一手肉</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：历史 ===== -->
+<section id="history">
+<div class="sec-head reveal">
+    <div class="sec-tag"><span>📜 第二站</span></div>
+    <h2>橘猫的故事</h2>
+    <p>沿着商船与港口，一路橘到全世界</p>
+  </div>
+  <div class="his-grid">
+    <div class="timeline">
+      <div class="tl-item reveal"><div class="yr">古代 · 地中海与埃及</div><p>橘色虎斑的基因被认为起源于地中海沿岸与北非一带。家猫随商船往来，把这份「太阳色」带上了船——水手喜欢橘猫，因为它们显眼、好找、还能抓老鼠。</p></div>
+      <div class="tl-item reveal d1"><div class="yr">大航海时代 · 上船出海</div><p>欧洲商船普遍带猫防鼠，橘猫因性格大胆、不怕人，成了船猫里的常见面孔。港口城市因此成了橘猫密度最高的地方，一路传到美洲与亚洲。</p></div>
+      <div class="tl-item reveal d2"><div class="yr">20 世纪 · 走进漫画</div><p>橘色的「胖、懒、坏脾气」形象被漫画反复使用，慢慢变成了流行文化里的固定角色：圆肚子、爱吐槽、对食物有执念。橘猫的喜剧人设，就是这时候立起来的。</p></div>
+      <div class="tl-item reveal d3"><div class="yr">互联网时代 · 表情包之王</div><p>橘猫的脸圆、表情夸张、动作大，天生适合做表情包。它成了网上出现频率最高的猫色之一，「十个橘猫九个胖」也成了全民梗。</p></div>
+      <div class="tl-item reveal d3"><div class="yr">今天 · 最容易被领养的那只</div><p>在救助站里，橘猫往往最快被领走。但请记得：它易胖、它话多、它可能需要你花更多时间陪它消耗精力。</p></div>
+    </div>
+    <div class="his-ph reveal d1">
+      <div class="ph" data-meow>
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Mbl3bL56uoVO2UxAIGBcyRfFnch" alt="女子与橘猫在桌边休息">
+        <div class="badge"><span>☀️ 它总会凑过来</span></div>
+      </div>
+      <div class="his-note">🐾 <b>冷知识：</b>几乎所有橘猫都有虎斑纹——因为橘色基因会「解锁」虎斑表达。你在它额头上看到的那道 M 形纹路，就是虎斑猫的共同签名。所谓「纯橘无纹」，其实非常罕见。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：花色品种 ===== -->
+<section id="breeds">
+<div class="sec-head reveal">
+    <div class="sec-tag"><span>🎨 第三站</span></div>
+    <h2>橘猫的几种橘</h2>
+    <p>从深红虎斑，到奶油橘子汽水</p>
+  </div>
+  <div class="pat-grid">
+    <div class="pat reveal">
+      <div class="ph" data-meow><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FJf8bK3vcovcfkxCJW4c8Urin4b" alt="橘猫白底侧身站立全身"></div>
+      <div class="pat-body">
+        <h3 class="cute"><span>🍊 全橘虎斑</span></h3>
+        <div class="en"><span>Red Tabby</span></div>
+        <p><span>通体橘黄，虎斑纹清晰，额上 M 纹、身侧螺旋纹、尾巴环纹。颜色最正、最「橘」，也最显胖——因为深色纹路会把轮廓压没。</span></p>
+        <span class="pat-tag t-pink"><span>最正统</span></span>
+      </div>
+    </div>
+    <div class="pat reveal d1">
+      <div class="ph" data-meow><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NMAeb38SHoXghdxt7EocFEM4nKg" alt="橘白猫坐姿白胸白爪"></div>
+      <div class="pat-body">
+        <h3 class="cute"><span>🤍 橘白（橘上加白）</span></h3>
+        <div class="en"><span>Orange &amp; White</span></div>
+        <p><span>橘色打底，胸口、下巴、四爪是白的，俗称「橘白」。白毛会视觉上瘦一圈，一双白手套特别讨喜，是田园猫里最常见的配色。</span></p>
+        <span class="pat-tag t-lav"><span>显瘦款</span></span>
+      </div>
+    </div>
+    <div class="pat reveal d2">
+      <div class="ph" data-meow><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TfjAbRCWio9QenxfK7ncbJxvndb" alt="长毛橘猫蹲坐">
+        <div class="badge"><span>🌾 一身橘色长毛</span></div>
+      </div>
+      <div class="pat-body">
+        <h3 class="cute"><span>🌾 长毛橘</span></h3>
+        <div class="en"><span>Longhair Orange</span></div>
+        <p><span>长毛基因 + 橘色，蓬松到像一块刚出炉的吐司。常见于长毛田园猫、缅因、波斯混血，打理成本高，但出片率极高。</span></p>
+        <span class="pat-tag t-blue"><span>出片王</span></span>
+      </div>
+    </div>
+    <div class="pat reveal d3">
+      <div class="ph" data-meow><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CZm1bEj10orAvTxT4uMcBINKnYR" alt="红虎斑橘猫正脸绿眼"></div>
+      <div class="pat-body">
+        <h3 class="cute"><span>🍁 深红虎斑</span></h3>
+        <div class="en"><span>Deep Red Tabby</span></div>
+        <p><span>橘到发红棕，纹路近乎砖色，阳光下像烧过的铜。气场更足、更像小老虎，也更容易把灰尘显出来。</span></p>
+        <span class="pat-tag t-ink"><span>小老虎</span></span>
+      </div>
+    </div>
+  </div>
+  <div class="color-bar reveal">
+    <h3 class="cute"><span>🎨 毛色小知识</span></h3>
+    <div class="dots">
+      <span><i style="background:#f3d7a8"></i><span>奶油橘</span></span>
+      <span><i style="background:#eaa85e"></i><span>标准橘</span></span>
+      <span><i style="background:#cf7b2c"></i><span>深橘</span></span>
+      <span><i style="background:#a4531f"></i><span>红棕</span></span>
+    </div>
+    <p class="extra"><span>橘色的深浅由「红基因」的浓度与修饰基因共同决定，同一窝里能从浅奶油排到深砖红。<b>没有「越橘越纯」的说法</b>，橘猫本身就不是品种。挑的时候只需看：毛色是否均匀、虎斑是否清晰、皮肤有没有皮屑。</span></p>
+  </div>
+</section>
+
+<!-- ===== 视图：品相 ===== -->
+<section id="looks">
+<div class="sec-head reveal">
+    <div class="sec-tag"><span>✨ 第四站</span></div>
+    <h2>品相怎么看？</h2>
+    <p>橘猫看「健康」，比看「标准」更重要</p>
+  </div>
+  <div class="look-grid">
+    <div class="look-phs">
+      <div class="ph a reveal" data-meow>
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Lo2JbihH1ot7YKxQ1BIchlOLngh" alt="橘白猫绿眼面部特写">
+        <div class="badge"><span>👀 脸型与眼睛</span></div>
+      </div>
+      <div class="ph b reveal d1" data-meow>
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/N3vUbxm7bok5OsxgIl8c8nptnAb" alt="橘猫白底站立侧视全身">
+        <div class="badge"><span>🦴 体态与腰线</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="check-list">
+        <div class="check reveal"><span class="ico">😺</span><div><h4><span>脸型：圆而不塌</span></h4><p><span>橘猫多是田园猫，脸型无统一标准，但<b>要圆润、有腮、鼻梁直</b>。如果脸特别扁、鼻道窄、常流眼泪，可能有短头品种混血，需要留意呼吸问题。</span></p></div></div>
+        <div class="check reveal"><span class="ico">👀</span><div><h4><span>眼睛：清亮无泪痕</span></h4><p><span>橘猫眼睛多为绿、金绿或琥珀色。重点不是颜色，而是<b>眼角干净、无浓稠分泌物、第三眼睑不外露</b>。长期泪痕往往是鼻泪管或呼吸道问题。</span></p></div></div>
+        <div class="check reveal"><span class="ico">🐯</span><div><h4><span>虎斑：M 纹与螺旋纹</span></h4><p><span>额头 M 纹、身侧螺旋（经典虎斑）、四肢横纹、尾尖深色，都是加分项。纹路清晰、左右大致对称的橘猫，看着更「精神」。</span></p></div></div>
+        <div class="check reveal"><span class="ico">⚖️</span><div><h4><span>体态：摸得到肋骨，看不到骨头</span></h4><p><span>橘猫最大的品相问题就是胖。站在猫身后看，<b>腰线应该内收</b>；摸肋骨要能摸到但不硌手。肚子下垂成一坨「原始袋」是正常的，但整体呈圆桶形就是超重了。</span></p></div></div>
+        <div class="check reveal"><span class="ico">🧶</span><div><h4><span>被毛与皮肤</span></h4><p><span>毛要顺、有光泽、根根分明；拨开看<b>没有黑色小点（跳蚤粪便）、没有皮屑、没有秃斑</b>。橘色毛容易显脏，脏得快的猫要检查是不是自己清理不到位。</span></p></div></div>
+      </div>
+      <div class="warn reveal d1"><span><b>⚠️ 小提醒：</b>橘猫（尤其公橘）是<b>尿道堵塞</b>的高危群体。日常必须保证饮水（流动水、湿粮、多点水碗都行），一旦发现它频繁进猫砂盆却尿不出、叫唤、舔下腹，立刻送医，这是能在 24 小时内致命的急症。</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：如何挑选 ===== -->
+<section id="pick">
+<div class="sec-head reveal">
+    <div class="sec-tag"><span>🛒 第五站</span></div>
+    <h2>如何选到适合自己的橘猫？</h2>
+    <p>五步走，别只看它可爱就抱回家</p>
+  </div>
+  <div class="pick-grid">
+    <div>
+      <div class="steps">
+        <div class="step reveal"><h4><span>先接受「它一定会胖」这件事</span></h4><p><span>橘猫食欲好、叫声大、会撒娇要饭。你要做的不是「少喂一点」，而是<b>定量喂 + 每天称体重 + 陪它玩到喘</b>。管不住嘴的橘猫，五岁就会有关节和血糖问题。</span></p></div>
+        <div class="step reveal d1"><h4><span>想清楚你能不能接受「话多」</span></h4><p><span>橘猫普遍爱叫、爱参与、爱跟着你走。喜欢安静独处的人，可能会被它吵到；但如果你想要一只有回应的猫，它会非常合拍。</span></p></div>
+        <div class="step reveal d2"><h4><span>优先考虑领养</span></h4><p><span>橘猫在救助站里数量多、性格好，是最适合领养的群体。领养能省下买猫钱，还能直接看到成年后的体型和性格，比买幼猫更「所见即所得」。</span></p></div>
+        <div class="step reveal d3"><h4><span>重点查尿路与牙齿</span></h4><p><span>公猫重点看排尿是否顺畅、有无结晶史；全部橘猫都要看牙龈有没有红肿（口炎在田园猫里不罕见）。要求看疫苗本与驱虫记录。</span></p></div>
+        <div class="step reveal d3"><h4><span>给它准备好「消耗精力的东西」</span></h4><p><span>逗猫棒、猫爬架、漏食球。橘猫的胖，八成是「吃得多 + 动得少」。把猫粮藏进漏食球，是最省力的减肥法。</span></p></div>
+      </div>
+      <div class="budget reveal d3"><span><b>💰 参考预算（国内）：</b>领养基本 0–500 元（含体检绝育补贴）；猫舍的橘色英短/美短 2000–6000 元；每月饲养 300–600 元，肥胖相关的检查与处方粮是额外支出。价格仅供参考。</span></div>
+    </div>
+    <div class="pick-phs">
+      <div class="ph a reveal d1" data-meow>
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/IkMkbsNAbobhPWxpUKCciSiqnsf" alt="两个月小橘猫坐姿仰头">
+        <div class="badge"><span>🍼 小橘也会变巨橘</span></div>
+      </div>
+      <div class="ph b reveal d2" data-meow>
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Ytmfbz5NaoUAH9x09iacn86gnxd" alt="橘白幼猫在木地板上抬头">
+        <div class="badge"><span>🧡 领养优先</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：全家福 ===== -->
+<section id="family">
+<div class="sec-head reveal">
+    <div class="sec-tag"><span>📸 终点站</span></div>
+    <h2>橘猫家族大合照！</h2>
+    <p>四颗橘子，散在门口各晒各的太阳</p>
+  </div>
+  <div class="fam-main reveal" >
+    <div class="ph" data-meow>
+      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/UrbDbxo1moamXnxaZTNclNQSnKu" alt="四只橘猫在门口的水泥地上晒太阳">
+      <div class="badge"><span>☀️ 四只橘子，一起晒背</span></div>
+    </div>
+  </div>
+  <div class="fam-row">
+    <div class="ph reveal d1" data-meow>
+      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HIPrbuxK2ozKTexRR0OcgEE1nxc" alt="六只橘色幼猫挤在红边猫窝里">
+      <div class="badge"><span>🍊 一筐刚出锅的小橘子</span></div>
+    </div>
+    <div class="fam-cap reveal d2">
+      <h3 class="cute">看完啦，心动了吗？🐾</h3>
+      <p><span>它会偷你的鸡胸肉、会在凌晨四点叫你起床、会把毛掉在你所有深色衣服上。但它也会在你开门的那一刻冲过来，一路喵到你摸它为止。</span></p>
+      <p><span>橘猫的好，是「热」。它像一颗小太阳，走到哪儿都自带声音和温度。你只要管住它的饭碗，它就能陪你很久很久。</span></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="cute">🐾 橘猫软萌图鉴 · 用爱发电的云吸猫页面 🐾</div>
+  <div><span>图片来源于网络搜索，仅作科普展示 · 价格与健康信息仅供参考，请以专业机构与兽医意见为准</span></div>
+</footer>
+
+<!-- ===== 喵叫背景音 ===== -->
+<audio id="meowLoop" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HnrHb1nr7o3zU2xFOydcBUEqncw" loop preload="auto"></audio>
+<audio id="meowOnce" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HnrHb1nr7o3zU2xFOydcBUEqncw" preload="auto"></audio>
+<button id="meowBtn" title="开关喵叫背景音" aria-label="开关喵叫背景音">🔇</button>
+<div id="meowTip"><span>点我开启喵叫背景音～</span></div>
+
+<script>
+/* ===== 滚动显现 ===== */
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target);} });
+},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ===== 进度条 + 导航高亮 ===== */
+const bar = document.getElementById('progress');
+const links = [...document.querySelectorAll('#nav a')];
+const secs = links.map(a=>document.querySelector(a.getAttribute('href')));
+function onScroll(){
+  const h = document.documentElement;
+  bar.style.width = (h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+  let idx = -1;
+  secs.forEach((s,i)=>{ if(s && s.getBoundingClientRect().top < innerHeight*0.4) idx = i; });
+  links.forEach((a,i)=>a.classList.toggle('on', i===idx));
+}
+addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+/* ===== 喵叫逻辑 ===== */
+const loop = document.getElementById('meowLoop');
+const once = document.getElementById('meowOnce');
+const btn = document.getElementById('meowBtn');
+const tip = document.getElementById('meowTip');
+let playing = false;
+loop.volume = .55; once.volume = .8;
+
+btn.addEventListener('click', ()=>{
+  if(playing){ loop.pause(); playing=false; btn.textContent='🔇'; btn.classList.remove('playing'); }
+  else{
+    loop.play().then(()=>{
+      playing=true; btn.textContent='🔊'; btn.classList.add('playing'); tip.classList.remove('show');
+    }).catch(()=>{ tip.querySelector('span').textContent='音频加载失败，稍后再试喵'; tip.classList.add('show'); });
+  }
+});
+/* 点击任意猫咪照片喵一声 */
+document.querySelectorAll('[data-meow]').forEach(el=>{
+  el.addEventListener('click', ()=>{ once.currentTime=0; once.play().catch(()=>{}); });
+});
+/* 入场小提示 */
+setTimeout(()=>{ if(!playing) tip.classList.add('show'); }, 1800);
+setTimeout(()=>tip.classList.remove('show'), 8000);
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "哈士奇",
+  "species": "dog",
+  "emoji": "🐺",
+  "tagline": "拆家表演艺术家，长得凶，活得憨。",
+  "alias": [
+    "二哈",
+    "雪橇犬",
+    "husky"
+  ],
+  "order": 60,
+  "page": "index.html",
+  "cover": "cover.jpg"
+}

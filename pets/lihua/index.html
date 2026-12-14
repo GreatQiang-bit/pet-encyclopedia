@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>狸花猫软萌图鉴 · Dragon Li</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+/* ===== 基础与主题 ===== */
+:root{
+  --pink:#a8c98f; --pink-deep:#6f9a5a; --cream:#f8fbf4; --milk:#fffdf9;
+  --lav:#d9c9a3; --lav-deep:#a08a5e; --blue:#8fb8a8; --blue-deep:#4f7f6e;
+  --ink:#3f4a3a; --ink-soft:#7c8a74; --card:#ffffff;
+  --shadow:0 10px 30px rgba(205,150,180,.18);
+  --radius:26px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  color:var(--ink); background:var(--cream); overflow-x:hidden; line-height:1.8;
+}
+h1,h2,h3,.cute{font-family:"ZCOOL KuaiLe","Noto Sans SC","Microsoft YaHei",sans-serif;font-weight:400}
+img{display:block;max-width:100%}
+::selection{background:var(--pink);color:#fff}
+
+/* ===== 漂浮装饰 ===== */
+.floaties{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.floaties span{position:absolute;font-size:26px;opacity:.16;animation:drift 14s ease-in-out infinite}
+@keyframes drift{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-34px) rotate(10deg)}}
+
+/* ===== 顶部导航（sticky）===== */
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,253,249,.9);backdrop-filter:blur(10px);
+  border-bottom:2px dashed var(--pink);
+}
+.nav{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:10px 18px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;font-size:20px;color:var(--pink-deep)}
+.logo .cat{font-size:26px;animation:wiggle 3s ease-in-out infinite;display:inline-block}
+@keyframes wiggle{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+.nav nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.nav nav a{
+  text-decoration:none;color:var(--ink-soft);font-size:14px;padding:6px 12px;border-radius:999px;
+  transition:.25s;display:flex;align-items:center;
+}
+.nav nav a:hover{background:#ffe9ef;color:var(--pink-deep)}
+.nav nav a.on{background:var(--pink-deep);color:#fff}
+#progress{height:4px;background:linear-gradient(90deg,var(--pink),var(--lav),var(--blue));width:0%;transition:width .15s;border-radius:0 4px 4px 0}
+
+/* ===== 通用区块 ===== */
+main{position:relative;z-index:1}
+section{max-width:1080px;margin:0 auto;padding:88px 20px 40px}
+.sec-head{text-align:center;margin-bottom:38px}
+.sec-tag{
+  display:inline-flex;align-items:center;gap:6px;background:#fff;border:2px solid var(--pink);
+  color:var(--pink-deep);border-radius:999px;padding:4px 16px;font-size:14px;margin-bottom:12px;
+}
+.sec-head h2{font-size:clamp(26px,4vw,38px);color:var(--ink)}
+.sec-head p{color:var(--ink-soft);font-size:15px;margin-top:8px}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+
+/* 滚动显现动画 */
+.reveal{opacity:0;transform:translateY(46px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.3,1)}
+.reveal.show{opacity:1;transform:none}
+.reveal.d1{transition-delay:.12s}.reveal.d2{transition-delay:.24s}.reveal.d3{transition-delay:.36s}
+
+/* 图片框 */
+.ph{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);position:relative;cursor:pointer}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.ph:hover img{transform:scale(1.05)}
+.ph .badge{
+  position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.92);
+  border-radius:999px;padding:4px 14px;font-size:13px;color:var(--pink-deep);
+  display:flex;align-items:center;gap:5px;
+}
+
+/* ===== Hero ===== */
+#hero{
+  min-height:92vh;display:flex;align-items:center;justify-content:center;gap:48px;
+  max-width:1080px;margin:0 auto;padding:60px 20px;flex-wrap:wrap;
+}
+.hero-txt{flex:1 1 340px;max-width:520px}
+.hero-txt .hi{font-size:18px;color:var(--lav-deep);letter-spacing:2px}
+.hero-txt h1{font-size:clamp(40px,7vw,68px);line-height:1.25;margin:10px 0 16px}
+.hero-txt h1 em{font-style:normal;color:var(--pink-deep);position:relative}
+.hero-txt p{color:var(--ink-soft);font-size:16px}
+.hero-chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.hero-chips span{
+  background:#fff;border-radius:999px;padding:7px 16px;font-size:14px;box-shadow:var(--shadow);
+  display:inline-flex;align-items:center;gap:6px;
+}
+.hero-ph{flex:0 1 360px;position:relative}
+.hero-ph .ph{border-radius:46% 46% 40px 40px;border:6px solid #fff;aspect-ratio:3/4}
+.ear{position:absolute;top:-24px;width:64px;height:64px;background:#fff;border-radius:12px;transform:rotate(45deg);box-shadow:var(--shadow);z-index:-1}
+.ear.l{left:36px}.ear.r{right:36px}
+.scroll-hint{
+  margin-top:30px;display:inline-flex;align-items:center;gap:8px;color:var(--pink-deep);
+  font-size:15px;text-decoration:none;
+}
+.scroll-hint .arr{display:inline-block;animation:bounce 1.4s infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+
+/* ===== 定义 ===== */
+.def-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:stretch}
+.def-txt{padding:34px}
+.def-txt h3{font-size:24px;color:var(--pink-deep);margin-bottom:14px}
+.def-txt p{font-size:15px;color:var(--ink);margin-bottom:12px}
+.def-txt strong{color:var(--pink-deep)}
+.trait{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.trait div{
+  background:#fff3f6;border-radius:18px;padding:12px 14px;font-size:14px;
+  display:flex;align-items:center;gap:8px;
+}
+.def-ph .ph{height:100%;min-height:380px}
+
+/* ===== 历史时间线 ===== */
+.his-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:start}
+.timeline{position:relative;padding-left:26px}
+.timeline::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:3px;border-radius:3px;
+  background:linear-gradient(var(--pink),var(--lav),var(--blue))}
+.tl-item{position:relative;margin-bottom:22px;background:#fff;border-radius:20px;padding:16px 20px;box-shadow:var(--shadow)}
+.tl-item::before{content:"🐾";position:absolute;left:-30px;top:14px;font-size:16px}
+.tl-item .yr{font-family:"ZCOOL KuaiLe";color:var(--lav-deep);font-size:18px}
+.tl-item p{font-size:14px;color:var(--ink-soft)}
+.his-ph .ph{aspect-ratio:4/3}
+.his-note{margin-top:16px;background:#f3edff;border-radius:20px;padding:16px 18px;font-size:14px;color:var(--ink)}
+.his-note b{color:var(--lav-deep)}
+
+/* ===== 花色卡片 ===== */
+.pat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.pat{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;transition:transform .35s}
+.pat:hover{transform:translateY(-8px) rotate(-1deg)}
+.pat .ph{border-radius:0;box-shadow:none;aspect-ratio:4/5}
+.pat-body{padding:18px}
+.pat-body h3{font-size:20px;display:flex;align-items:center;gap:8px}
+.pat-body .en{font-size:12px;color:var(--ink-soft);letter-spacing:1px}
+.pat-body p{font-size:13.5px;color:var(--ink-soft);margin-top:8px}
+.pat-tag{display:inline-flex;align-items:center;font-size:12px;border-radius:999px;padding:2px 10px;margin-top:10px;color:#fff}
+.t-pink{background:var(--pink-deep)}.t-blue{background:var(--blue-deep)}.t-lav{background:var(--lav-deep)}.t-ink{background:#9b8794}
+.color-bar{margin-top:28px;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 26px}
+.color-bar h3{font-size:18px;color:var(--pink-deep);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.dots{display:flex;gap:14px;flex-wrap:wrap}
+.dots span{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;color:var(--ink-soft)}
+.dots i{width:20px;height:20px;border-radius:50%;display:inline-block;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.color-bar .extra{margin-top:12px;font-size:13.5px;color:var(--ink-soft)}
+
+/* ===== 品相 ===== */
+.look-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:30px;align-items:start}
+.look-phs{display:grid;gap:20px}
+.look-phs .ph.a{aspect-ratio:3/4}
+.look-phs .ph.b{aspect-ratio:16/9}
+.check-list{display:grid;gap:14px}
+.check{background:#fff;border-radius:20px;box-shadow:var(--shadow);padding:16px 20px;display:flex;gap:14px;align-items:flex-start}
+.check .ico{font-size:24px;line-height:1.4}
+.check h4{font-size:16px;color:var(--ink);display:flex;align-items:center;gap:6px}
+.check p{font-size:13.5px;color:var(--ink-soft)}
+.warn{margin-top:18px;background:#fff0f3;border:2px dashed var(--pink-deep);border-radius:20px;padding:16px 20px;font-size:14px}
+.warn b{color:var(--pink-deep)}
+
+/* ===== 挑选步骤 ===== */
+.pick-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:start}
+.steps{display:grid;gap:16px;counter-reset:step}
+.step{background:#fff;border-radius:20px;box-shadow:var(--shadow);padding:18px 20px 18px 66px;position:relative}
+.step::before{
+  counter-increment:step;content:counter(step);
+  position:absolute;left:18px;top:18px;width:34px;height:34px;border-radius:50%;
+  background:linear-gradient(135deg,var(--pink-deep),var(--lav-deep));color:#fff;
+  display:flex;align-items:center;justify-content:center;font-family:"ZCOOL KuaiLe";font-size:18px;
+}
+.step h4{font-size:16px;margin-bottom:4px}
+.step p{font-size:13.5px;color:var(--ink-soft)}
+.pick-phs{display:grid;gap:20px}
+.pick-phs .ph.a{aspect-ratio:1/1}
+.pick-phs .ph.b{aspect-ratio:3/2}
+.budget{margin-top:20px;background:#eef7ff;border-radius:20px;padding:16px 20px;font-size:13.5px}
+.budget b{color:var(--blue-deep)}
+
+/* ===== 全家福 ===== */
+#family{padding-bottom:70px}
+.fam-main .ph{aspect-ratio:16/8.6;background:#fff}
+.fam-main img{object-fit:contain;background:#fff}
+.fam-row{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px;align-items:stretch}
+.fam-row .ph{aspect-ratio:3/2}
+.fam-cap{
+  background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:26px 30px;
+  display:flex;flex-direction:column;justify-content:center;gap:8px;
+}
+.fam-cap h3{font-size:22px;color:var(--pink-deep)}
+.fam-cap p{font-size:14px;color:var(--ink-soft)}
+
+/* ===== 页脚 ===== */
+footer{background:#ffe9ef;text-align:center;padding:34px 20px;color:var(--ink-soft);font-size:13px}
+footer .cute{font-size:18px;color:var(--pink-deep);margin-bottom:6px}
+
+/* ===== 喵叫按钮 ===== */
+#meowBtn{
+  position:fixed;right:22px;bottom:24px;z-index:60;width:64px;height:64px;border-radius:50%;
+  border:none;cursor:pointer;background:linear-gradient(135deg,var(--pink-deep),var(--lav-deep));
+  color:#fff;font-size:26px;box-shadow:0 8px 24px rgba(255,143,171,.45);
+  display:flex;align-items:center;justify-content:center;transition:transform .25s;
+}
+#meowBtn:hover{transform:scale(1.1)}
+#meowBtn.playing{animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,143,171,.55)}70%{box-shadow:0 0 0 16px rgba(255,143,171,0)}}
+#meowTip{
+  position:fixed;right:96px;bottom:40px;z-index:60;background:#fff;color:var(--pink-deep);
+  border-radius:999px;padding:6px 16px;font-size:13px;box-shadow:var(--shadow);
+  opacity:0;pointer-events:none;transition:opacity .4s;white-space:nowrap;
+}
+#meowTip.show{opacity:1}
+
+/* ===== 响应式 ===== */
+@media (max-width:900px){
+  .pat-grid{grid-template-columns:1fr 1fr}
+  .def-grid,.his-grid,.look-grid,.pick-grid{grid-template-columns:1fr}
+  .fam-row{grid-template-columns:1fr}
+  section{padding-top:70px}
+}
+@media (max-width:520px){
+  .pat-grid{grid-template-columns:1fr}
+  .nav nav{margin-left:0}
+  .trait{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="floaties" aria-hidden="true">
+  <span style="left:6%;top:14%">🐾</span>
+  <span style="left:88%;top:10%;animation-delay:2s">🌿</span>
+  <span style="left:12%;top:64%;animation-delay:4s">🐟</span>
+  <span style="left:92%;top:56%;animation-delay:1s">🐾</span>
+  <span style="left:46%;top:86%;animation-delay:3s">💚</span>
+  <span style="left:70%;top:30%;animation-delay:5s">🐾</span>
+</div>
+
+<!-- ===== 顶部导航 ===== -->
+<header>
+  <div class="nav">
+    <div class="logo cute"><span class="cat">🐱</span><span>布偶猫软萌图鉴</span></div>
+    <nav id="nav">
+      <a href="#define"><span><span>🐾 定义</span></span></a>
+      <a href="#history"><span><span>📜 历史</span></span></a>
+      <a href="#breeds"><span><span>🎨 花色</span></span></a>
+      <a href="#looks"><span><span>✨ 品相</span></span></a>
+      <a href="#pick"><span><span>🛒 挑选</span></span></a>
+      <a href="#family"><span><span>📸 全家福</span></span></a>
+    </nav>
+  </div>
+  <div id="progress"></div>
+</header>
+
+<main>
+
+<!-- ===== 视图：Hero ===== -->
+<section id="hero">
+<div class="hero-txt reveal show">
+    <div class="hi cute">DRAGON LI · 中国狸花猫</div>
+    <h1>你好呀，<br>我是<em>狸花猫</em>喵～</h1>
+    <p>一身虎纹像披了件小豹纹外套，眼线天生就画得比我好。我不用花钱买，却能在世界纯种猫名册上拥有自己的名字——我是中国狸花猫。</p>
+    <div class="hero-chips">
+      <span>🇨🇳 中国本土猫</span><span>🐯 自带虎纹</span><span>💪 抗病好养</span><span>🐭 捕鼠冠军</span>
+    </div>
+    <a class="scroll-hint cute" href="#define"><span>开始探索</span><span class="arr">⬇️</span></a>
+  </div>
+  <div class="hero-ph reveal show d1">
+    <i class="ear l"></i><i class="ear r"></i>
+    <div class="ph" data-meow>
+      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VWYgbyWwOoq50BxTxAxcxLlynwg" alt="狸花猫特写">
+      <div class="badge"><span>🐾 点我会喵一声</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：定义 ===== -->
+<section id="define">
+<div class="sec-head reveal">
+    <div class="sec-tag"><span>🐾 第一站</span></div>
+    <h2>什么是狸花猫？</h2>
+    <p>中国人养了一千多年的「国猫」</p>
+  </div>
+  <div class="def-grid">
+    <div class="card def-txt reveal">
+      <h3 class="cute">「狸」是花纹，不是品种名 🐯</h3>
+      <p>狸花猫是中华田园猫里最有代表性的一支，因身上<b>黑褐相间的鱼骨状虎斑</b>像狸（小型野猫）而得名。它不是外来品种，而是中国土地上自然繁衍了上千年的本土猫。</p>
+      <p>2010 年，中国狸花猫以 <b>Dragon Li</b> 之名被 CFA 收录为实验性品种，成为少数走上国际名册的中国本土猫。它体格结实、适应力强、捕鼠本领高，是无数中国家庭记忆里的那只「猫」。</p>
+      <div class="trait">
+        <div><span>⚖️</span><span>成年约 3.5–7 kg，肌肉结实</span></div>
+        <div><span>⏳</span><span>寿命可达 15–20 年</span></div>
+        <div><span>🧬</span><span>本土自然品种，抗病力强</span></div>
+        <div><span>🏅</span><span>国际名 Dragon Li</span></div>
+      </div>
+    </div>
+    <div class="def-ph reveal d1">
+      <div class="ph" data-meow>
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QGGXbUZhSo9o7Yx2qeacRjr8njc" alt="狸花猫叼着老鼠">
+        <div class="badge"><span>🐭 刻在基因里的捕鼠本能</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：历史 ===== -->
+<section id="history">
+<div class="sec-head reveal">
+    <div class="sec-tag"><span>📜 第二站</span></div>
+    <h2>狸花猫的历史</h2>
+    <p>从农家院墙，到国际猫协的名册</p>
+  </div>
+  <div class="his-grid">
+    <div class="timeline">
+      <div class="tl-item reveal"><div class="yr">宋代 · 已有记载</div><p>古人把身上带虎斑的猫称作「狸花」，宋代《武林旧事》里就记载了临安城里的「猫市」，狸花猫是民间最常见的家猫。</p></div>
+      <div class="tl-item reveal d1"><div class="yr">千年 · 农家守护者</div><p>在漫长的农耕社会里，狸花猫靠捕鼠换取一席之地，也因此在民间被叫作「护粮猫」。它的体格与本能，就是被这样的生活筛选出来的。</p></div>
+      <div class="tl-item reveal d2"><div class="yr">1990s · 开始被重视</div><p>随着本土猫保护意识抬头，繁育者开始系统梳理狸花猫的体态与花色标准，尝试把它从「土猫」变成有标准的品种。</p></div>
+      <div class="tl-item reveal d3"><div class="yr">2010 · 走向国际</div><p>中国狸花猫以「Dragon Li」之名被 CFA 接受为实验性品种，成为中国本土猫里少数拥有国际品种名的存在。</p></div>
+      <div class="tl-item reveal d3"><div class="yr">今天 · 国猫回归</div><p>「狸花猫才是最好看的猫」成了社交平台上的高频感慨。它不需要血统证书，也已经赢回了中国家庭的心。</p></div>
+    </div>
+    <div class="his-ph reveal d1">
+      <div class="ph" data-meow>
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VCT0bmD8komYt9xMveych2gLn5v" alt="狸花猫在主人怀里撒娇">
+        <div class="badge"><span>🌿 院子、屋檐、灶台边</span></div>
+      </div>
+      <div class="his-note">🐾 <b>冷知识：</b>狸花猫的虎纹并不是单纯的「好看」。鱼骨状条纹能在草丛和树影里打散身形轮廓，是天生的伪装色——它是真正为野外生活打磨过的猫。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：花色品种 ===== -->
+<section id="breeds">
+<div class="sec-head reveal">
+    <div class="sec-tag"><span>🎨 第三站</span></div>
+    <h2>狸花猫的花色家族</h2>
+    <p>同一身虎纹，能穿出好几种气质</p>
+  </div>
+  <div class="pat-grid">
+    <div class="pat reveal">
+      <div class="ph" data-meow><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LjlXblL4fojD4xxfCNkclVYWnDc" alt="标准狸花猫"></div>
+      <div class="pat-body">
+        <h3 class="cute"><span>🐯 标准狸花</span></h3>
+        <div class="en"><span>Brown Mackerel Tabby</span></div>
+        <p><span>棕灰底配黑色鱼骨纹，额上有「M」字，眼线从头拉到脸颊，标准里的标标准准。</span></p>
+        <span class="pat-tag t-pink"><span>最正</span></span>
+      </div>
+    </div>
+    <div class="pat reveal d1">
+      <div class="ph" data-meow><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GHOPbVA9To8CTbxvE7rc0zf3nze" alt="黄狸花橘猫"></div>
+      <div class="pat-body">
+        <h3 class="cute"><span>🍊 黄狸花</span></h3>
+        <div class="en"><span>Orange Tabby</span></div>
+        <p><span>就是大家说的「橘猫」本橘，虎纹橙黄，性格往往最松弛、最能吃，也最会撒娇。</span></p>
+        <span class="pat-tag t-lav"><span>干饭王</span></span>
+      </div>
+    </div>
+    <div class="pat reveal d2">
+      <div class="ph" data-meow><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ZHkHbqNAjo3wXWxwlI5cMWf2nac" alt="狸花加白猫"></div>
+      <div class="pat-body">
+        <h3 class="cute"><span>🤍 狸花加白</span></h3>
+        <div class="en"><span>Tabby and White</span></div>
+        <p><span>背上虎纹、胸口和四爪雪白，像穿了件白衬衫配白袜子，最清爽讨喜的一款。</span></p>
+        <span class="pat-tag t-blue"><span>清爽系</span></span>
+      </div>
+    </div>
+    <div class="pat reveal d3">
+      <div class="ph" data-meow><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QAERblMYiogkCcxp9Q2clEUOn0d" alt="黑虎斑猫"></div>
+      <div class="pat-body">
+        <h3 class="cute"><span>🖤 黑狸花</span></h3>
+        <div class="en"><span>Black Tabby</span></div>
+        <p><span>底色极深、虎纹几乎融进黑里，远看像只小黑猫，近看才能发现暗纹在流动。</span></p>
+        <span class="pat-tag t-ink"><span>冷面系</span></span>
+      </div>
+    </div>
+  </div>
+  <div class="color-bar reveal">
+    <h3 class="cute"><span>🎨 眼睛，是狸花猫的第二张脸</span></h3>
+    <div class="dots">
+      <span><i style="background:#7fa650"></i><span>草绿</span></span>
+      <span><i style="background:#b9c46a"></i><span>黄绿</span></span>
+      <span><i style="background:#d8b44a"></i><span>琥珀</span></span>
+      <span><i style="background:#9a8a4a"></i><span>铜金</span></span>
+    </div>
+    <p class="extra"><span>标准狸花猫的眼睛多为<b>绿色或黄绿色</b>，越清亮越好看。再配上天生上扬的眼线和额头的「M」字，这张脸几乎不用化妆。</span></p>
+  </div>
+</section>
+
+<!-- ===== 视图：品相 ===== -->
+<section id="looks">
+<div class="sec-head reveal">
+    <div class="sec-tag"><span>✨ 第四站</span></div>
+    <h2>品相怎么看？</h2>
+    <p>五个部位，认出「一只好狸花」</p>
+  </div>
+  <div class="look-grid">
+    <div class="look-phs">
+      <div class="ph a reveal" data-meow>
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XgCNbMT5XozSRWxLKJecHywBn4c" alt="狸花猫眼睛与眼线特写">
+        <div class="badge"><span>👀 眼线 + 额头 M 字</span></div>
+      </div>
+      <div class="ph b reveal d1" data-meow>
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GltVb77N9ojGzzxMnVPcfFgynEf" alt="狸花猫全身站姿">
+        <div class="badge"><span>🦴 短毛 + 结实骨架</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="check-list">
+        <div class="check reveal"><span class="ico">🐯</span><div><h4><span>虎纹走向</span></h4><p><span>标准要求「鱼骨纹」：从脊背向两侧分出的细密纵纹，像鱼骨头。纹路越清晰连贯、左右越对称越好看。</span></p></div></div>
+        <div class="check reveal"><span class="ico">👀</span><div><h4><span>眼睛与眼线</span></h4><p><span>眼睛大而圆，多为绿或黄绿；从眼角向脸颊延伸的深色「眼线」要明显，额头有清晰的「M」形纹。</span></p></div></div>
+        <div class="check reveal"><span class="ico">🎭</span><div><h4><span>头型与口吻</span></h4><p><span>头部呈圆润的六角形，脸颊饱满、口吻略方。脸太尖、额纹糊成一团的，通常不算好品相。</span></p></div></div>
+        <div class="check reveal"><span class="ico">🦴</span><div><h4><span>骨架与体态</span></h4><p><span>中等体格、肌肉紧实，四肢有力、爪垫厚。狸花猫不该是软绵绵的胖子，也不该瘦得只剩骨架。</span></p></div></div>
+        <div class="check reveal"><span class="ico">✨</span><div><h4><span>毛质</span></h4><p><span>短而密、贴身有光泽，底绒不多。手摸上去应该顺滑有弹性，粗糙打结往往说明营养或皮肤有问题。</span></p></div></div>
+      </div>
+      <div class="warn reveal d1"><span><b>⚠️ 小提醒：</b>狸花猫是自然品种，所谓「纯不纯」更多看花纹与体态，不必迷信证书。真正该在意的是<b>精神状态、食欲、眼睛鼻子干净、有无腹泻</b>——健康的本土猫，比任何品相都值钱。</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：如何挑选 ===== -->
+<section id="pick">
+<div class="sec-head reveal">
+    <div class="sec-tag"><span>🛒 第五站</span></div>
+    <h2>如何选到适合自己的狸花？</h2>
+    <p>五步走，把「国猫」带回家</p>
+  </div>
+  <div class="pick-grid">
+    <div>
+      <div class="steps">
+        <div class="step reveal"><h4><span>优先考虑领养</span></h4><p><span>狸花猫数量多、救助资源也多。城市里的领养机构常有健康的狸花等待家庭，比买更省心，也更救一条命。</span></p></div>
+        <div class="step reveal d1"><h4><span>接受它的「野性」</span></h4><p><span>它运动量大、好奇心强、爱爬高、爱开柜子，也保留了很强的捕猎欲。家里要封窗、收好电线，最好有高层猫爬架。</span></p></div>
+        <div class="step reveal d2"><h4><span>看性格比看花纹重要</span></h4><p><span>狸花猫个体差异很大：有的黏人成精，有的独立高冷。现场抱一抱、逗一逗，选那只愿意靠近你的。</span></p></div>
+        <div class="step reveal d3"><h4><span>查健康三件事</span></h4><p><span>看精神与食欲、眼睛鼻子是否干净、屁股有无污渍；2 月龄以上应完成首次驱虫与疫苗，并索要记录。</span></p></div>
+        <div class="step reveal d3"><h4><span>满 2–3 月龄再接，做好封窗</span></h4><p><span>太早离乳容易应激。接回家先隔离一周，备好猫砂盆与抓板；高层住户务必装好防护网。</span></p></div>
+      </div>
+      <div class="budget reveal d3"><span><b>💰 参考预算（国内）：</b>领养通常只需疫苗与绝育成本（几百元）；猫舍繁育的狸花约 800–3000 元。日常每月 200–400 元。狸花猫的真正优势是<b>少生病、好养活</b>。价格仅供参考。</span></div>
+    </div>
+    <div class="pick-phs">
+      <div class="ph a reveal d1" data-meow>
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JRAPbIdtooRWrTxBnwXcMcFTnOc" alt="狸花猫幼猫">
+        <div class="badge"><span>🍼 选愿意靠近你的那只</span></div>
+      </div>
+      <div class="ph b reveal d2" data-meow>
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/IYBYbhMMRoaTRbxWtf8cNNuon9g" alt="狸花幼猫抬头看镜头">
+        <div class="badge"><span>🪟 高层一定要封窗</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：全家福 ===== -->
+<section id="family">
+<div class="sec-head reveal">
+    <div class="sec-tag"><span>📸 终点站</span></div>
+    <h2>狸花家族大合照！</h2>
+    <p>一窝虎纹排排坐，分得清谁是谁吗</p>
+  </div>
+  <div class="fam-main reveal" >
+    <div class="ph" data-meow>
+      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Qm4rblJCKody6NxdK23cZFkEnrf" alt="四只狸花猫幼崽挤在一起">
+      <div class="badge"><span>📸 四张脸，四种表情</span></div>
+    </div>
+  </div>
+  <div class="fam-row">
+    <div class="ph reveal d1" data-meow>
+      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Sayobl9ExoWqwWxHEbMclx20nLc" alt="四只狸花猫排排坐">
+      <div class="badge"><span>🧺 狸花全家桶</span></div>
+    </div>
+    <div class="fam-cap reveal d2">
+      <h3 class="cute">看完啦，还去买猫吗？🐾</h3>
+      <p><span>它没有昂贵的血统证书，却在中国的屋檐下活了一千多年；它长得像小豹子，却会在冬天的被窝里给你暖脚。</span></p>
+      <p><span>狸花猫最动人的地方，是它从不需要被证明。想养猫的话，不妨先去救助站看看——那里有很多只「国猫」在等一个家。</span></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="cute">🐾 狸花猫软萌图鉴 · 用爱发电的云吸猫页面 🐾</div>
+  <div><span>图片来源于网络搜索，仅作科普展示 · 价格与健康信息仅供参考，请以专业机构与兽医意见为准</span></div>
+</footer>
+
+<!-- ===== 喵叫背景音 ===== -->
+<audio id="meowLoop" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HnrHb1nr7o3zU2xFOydcBUEqncw" loop preload="auto"></audio>
+<audio id="meowOnce" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HnrHb1nr7o3zU2xFOydcBUEqncw" preload="auto"></audio>
+<button id="meowBtn" title="开关喵叫背景音" aria-label="开关喵叫背景音">🔇</button>
+<div id="meowTip"><span>点我开启喵叫背景音～</span></div>
+
+<script>
+/* ===== 滚动显现 ===== */
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target);} });
+},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ===== 进度条 + 导航高亮 ===== */
+const bar = document.getElementById('progress');
+const links = [...document.querySelectorAll('#nav a')];
+const secs = links.map(a=>document.querySelector(a.getAttribute('href')));
+function onScroll(){
+  const h = document.documentElement;
+  bar.style.width = (h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+  let idx = -1;
+  secs.forEach((s,i)=>{ if(s && s.getBoundingClientRect().top < innerHeight*0.4) idx = i; });
+  links.forEach((a,i)=>a.classList.toggle('on', i===idx));
+}
+addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+/* ===== 喵叫逻辑 ===== */
+const loop = document.getElementById('meowLoop');
+const once = document.getElementById('meowOnce');
+const btn = document.getElementById('meowBtn');
+const tip = document.getElementById('meowTip');
+let playing = false;
+loop.volume = .55; once.volume = .8;
+
+btn.addEventListener('click', ()=>{
+  if(playing){ loop.pause(); playing=false; btn.textContent='🔇'; btn.classList.remove('playing'); }
+  else{
+    loop.play().then(()=>{
+      playing=true; btn.textContent='🔊'; btn.classList.add('playing'); tip.classList.remove('show');
+    }).catch(()=>{ tip.querySelector('span').textContent='音频加载失败，稍后再试喵'; tip.classList.add('show'); });
+  }
+});
+/* 点击任意猫咪照片喵一声 */
+document.querySelectorAll('[data-meow]').forEach(el=>{
+  el.addEventListener('click', ()=>{ once.currentTime=0; once.play().catch(()=>{}); });
+});
+/* 入场小提示 */
+setTimeout(()=>{ if(!playing) tip.classList.add('show'); }, 1800);
+setTimeout(()=>tip.classList.remove('show'), 8000);
+</script>
+</body>
+</html>

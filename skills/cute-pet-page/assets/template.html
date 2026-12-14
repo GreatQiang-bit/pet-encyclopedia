@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<!--
+  模板说明（生成最终页前删除本注释）：
+  1. 全部文案为布偶猫示例，制作其他宠物页时逐节重写文案，保留 HTML 结构、CSS 与 JS 不动。
+  2. {{IMG_*}} / {{AUDIO_URL}} / {{PAGE_TITLE}} 为占位符，用 scripts/fill_tokens.py 统一替换。
+  3. 六个区块 id：define / history / breeds / looks / pick / family，导航与区块一一对应。
+  4. 主题色改 :root 中的变量即可整体换肤。
+-->
+
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{PAGE_TITLE}}</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+/* ===== 基础与主题 ===== */
+:root{
+  --pink:#ffb7c5; --pink-deep:#ff8fab; --cream:#fff8f0; --milk:#fffdf9;
+  --lav:#cdb4f6; --lav-deep:#a685e2; --blue:#8ecae6; --blue-deep:#4d96c9;
+  --ink:#5b4a56; --ink-soft:#8a7584; --card:#ffffff;
+  --shadow:0 10px 30px rgba(205,150,180,.18);
+  --radius:26px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  color:var(--ink); background:var(--cream); overflow-x:hidden; line-height:1.8;
+}
+h1,h2,h3,.cute{font-family:"ZCOOL KuaiLe","Noto Sans SC","Microsoft YaHei",sans-serif;font-weight:400}
+img{display:block;max-width:100%}
+::selection{background:var(--pink);color:#fff}
+
+/* ===== 漂浮装饰 ===== */
+.floaties{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.floaties span{position:absolute;font-size:26px;opacity:.16;animation:drift 14s ease-in-out infinite}
+@keyframes drift{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-34px) rotate(10deg)}}
+
+/* ===== 顶部导航（sticky）===== */
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,253,249,.9);backdrop-filter:blur(10px);
+  border-bottom:2px dashed var(--pink);
+}
+.nav{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:10px 18px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;font-size:20px;color:var(--pink-deep)}
+.logo .cat{font-size:26px;animation:wiggle 3s ease-in-out infinite;display:inline-block}
+@keyframes wiggle{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+.nav nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.nav nav a{
+  text-decoration:none;color:var(--ink-soft);font-size:14px;padding:6px 12px;border-radius:999px;
+  transition:.25s;display:flex;align-items:center;
+}
+.nav nav a:hover{background:#ffe9ef;color:var(--pink-deep)}
+.nav nav a.on{background:var(--pink-deep);color:#fff}
+#progress{height:4px;background:linear-gradient(90deg,var(--pink),var(--lav),var(--blue));width:0%;transition:width .15s;border-radius:0 4px 4px 0}
+
+/* ===== 通用区块 ===== */
+main{position:relative;z-index:1}
+section{max-width:1080px;margin:0 auto;padding:88px 20px 40px}
+.sec-head{text-align:center;margin-bottom:38px}
+.sec-tag{
+  display:inline-flex;align-items:center;gap:6px;background:#fff;border:2px solid var(--pink);
+  color:var(--pink-deep);border-radius:999px;padding:4px 16px;font-size:14px;margin-bottom:12px;
+}
+.sec-head h2{font-size:clamp(26px,4vw,38px);color:var(--ink)}
+.sec-head p{color:var(--ink-soft);font-size:15px;margin-top:8px}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+
+/* 滚动显现动画 */
+.reveal{opacity:0;transform:translateY(46px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.3,1)}
+.reveal.show{opacity:1;transform:none}
+.reveal.d1{transition-delay:.12s}.reveal.d2{transition-delay:.24s}.reveal.d3{transition-delay:.36s}
+
+/* 图片框 */
+.ph{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);position:relative;cursor:pointer}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.ph:hover img{transform:scale(1.05)}
+.ph .badge{
+  position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.92);
+  border-radius:999px;padding:4px 14px;font-size:13px;color:var(--pink-deep);
+  display:flex;align-items:center;gap:5px;
+}
+
+/* ===== Hero ===== */
+#hero{
+  min-height:92vh;display:flex;align-items:center;justify-content:center;gap:48px;
+  max-width:1080px;margin:0 auto;padding:60px 20px;flex-wrap:wrap;
+}
+.hero-txt{flex:1 1 340px;max-width:520px}
+.hero-txt .hi{font-size:18px;color:var(--lav-deep);letter-spacing:2px}
+.hero-txt h1{font-size:clamp(40px,7vw,68px);line-height:1.25;margin:10px 0 16px}
+.hero-txt h1 em{font-style:normal;color:var(--pink-deep);position:relative}
+.hero-txt p{color:var(--ink-soft);font-size:16px}
+.hero-chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.hero-chips span{
+  background:#fff;border-radius:999px;padding:7px 16px;font-size:14px;box-shadow:var(--shadow);
+  display:inline-flex;align-items:center;gap:6px;
+}
+.hero-ph{flex:0 1 360px;position:relative}
+.hero-ph .ph{border-radius:46% 46% 40px 40px;border:6px solid #fff;aspect-ratio:3/4}
+.ear{position:absolute;top:-24px;width:64px;height:64px;background:#fff;border-radius:12px;transform:rotate(45deg);box-shadow:var(--shadow);z-index:-1}
+.ear.l{left:36px}.ear.r{right:36px}
+.scroll-hint{
+  margin-top:30px;display:inline-flex;align-items:center;gap:8px;color:var(--pink-deep);
+  font-size:15px;text-decoration:none;
+}
+.scroll-hint .arr{display:inline-block;animation:bounce 1.4s infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+
+/* ===== 定义 ===== */
+.def-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:stretch}
+.def-txt{padding:34px}
+.def-txt h3{font-size:24px;color:var(--pink-deep);margin-bottom:14px}
+.def-txt p{font-size:15px;color:var(--ink);margin-bottom:12px}
+.def-txt strong{color:var(--pink-deep)}
+.trait{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.trait div{
+  background:#fff3f6;border-radius:18px;padding:12px 14px;font-size:14px;
+  display:flex;align-items:center;gap:8px;
+}
+.def-ph .ph{height:100%;min-height:380px}
+
+/* ===== 历史时间线 ===== */
+.his-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:start}
+.timeline{position:relative;padding-left:26px}
+.timeline::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:3px;border-radius:3px;
+  background:linear-gradient(var(--pink),var(--lav),var(--blue))}
+.tl-item{position:relative;margin-bottom:22px;background:#fff;border-radius:20px;padding:16px 20px;box-shadow:var(--shadow)}
+.tl-item::before{content:"🐾";position:absolute;left:-30px;top:14px;font-size:16px}
+.tl-item .yr{font-family:"ZCOOL KuaiLe";color:var(--lav-deep);font-size:18px}
+.tl-item p{font-size:14px;color:var(--ink-soft)}
+.his-ph .ph{aspect-ratio:4/3}
+.his-note{margin-top:16px;background:#f3edff;border-radius:20px;padding:16px 18px;font-size:14px;color:var(--ink)}
+.his-note b{color:var(--lav-deep)}
+
+/* ===== 花色卡片 ===== */
+.pat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.pat{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;transition:transform .35s}
+.pat:hover{transform:translateY(-8px) rotate(-1deg)}
+.pat .ph{border-radius:0;box-shadow:none;aspect-ratio:4/5}
+.pat-body{padding:18px}
+.pat-body h3{font-size:20px;display:flex;align-items:center;gap:8px}
+.pat-body .en{font-size:12px;color:var(--ink-soft);letter-spacing:1px}
+.pat-body p{font-size:13.5px;color:var(--ink-soft);margin-top:8px}
+.pat-tag{display:inline-flex;align-items:center;font-size:12px;border-radius:999px;padding:2px 10px;margin-top:10px;color:#fff}
+.t-pink{background:var(--pink-deep)}.t-blue{background:var(--blue-deep)}.t-lav{background:var(--lav-deep)}.t-ink{background:#9b8794}
+.color-bar{margin-top:28px;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 26px}
+.color-bar h3{font-size:18px;color:var(--pink-deep);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.dots{display:flex;gap:14px;flex-wrap:wrap}
+.dots span{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;color:var(--ink-soft)}
+.dots i{width:20px;height:20px;border-radius:50%;display:inline-block;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.color-bar .extra{margin-top:12px;font-size:13.5px;color:var(--ink-soft)}
+
+/* ===== 品相 ===== */
+.look-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:30px;align-items:start}
+.look-phs{display:grid;gap:20px}
+.look-phs .ph.a{aspect-ratio:3/4}
+.look-phs .ph.b{aspect-ratio:16/9}
+.check-list{display:grid;gap:14px}
+.check{background:#fff;border-radius:20px;box-shadow:var(--shadow);padding:16px 20px;display:flex;gap:14px;align-items:flex-start}
+.check .ico{font-size:24px;line-height:1.4}
+.check h4{font-size:16px;color:var(--ink);display:flex;align-items:center;gap:6px}
+.check p{font-size:13.5px;color:var(--ink-soft)}
+.warn{margin-top:18px;background:#fff0f3;border:2px dashed var(--pink-deep);border-radius:20px;padding:16px 20px;font-size:14px}
+.warn b{color:var(--pink-deep)}
+
+/* ===== 挑选步骤 ===== */
+.pick-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:start}
+.steps{display:grid;gap:16px;counter-reset:step}
+.step{background:#fff;border-radius:20px;box-shadow:var(--shadow);padding:18px 20px 18px 66px;position:relative}
+.step::before{
+  counter-increment:step;content:counter(step);
+  position:absolute;left:18px;top:18px;width:34px;height:34px;border-radius:50%;
+  background:linear-gradient(135deg,var(--pink-deep),var(--lav-deep));color:#fff;
+  display:flex;align-items:center;justify-content:center;font-family:"ZCOOL KuaiLe";font-size:18px;
+}
+.step h4{font-size:16px;margin-bottom:4px}
+.step p{font-size:13.5px;color:var(--ink-soft)}
+.pick-phs{display:grid;gap:20px}
+.pick-phs .ph.a{aspect-ratio:1/1}
+.pick-phs .ph.b{aspect-ratio:3/2}
+.budget{margin-top:20px;background:#eef7ff;border-radius:20px;padding:16px 20px;font-size:13.5px}
+.budget b{color:var(--blue-deep)}
+
+/* ===== 全家福 ===== */
+#family{padding-bottom:70px}
+.fam-main .ph{aspect-ratio:16/8.6;background:#fff}
+.fam-main img{object-fit:contain;background:#fff}
+.fam-row{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px;align-items:stretch}
+.fam-row .ph{aspect-ratio:3/2}
+.fam-cap{
+  background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:26px 30px;
+  display:flex;flex-direction:column;justify-content:center;gap:8px;
+}
+.fam-cap h3{font-size:22px;color:var(--pink-deep)}
+.fam-cap p{font-size:14px;color:var(--ink-soft)}
+
+/* ===== 页脚 ===== */
+footer{background:#ffe9ef;text-align:center;padding:34px 20px;color:var(--ink-soft);font-size:13px}
+footer .cute{font-size:18px;color:var(--pink-deep);margin-bottom:6px}
+
+/* ===== 喵叫按钮 ===== */
+#meowBtn{
+  position:fixed;right:22px;bottom:24px;z-index:60;width:64px;height:64px;border-radius:50%;
+  border:none;cursor:pointer;background:linear-gradient(135deg,var(--pink-deep),var(--lav-deep));
+  color:#fff;font-size:26px;box-shadow:0 8px 24px rgba(255,143,171,.45);
+  display:flex;align-items:center;justify-content:center;transition:transform .25s;
+}
+#meowBtn:hover{transform:scale(1.1)}
+#meowBtn.playing{animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,143,171,.55)}70%{box-shadow:0 0 0 16px rgba(255,143,171,0)}}
+#meowTip{
+  position:fixed;right:96px;bottom:40px;z-index:60;background:#fff;color:var(--pink-deep);
+  border-radius:999px;padding:6px 16px;font-size:13px;box-shadow:var(--shadow);
+  opacity:0;pointer-events:none;transition:opacity .4s;white-space:nowrap;
+}
+#meowTip.show{opacity:1}
+
+/* ===== 响应式 ===== */
+@media (max-width:900px){
+  .pat-grid{grid-template-columns:1fr 1fr}
+  .def-grid,.his-grid,.look-grid,.pick-grid{grid-template-columns:1fr}
+  .fam-row{grid-template-columns:1fr}
+  section{padding-top:70px}
+}
+@media (max-width:520px){
+  .pat-grid{grid-template-columns:1fr}
+  .nav nav{margin-left:0}
+  .trait{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="floaties" aria-hidden="true">
+  <span style="left:6%;top:14%">🐾</span><span style="left:88%;top:10%;animation-delay:2s">🐟</span>
+  <span style="left:12%;top:64%;animation-delay:4s">🧶</span><span style="left:92%;top:56%;animation-delay:1s">🐾</span>
+  <span style="left:46%;top:86%;animation-delay:3s">💗</span><span style="left:70%;top:30%;animation-delay:5s">🐾</span>
+</div>
+
+<!-- ===== 顶部导航 ===== -->
+<header>
+  <div class="nav">
+    <div class="logo cute"><span class="cat">🐱</span><span>布偶猫软萌图鉴</span></div>
+    <nav id="nav">
+      <a href="#define"><span>🍰 定义</span></a>
+      <a href="#history"><span>📜 历史</span></a>
+      <a href="#breeds"><span>🎨 花色</span></a>
+      <a href="#looks"><span>✨ 品相</span></a>
+      <a href="#pick"><span>🛒 挑选</span></a>
+      <a href="#family"><span>📸 全家福</span></a>
+    </nav>
+  </div>
+  <div id="progress"></div>
+</header>
+
+<main>
+
+<!-- ===== 视图：Hero ===== -->
+<section id="hero">
+  <div class="hero-txt reveal show">
+    <div class="hi cute">RAGDOLL · 会融化的猫</div>
+    <h1>你好呀，<br>我是<em>布偶猫</em>喵～</h1>
+    <p>抱起来会像布娃娃一样软软地瘫在你怀里，蓝眼睛、大围脖、仙女毛——猫界的「温柔 giant」就是我！往下滑，一步步认识我吧。</p>
+    <div class="hero-chips">
+      <span>💙 天生蓝眼睛</span><span>🧸 抱起就变软</span><span>🐕 性格像小狗</span><span>☁️ 丝滑长毛</span>
+    </div>
+    <a class="scroll-hint cute" href="#define"><span>开始探索</span><span class="arr">⬇️</span></a>
+  </div>
+  <div class="hero-ph reveal show d1">
+    <i class="ear l"></i><i class="ear r"></i>
+    <div class="ph" data-meow>
+      <img src="{{IMG_HERO}}" alt="蓝眼睛布偶猫特写">
+      <div class="badge"><span>🐾 点我会喵一声</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：定义 ===== -->
+<section id="define">
+  <div class="sec-head reveal">
+    <div class="sec-tag"><span>🍰 第一站</span></div>
+    <h2>什么是布偶猫？</h2>
+    <p>名字里藏着一个软乎乎的秘密</p>
+  </div>
+  <div class="def-grid">
+    <div class="card def-txt reveal">
+      <h3 class="cute">「Rag + Doll」= 布娃娃 🧸</h3>
+      <p>布偶猫（Ragdoll）是一种<strong>大型长毛重点色家猫</strong>。它最出名的绝活是：被抱起来时会<strong>全身放松、软软地瘫成一团</strong>，像个布娃娃，「布偶」之名由此而来。</p>
+      <p>它们拥有一双<strong>清澈的蓝眼睛</strong>、丝滑的中长毛和蓬松的大尾巴，性格温顺粘人，喜欢跟着主人满屋走，还会在门口迎接你回家，因此常被叫作「小狗猫」「仙女猫」。</p>
+      <div class="trait">
+        <div><span>⚖️</span><span>公猫约 5.5–9 kg，母猫约 3.6–6.8 kg</span></div>
+        <div><span>💙</span><span>纯种布偶一律蓝眼睛</span></div>
+        <div><span>⏳</span><span>寿命约 12–17 年</span></div>
+        <div><span>🌡️</span><span>毛色随年龄和温度慢慢变深</span></div>
+      </div>
+    </div>
+    <div class="def-ph reveal d1">
+      <div class="ph" data-meow>
+        <img src="{{IMG_DEF}}" alt="布偶猫在怀里放松瘫软">
+        <div class="badge"><span>🧸 看，抱起就「融化」了</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：历史 ===== -->
+<section id="history">
+  <div class="sec-head reveal">
+    <div class="sec-tag"><span>📜 第二站</span></div>
+    <h2>布偶猫的历史</h2>
+    <p>从加州一位繁育者的客厅，走向全世界</p>
+  </div>
+  <div class="his-grid">
+    <div class="timeline">
+      <div class="tl-item reveal"><div class="yr">1960s · 起源</div><p>美国加州河滨市的繁育者 <b>安·贝克（Ann Baker）</b>以一只名叫 Josephine 的白色长毛猫为基础，挑选性格极其温顺、被抱起会放松的后代进行繁育。</p></div>
+      <div class="tl-item reveal d1"><div class="yr">1965 · 命名</div><p>「Ragdoll（布偶）」被正式注册为品种名，确立了蓝眼睛、重点色、大体型、性格松弛的选育方向。</p></div>
+      <div class="tl-item reveal d2"><div class="yr">1970s–90s · 扩散</div><p>贝克之后，Denny 与 Laura Dayton 等繁育者把布偶猫推向主流猫展体系，血统逐渐规范化，各大猫协陆续承认该品种。</p></div>
+      <div class="tl-item reveal d3"><div class="yr">2000s 至今 · 全球顶流</div><p>布偶猫进入中国后迅速走红，凭借「仙女颜 + 狗狗心」常年位居最受欢迎猫品种前列。</p></div>
+    </div>
+    <div class="his-ph reveal d1">
+      <div class="ph" data-meow>
+        <img src="{{IMG_HIS}}" alt="主人抱着布偶猫">
+        <div class="badge"><span>📜 为「温柔」而生的品种</span></div>
+      </div>
+      <div class="his-note">🐾 <b>冷知识：</b>布偶宝宝出生时几乎全白，重点色要几周后才慢慢「显影」，毛色和毛量要到 2–3 岁才完全长成——每只布偶都是一只「盲盒猫」！</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：花色品种 ===== -->
+<section id="breeds">
+  <div class="sec-head reveal">
+    <div class="sec-tag"><span>🎨 第三站</span></div>
+    <h2>布偶猫的花色家族</h2>
+    <p>图案 × 颜色，排列组合出一个花花世界</p>
+  </div>
+  <div class="pat-grid">
+    <div class="pat reveal">
+      <div class="ph" data-meow><img src="{{IMG_P1}}" alt="海豹双色布偶猫"></div>
+      <div class="pat-body">
+        <h3 class="cute"><span>🤎 海豹双色</span></h3>
+        <div class="en"><span>Seal Bicolor</span></div>
+        <p><span>脸上有标志性的白色倒 V「面具」，四肢和肚子雪白，耳朵尾巴深棕色，是最经典的「仙女款」。</span></p>
+        <span class="pat-tag t-pink"><span>人气 TOP</span></span>
+      </div>
+    </div>
+    <div class="pat reveal d1">
+      <div class="ph" data-meow><img src="{{IMG_P2}}" alt="蓝双色布偶猫"></div>
+      <div class="pat-body">
+        <h3 class="cute"><span>🩵 蓝双色</span></h3>
+        <div class="en"><span>Blue Bicolor</span></div>
+        <p><span>同样是倒 V 面具，但重点色是雾蒙蒙的蓝灰色，整体更清冷温柔，像自带柔光滤镜。</span></p>
+        <span class="pat-tag t-blue"><span>冷调滤镜</span></span>
+      </div>
+    </div>
+    <div class="pat reveal d2">
+      <div class="ph" data-meow><img src="{{IMG_P3}}" alt="手套色布偶猫"></div>
+      <div class="pat-body">
+        <h3 class="cute"><span>🧤 手套色</span></h3>
+        <div class="en"><span>Mitted</span></div>
+        <p><span>脸和四肢是重点色，但前爪戴「白手套」、后腿穿「白靴子」，下巴和肚子一条白，仪式感拉满。</span></p>
+        <span class="pat-tag t-lav"><span>白手套绅士</span></span>
+      </div>
+    </div>
+    <div class="pat reveal d3">
+      <div class="ph" data-meow><img src="{{IMG_P4}}" alt="重点色布偶猫"></div>
+      <div class="pat-body">
+        <h3 class="cute"><span>🖤 重点色</span></h3>
+        <div class="en"><span>Colorpoint</span></div>
+        <p><span>脸、耳、四肢、尾巴整体深色，像刚「挖完煤」，没有白手套也没有面具，蓝眼睛在深脸上格外亮。</span></p>
+        <span class="pat-tag t-ink"><span>挖煤小工</span></span>
+      </div>
+    </div>
+  </div>
+  <div class="color-bar reveal">
+    <h3 class="cute"><span>🎨 除了图案，还有这些「底色」</span></h3>
+    <div class="dots">
+      <span><i style="background:#4a3728"></i><span>海豹色</span></span>
+      <span><i style="background:#8e9aab"></i><span>蓝色</span></span>
+      <span><i style="background:#7b5544"></i><span>巧克力色</span></span>
+      <span><i style="background:#b9a7b3"></i><span>丁香色</span></span>
+      <span><i style="background:#e8a87c"></i><span>红色</span></span>
+      <span><i style="background:#f0dcc3"></i><span>奶油色</span></span>
+    </div>
+    <p class="extra"><span>再叠加 <b>山猫纹（Lynx）</b>的条纹和 <b>玳瑁（Tortie）</b>的拼色，还有白色更多的 <b>梵色（Van）</b>图案——理论上能组合出几十种花色，每只都是限定款！</span></p>
+  </div>
+</section>
+
+<!-- ===== 视图：品相 ===== -->
+<section id="looks">
+  <div class="sec-head reveal">
+    <div class="sec-tag"><span>✨ 第四站</span></div>
+    <h2>品相怎么看？</h2>
+    <p>五个部位，教你看懂「仙女颜」</p>
+  </div>
+  <div class="look-grid">
+    <div class="look-phs">
+      <div class="ph a reveal" data-meow>
+        <img src="{{IMG_LOOK1}}" alt="布偶猫蓝眼睛与毛发特写">
+        <div class="badge"><span>💙 眼睛是灵魂</span></div>
+      </div>
+      <div class="ph b reveal d1" data-meow>
+        <img src="{{IMG_LOOK2}}" alt="布偶猫整体结构展示">
+        <div class="badge"><span>🦴 大骨架 + 蓬松尾巴</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="check-list">
+        <div class="check reveal"><span class="ico">💙</span><div><h4><span>眼睛</span></h4><p><span>大而椭圆、微微上挑，必须是蓝色；赛级审美里蓝色越浓郁深邃越加分。</span></p></div></div>
+        <div class="check reveal"><span class="ico">🎭</span><div><h4><span>面具（双色）</span></h4><p><span>白色倒 V 要左右对称，最好不超出眼线、不断开；「开脸」正不正直接影响颜值。</span></p></div></div>
+        <div class="check reveal"><span class="ico">👂</span><div><h4><span>耳朵与头型</span></h4><p><span>耳朵中等大小、耳尖略圆、间距适中；头部呈饱满的改良楔形，脸颊圆润不尖嘴。</span></p></div></div>
+        <div class="check reveal"><span class="ico">🦴</span><div><h4><span>体格与骨量</span></h4><p><span>身体长而结实、胸宽腿粗爪子大，尾巴长且蓬松——布偶是晚熟大猫，别嫌小时候「瘦长条」。</span></p></div></div>
+        <div class="check reveal"><span class="ico">☁️</span><div><h4><span>毛发</span></h4><p><span>丝滑兔毛质感、颈部有「围脖」，底绒少不易打结；毛量随季节和年龄变化很大。</span></p></div></div>
+      </div>
+      <div class="warn reveal d1"><span><b>⚠️ 小提醒：</b>非蓝眼睛、双色面具严重不对称、重点色身上出现白斑等属于赛级失格项，但作为宠物完全不影响可爱——「宠物级」不等于「不健康」，健康永远排第一！</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：如何挑选 ===== -->
+<section id="pick">
+  <div class="sec-head reveal">
+    <div class="sec-tag"><span>🛒 第五站</span></div>
+    <h2>如何选到适合自己的布偶？</h2>
+    <p>五步走，把命定小猫带回家</p>
+  </div>
+  <div class="pick-grid">
+    <div>
+      <div class="steps">
+        <div class="step reveal"><h4><span>先想清楚预算和生活方式</span></h4><p><span>布偶是大型长毛猫：每月猫粮猫砂开销不小，还要每周梳毛 2–3 次、陪玩时间充足。出差频繁、无法接受满屋猫毛的家庭要慎重。</span></p></div>
+        <div class="step reveal d1"><h4><span>选正规猫舍，拒绝后院和「盲盒快递」</span></h4><p><span>看猫舍注册资质、能否视频看猫爸猫妈和饲养环境；对价格远低于市场价、拒绝实看、催着付定金的卖家保持警惕。</span></p></div>
+        <div class="step reveal d2"><h4><span>查健康档案</span></h4><p><span>要求提供 HCM（肥厚型心肌病）等遗传病基因检测报告、疫苗本和驱虫记录；眼睛鼻子干净、耳道无异味、屁股干净是基本盘。</span></p></div>
+        <div class="step reveal d3"><h4><span>互动看性格</span></h4><p><span>现场或视频里抱一抱、逗一逗：健康小猫应松弛亲人、好奇心强；同窝里选「主动贴贴」的那只，比只看花色更决定未来十几年的幸福感。</span></p></div>
+        <div class="step reveal d3"><h4><span>满 3 月龄再接回家，签好合同</span></h4><p><span>至少完成两针疫苗、会吃猫粮用猫砂后再离乳接猫；签购买协议，约定健康保障期，并索要过渡期猫粮减少应激。</span></p></div>
+      </div>
+      <div class="budget reveal d3"><span><b>💰 参考预算（国内）：</b>宠物级约 3000–8000 元，血统品相好的 8000–20000 元，赛级更高。另备每月约 300–600 元口粮猫砂，以及每年体检疫苗开销。价格仅供参考，以当地实际为准。</span></div>
+    </div>
+    <div class="pick-phs">
+      <div class="ph a reveal d1" data-meow>
+        <img src="{{IMG_PICK1}}" alt="可爱的布偶猫幼猫">
+        <div class="badge"><span>🍼 选主动贴贴的那只</span></div>
+      </div>
+      <div class="ph b reveal d2" data-meow>
+        <img src="{{IMG_PICK2}}" alt="布偶幼猫与草莓">
+        <div class="badge"><span>🍓 满 3 月龄再离乳哦</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：全家福 ===== -->
+<section id="family">
+  <div class="sec-head reveal">
+    <div class="sec-tag"><span>📸 终点站</span></div>
+    <h2>布偶家族大合照！</h2>
+    <p>不同花色排排坐，一起看镜头喵～</p>
+  </div>
+  <div class="fam-main reveal" >
+    <div class="ph" data-meow>
+      <img src="{{IMG_FAM1}}" alt="四只不同花色的布偶猫并排合影">
+      <div class="badge"><span>📸 重点色 · 手套 · 双色 排排坐</span></div>
+    </div>
+  </div>
+  <div class="fam-row">
+    <div class="ph reveal d1" data-meow>
+      <img src="{{IMG_FAM2}}" alt="五只布偶猫幼崽合影">
+      <div class="badge"><span>🧺 一窝小汤圆</span></div>
+    </div>
+    <div class="fam-cap reveal d2">
+      <h3 class="cute">看完啦，心动了吗？💗</h3>
+      <p><span>从「抱起就融化」的定义，到加州客厅里的起源，再到几十种花色和挑猫攻略——布偶猫用一身仙气和一颗狗狗心，征服了全世界。</span></p>
+      <p><span>如果决定养，请做好十几年负责到底的准备；如果暂时不能养，云吸猫也一样快乐喵～</span></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="cute">🐾 布偶猫软萌图鉴 · 用爱发电的云吸猫页面 🐾</div>
+  <div><span>图片来源于网络搜索，仅作科普展示 · 价格与健康信息仅供参考，请以专业猫舍与兽医意见为准</span></div>
+</footer>
+
+<!-- ===== 喵叫背景音 ===== -->
+<audio id="meowLoop" src="{{AUDIO_URL}}" loop preload="auto"></audio>
+<audio id="meowOnce" src="{{AUDIO_URL}}" preload="auto"></audio>
+<button id="meowBtn" title="开关喵叫背景音" aria-label="开关喵叫背景音">🔇</button>
+<div id="meowTip"><span>点我开启喵叫背景音～</span></div>
+
+<script>
+/* ===== 滚动显现 ===== */
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target);} });
+},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ===== 进度条 + 导航高亮 ===== */
+const bar = document.getElementById('progress');
+const links = [...document.querySelectorAll('#nav a')];
+const secs = links.map(a=>document.querySelector(a.getAttribute('href')));
+function onScroll(){
+  const h = document.documentElement;
+  bar.style.width = (h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+  let idx = -1;
+  secs.forEach((s,i)=>{ if(s && s.getBoundingClientRect().top < innerHeight*0.4) idx = i; });
+  links.forEach((a,i)=>a.classList.toggle('on', i===idx));
+}
+addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+/* ===== 喵叫逻辑 ===== */
+const loop = document.getElementById('meowLoop');
+const once = document.getElementById('meowOnce');
+const btn = document.getElementById('meowBtn');
+const tip = document.getElementById('meowTip');
+let playing = false;
+loop.volume = .55; once.volume = .8;
+
+btn.addEventListener('click', ()=>{
+  if(playing){ loop.pause(); playing=false; btn.textContent='🔇'; btn.classList.remove('playing'); }
+  else{
+    loop.play().then(()=>{
+      playing=true; btn.textContent='🔊'; btn.classList.add('playing'); tip.classList.remove('show');
+    }).catch(()=>{ tip.querySelector('span').textContent='音频加载失败，稍后再试喵'; tip.classList.add('show'); });
+  }
+});
+/* 点击任意猫咪照片喵一声 */
+document.querySelectorAll('[data-meow]').forEach(el=>{
+  el.addEventListener('click', ()=>{ once.currentTime=0; once.play().catch(()=>{}); });
+});
+/* 入场小提示 */
+setTimeout(()=>{ if(!playing) tip.classList.add('show'); }, 1800);
+setTimeout(()=>tip.classList.remove('show'), 8000);
+</script>
+</body>
+</html>

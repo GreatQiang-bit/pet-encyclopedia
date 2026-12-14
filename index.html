@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>宠物百科 · 全部宠物图鉴</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --pink:#ff8fb1;--pink-deep:#e2517f;--pink-soft:#ffe6ee;
+  --lav:#b7a4f2;--lav-soft:#efe9ff;
+  --ink:#453642;--ink-soft:#8d7c88;--bg:#fff9fb;
+  --radius:24px;--sh:0 12px 30px rgba(226,81,127,.10);
+}
+body{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.cute{font-family:"ZCOOL KuaiLe","Noto Sans SC","Microsoft YaHei",sans-serif;font-weight:400}
+a{color:inherit}
+img{display:block}
+
+/* ===== 顶栏 ===== */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(255,249,251,.88);backdrop-filter:saturate(160%) blur(12px);border-bottom:1px solid #ffe3ec}
+.topbar .inner{max-width:1180px;margin:0 auto;padding:11px 22px;display:flex;align-items:center;gap:14px}
+.brand{display:inline-flex;align-items:center;gap:8px;font-family:"ZCOOL KuaiLe";font-size:19px;color:var(--pink-deep);text-decoration:none}
+.brand span.dot{font-size:16px}
+.topbar .right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:7px;border:0;cursor:pointer;font-family:inherit;font-size:13.5px;padding:9px 18px;border-radius:999px;background:linear-gradient(135deg,#ffb0c7,#ff8fb1);color:#fff;box-shadow:0 8px 18px rgba(255,143,177,.35);transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 22px rgba(255,143,177,.42)}
+.btn span{line-height:1}
+
+/* ===== 头图拼贴 ===== */
+.hero{max-width:1180px;margin:0 auto;padding:24px 22px 0;position:relative}
+.hero::before{content:"";position:absolute;inset:0 22px auto;height:300px;background:radial-gradient(60% 100% at 50% 0%,rgba(255,214,229,.85),rgba(255,249,251,0) 70%);pointer-events:none}
+.collage{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;height:clamp(240px,29vw,410px)}
+.collage figure{position:relative;overflow:hidden;border-radius:18px;background:#f7eef2;box-shadow:0 10px 26px rgba(160,120,140,.14)}
+.collage img{width:100%;height:100%;object-fit:cover;object-position:50% 45%;transition:transform .7s ease}
+.collage figure:hover img{transform:scale(1.07)}
+.collage figure::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,225,236,.20));pointer-events:none}
+
+.plate{position:relative;z-index:3;max-width:780px;margin:-26px auto 0;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border:1px solid #ffe8f0;border-radius:28px;padding:24px 30px 26px;text-align:center;box-shadow:0 18px 44px rgba(226,81,127,.15)}
+.plate .hi{font-size:12.5px;letter-spacing:3px;color:var(--lav)}
+.plate h1{font-size:clamp(27px,4.3vw,42px);line-height:1.32;margin:4px 0 8px}
+.plate h1 em{font-style:normal;color:var(--pink-deep)}
+.plate p{font-size:14px;color:var(--ink-soft)}
+.plate p.sub{font-size:13px;line-height:1.85;margin-top:6px;color:#9c8b96}
+.stats{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin-top:15px}
+.stats span{font-size:12.5px;padding:6px 14px;border-radius:999px;background:var(--pink-soft);color:var(--pink-deep)}
+.stats span:nth-child(2){background:var(--lav-soft);color:#7c63c9}
+.stats span:nth-child(3){background:#e6f7ee;color:#3f9a6b}
+
+/* ===== 浏览区 ===== */
+.browser{max-width:1180px;margin:0 auto;padding:44px 22px 0}
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;background:#fff;border-radius:22px;padding:14px 16px;box-shadow:var(--sh)}
+.search{position:relative;flex:1 1 300px;min-width:210px}
+.search input{width:100%;border:2px solid #ffe1ea;background:#fffafc;border-radius:999px;padding:11px 44px 11px 42px;font-family:inherit;font-size:14px;color:var(--ink);outline:none;transition:border-color .2s,box-shadow .2s}
+.search input::placeholder{color:#c3b0bc}
+.search input:focus{border-color:var(--pink);box-shadow:0 0 0 4px rgba(255,143,177,.15)}
+.search .ico{position:absolute;left:15px;top:50%;transform:translateY(-50%);font-size:14px;opacity:.55;pointer-events:none}
+.search .clr{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:26px;height:26px;border:0;border-radius:50%;background:#ffe6ee;color:var(--pink-deep);font-size:14px;line-height:1;cursor:pointer;display:none;align-items:center;justify-content:center}
+.search .clr.on{display:flex}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:2px solid #ffe1ea;background:#fff;color:var(--ink-soft);font-family:inherit;font-size:13.5px;padding:8px 16px;border-radius:999px;cursor:pointer;transition:.2s}
+.chip:hover{border-color:#ffc4d6;color:var(--pink-deep)}
+.chip.on{background:linear-gradient(135deg,#ffb0c7,#ff8fb1);border-color:transparent;color:#fff;box-shadow:0 8px 18px rgba(255,143,177,.3)}
+.chip b{font-weight:500;opacity:.72;font-size:12px}
+
+.count{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:20px 6px 14px;font-size:13px;color:var(--ink-soft)}
+.count b{color:var(--pink-deep);font-weight:600}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{display:flex;flex-direction:column;background:#fff;border-radius:var(--radius);overflow:hidden;text-decoration:none;box-shadow:var(--sh);transition:transform .3s,box-shadow .3s;animation:pop .4s ease both}
+.card:hover{transform:translateY(-6px);box-shadow:0 22px 42px rgba(226,81,127,.18)}
+@keyframes pop{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.card:hover{animation:none}
+.thumb{position:relative;aspect-ratio:4/3;overflow:hidden;background:#f7eef2}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;transition:transform .7s ease}
+.card:hover .thumb img{transform:scale(1.06)}
+.sp{position:absolute;left:12px;top:12px;font-size:12px;padding:3px 11px;border-radius:999px;background:rgba(255,255,255,.94);color:var(--pink-deep);box-shadow:0 4px 12px rgba(0,0,0,.07)}
+.sp.dog{color:#c2761f}
+.sp.rabbit{color:#3f9a6b}
+.body{padding:15px 18px 17px;display:flex;flex-direction:column;gap:6px;flex:1}
+.body h3{font-size:19px;display:flex;align-items:center;gap:8px}
+.body p{font-size:13.5px;color:var(--ink-soft);flex:1}
+.go{display:flex;align-items:center;justify-content:space-between;margin-top:2px;font-size:12.5px;color:var(--pink-deep)}
+
+.empty{display:none;text-align:center;padding:56px 20px;background:#fff;border-radius:var(--radius);box-shadow:var(--sh);color:var(--ink-soft)}
+.empty.on{display:block}
+.empty .big{font-size:34px;margin-bottom:8px}
+
+.pager{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin:32px 0 6px}
+.pager button{min-width:38px;height:38px;padding:0 12px;border:2px solid #ffe1ea;border-radius:12px;background:#fff;color:var(--ink-soft);font-family:inherit;font-size:14px;cursor:pointer;transition:.2s}
+.pager button:hover:not(:disabled){border-color:var(--pink);color:var(--pink-deep)}
+.pager button.on{background:linear-gradient(135deg,#ffb0c7,#ff8fb1);border-color:transparent;color:#fff;box-shadow:0 8px 18px rgba(255,143,177,.3)}
+.pager button:disabled{opacity:.35;cursor:not-allowed}
+.pager .dots{color:#c9b6c2;font-size:13px;padding:0 2px}
+
+footer{max-width:1180px;margin:46px auto 0;padding:26px 22px 40px;text-align:center;color:var(--ink-soft);font-size:12.5px;border-top:1px dashed #ffe1ea}
+footer .cute{font-size:17px;color:var(--pink-deep);margin-bottom:6px}
+
+@media(max-width:900px){
+  .grid{grid-template-columns:repeat(2,1fr);gap:16px}
+  .collage{grid-template-columns:repeat(4,1fr);height:clamp(210px,44vw,320px)}
+  .collage figure:nth-child(n+9){display:none}
+  .plate{margin-top:-18px}
+}
+@media(max-width:560px){
+  .hero,.browser{padding-left:16px;padding-right:16px}
+  .hero::before{inset:0 16px auto}
+  .grid{grid-template-columns:1fr}
+  .collage{grid-template-columns:repeat(3,1fr);height:200px;gap:8px}
+  .collage figure:nth-child(n+7){display:none}
+  .plate{margin-top:-16px;padding:20px 18px 22px;border-radius:22px}
+  .toolbar{padding:12px;border-radius:18px}
+  .thumb{aspect-ratio:4/3}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== 顶栏 ===== -->
+<header class="topbar">
+  <div class="inner">
+    <a class="brand" href="#top"><span class="dot">🐾</span><span>宠物百科</span></a>
+    <div class="right">
+      <button class="btn" id="lucky" type="button"><span>🎲 随机一只</span></button>
+    </div>
+  </div>
+</header>
+
+<!-- ===== 头图：多宠物拼贴 ===== -->
+<section class="hero" id="top">
+  <div class="collage">
+    <figure><img src="pets/ragdoll/cover.jpg" alt="布偶猫"></figure>
+    <figure><img src="pets/maine/cover.jpg" alt="缅因猫"></figure>
+    <figure><img src="pets/lihua/cover.jpg" alt="狸花猫"></figure>
+    <figure><img src="pets/british/cover.jpg" alt="英短蓝猫"></figure>
+    <figure><img src="pets/orange/cover.jpg" alt="橘猫"></figure>
+    <figure><img src="pets/husky/cover.jpg" alt="哈士奇"></figure>
+    <figure><img src="pets/golden/cover.jpg" alt="金毛"></figure>
+    <figure><img src="pets/samoyed/cover.jpg" alt="萨摩耶"></figure>
+    <figure><img src="pets/corgi/cover.jpg" alt="柯基"></figure>
+    <figure><img src="pets/lop/cover.jpg" alt="垂耳兔"></figure>
+  </div>
+
+  <div class="plate">
+    <div class="hi">PET ENCYCLOPEDIA</div>
+    <h1>宠物百科，<em>先懂它，再养它</em></h1>
+    <p>这是一个宠物百科站点，目前收录猫、狗、兔等常见家庭宠物。</p><p class="sub">每只动物一页：它是谁、从哪来、有哪些花色品系、怎么看品相、怎么挑一只健康的、大概要花多少钱，都用大白话写清楚，配真实照片。挑之前先读一遍，能少踩很多坑。</p>
+    <div class="stats">
+      <span>📚 10 个图鉴</span>
+      <span>🐾 3 种物种</span>
+      <span>☁️ 全部免费阅读</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 浏览区：搜索 + 筛选 + 列表 + 分页 ===== -->
+<main class="browser">
+  <div class="toolbar">
+    <div class="search">
+      <span class="ico">🔍</span>
+      <input id="q" type="search" autocomplete="off" placeholder="搜宠物名，如「金毛」「橘猫」「二哈」">
+      <button class="clr" id="clr" type="button" aria-label="清空">✕</button>
+    </div>
+    <div class="chips" id="chips">
+      <button class="chip on" data-sp="all" type="button"><span>全部</span><b>10</b></button>
+      <button class="chip" data-sp="cat" type="button"><span>🐱 猫</span><b>5</b></button>
+      <button class="chip" data-sp="dog" type="button"><span>🐶 狗</span><b>4</b></button>
+      <button class="chip" data-sp="rabbit" type="button"><span>🐰 兔</span><b>1</b></button>
+    </div>
+  </div>
+
+  <div class="count" id="count"></div>
+
+  <div class="grid" id="grid">
+    <a class="card" href="pets/ragdoll/index.html" target="_blank" rel="noopener" data-sp="cat" data-name="布偶猫" data-key="布偶 仙女猫 ragdoll 布偶猫">
+      <div class="thumb"><img src="pets/ragdoll/cover.jpg" alt="布偶猫"><span class="sp">猫</span></div>
+      <div class="body">
+        <h3><span>🎀 布偶猫</span></h3>
+        <p><span>抱起就融化的一团云朵，长得仙，性格像狗。</span></p>
+        <div class="go"><span>打开图鉴</span><span>→</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="pets/maine/index.html" target="_blank" rel="noopener" data-sp="cat" data-name="缅因猫" data-key="缅因 巨猫 maine coon 缅因猫">
+      <div class="thumb"><img src="pets/maine/cover.jpg" alt="缅因猫"><span class="sp">猫</span></div>
+      <div class="body">
+        <h3><span>🦁 缅因猫</span></h3>
+        <p><span>家里的温柔巨无霸，一只顶别人两只大。</span></p>
+        <div class="go"><span>打开图鉴</span><span>→</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="pets/lihua/index.html" target="_blank" rel="noopener" data-sp="cat" data-name="狸花猫" data-key="狸花 中华田园猫 土猫 lihua 狸花猫">
+      <div class="thumb"><img src="pets/lihua/cover.jpg" alt="狸花猫"><span class="sp">猫</span></div>
+      <div class="body">
+        <h3><span>🐯 狸花猫</span></h3>
+        <p><span>中国土生土长的战神，虎斑一披就自带气场。</span></p>
+        <div class="go"><span>打开图鉴</span><span>→</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="pets/british/index.html" target="_blank" rel="noopener" data-sp="cat" data-name="英短蓝猫" data-key="英短 蓝猫 蓝胖子 british shorthair 英短蓝猫">
+      <div class="thumb"><img src="pets/british/cover.jpg" alt="英短蓝猫"><span class="sp">猫</span></div>
+      <div class="body">
+        <h3><span>🫐 英短蓝猫</span></h3>
+        <p><span>一张圆脸的灰色沙发垫，安静、好养、掉毛多。</span></p>
+        <div class="go"><span>打开图鉴</span><span>→</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="pets/orange/index.html" target="_blank" rel="noopener" data-sp="cat" data-name="橘猫" data-key="橘 大橘 黄猫 orange 橘猫">
+      <div class="thumb"><img src="pets/orange/cover.jpg" alt="橘猫"><span class="sp">猫</span></div>
+      <div class="body">
+        <h3><span>🍊 橘猫</span></h3>
+        <p><span>十只橘猫九只胖，还有一只在路上。</span></p>
+        <div class="go"><span>打开图鉴</span><span>→</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="pets/husky/index.html" target="_blank" rel="noopener" data-sp="dog" data-name="哈士奇" data-key="二哈 雪橇犬 husky 哈士奇">
+      <div class="thumb"><img src="pets/husky/cover.jpg" alt="哈士奇"><span class="sp dog">狗</span></div>
+      <div class="body">
+        <h3><span>🐺 哈士奇</span></h3>
+        <p><span>拆家表演艺术家，长得凶，活得憨。</span></p>
+        <div class="go"><span>打开图鉴</span><span>→</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="pets/golden/index.html" target="_blank" rel="noopener" data-sp="dog" data-name="金毛" data-key="金毛寻回犬 大金毛 golden retriever 金毛">
+      <div class="thumb"><img src="pets/golden/cover.jpg" alt="金毛"><span class="sp dog">狗</span></div>
+      <div class="body">
+        <h3><span>🦮 金毛</span></h3>
+        <p><span>自带阳光的大暖男，对谁都热情，包括小偷。</span></p>
+        <div class="go"><span>打开图鉴</span><span>→</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="pets/samoyed/index.html" target="_blank" rel="noopener" data-sp="dog" data-name="萨摩耶" data-key="萨摩 微笑天使 samoyed 萨摩耶">
+      <div class="thumb"><img src="pets/samoyed/cover.jpg" alt="萨摩耶"><span class="sp dog">狗</span></div>
+      <div class="body">
+        <h3><span>☁️ 萨摩耶</span></h3>
+        <p><span>笑得像块棉花糖，掉毛也像下雪。</span></p>
+        <div class="go"><span>打开图鉴</span><span>→</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="pets/corgi/index.html" target="_blank" rel="noopener" data-sp="dog" data-name="柯基" data-key="威尔士柯基 短腿 corgi 柯基">
+      <div class="thumb"><img src="pets/corgi/cover.jpg" alt="柯基"><span class="sp dog">狗</span></div>
+      <div class="body">
+        <h3><span>🍞 柯基</span></h3>
+        <p><span>四条小短腿，一个面包臀，走路哒哒响。</span></p>
+        <div class="go"><span>打开图鉴</span><span>→</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="pets/lop/index.html" target="_blank" rel="noopener" data-sp="rabbit" data-name="垂耳兔" data-key="荷兰垂耳兔 兔子 rabbit lop 垂耳兔">
+      <div class="thumb"><img src="pets/lop/cover.jpg" alt="垂耳兔"><span class="sp rabbit">兔</span></div>
+      <div class="body">
+        <h3><span>🐰 垂耳兔</span></h3>
+        <p><span>两片耳朵垂下来，安静到不像活物。</span></p>
+        <div class="go"><span>打开图鉴</span><span>→</span></div>
+      </div>
+    </a>
+  </div>
+
+  <div class="empty" id="empty">
+    <div class="big">🫧</div>
+    <div>没找到这只小家伙，换个名字试试？</div>
+  </div>
+
+  <div class="pager" id="pager"></div>
+</main>
+
+<footer>
+  <div class="cute">🐾 宠物百科 · 所有毛孩子的云吸入口 🐾</div>
+  <div><span>页面图片仅作科普展示 · 饲养信息仅供参考，请以专业机构与兽医意见为准</span></div>
+</footer>
+
+<script>
+(function(){
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var grid = document.getElementById('grid');
+  var pager = document.getElementById('pager');
+  var count = document.getElementById('count');
+  var empty = document.getElementById('empty');
+  var input = document.getElementById('q');
+  var clr = document.getElementById('clr');
+  var chips = document.getElementById('chips');
+  var state = { q:'', sp:'all', page:1, size:6 };
+
+  function hits(card){
+    if(state.sp !== 'all' && card.dataset.sp !== state.sp) return false;
+    if(!state.q) return true;
+    return (card.dataset.key || '').toLowerCase().indexOf(state.q) > -1;
+  }
+
+  function render(){
+    var list = cards.filter(hits);
+    var pages = Math.max(1, Math.ceil(list.length / state.size));
+    if(state.page > pages) state.page = pages;
+    if(state.page < 1) state.page = 1;
+
+    cards.forEach(function(c){ c.style.display = 'none'; });
+    var start = (state.page - 1) * state.size;
+    list.slice(start, start + state.size).forEach(function(c, i){
+      c.style.display = 'flex';
+      c.style.animation = 'none';
+      void c.offsetWidth;
+      c.style.animation = 'pop .4s ease both';
+      c.style.animationDelay = (i * 45) + 'ms';
+    });
+
+    count.innerHTML = '<span>共 <b>' + list.length + '</b> 个图鉴</span>' +
+                      '<span>第 ' + state.page + ' / ' + pages + ' 页 · 每页 ' + state.size + ' 个</span>';
+
+    empty.classList.toggle('on', list.length === 0);
+
+    pager.innerHTML = '';
+    if(list.length === 0) return;
+
+    function mk(label, page, disabled, active, title){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.innerHTML = '<span>' + label + '</span>';
+      if(title) b.title = title;
+      if(active) b.className = 'on';
+      b.disabled = !!disabled;
+      b.addEventListener('click', function(){ state.page = page; render(); });
+      return b;
+    }
+
+    pager.appendChild(mk('‹ 上一页', state.page - 1, state.page === 1, false, '上一页'));
+    for(var p = 1; p <= pages; p++){
+      pager.appendChild(mk(String(p), p, false, p === state.page));
+    }
+    pager.appendChild(mk('下一页 ›', state.page + 1, state.page === pages, false, '下一页'));
+  }
+
+  var timer = null;
+  input.addEventListener('input', function(){
+    state.q = input.value.trim().toLowerCase();
+    clr.classList.toggle('on', input.value.length > 0);
+    clearTimeout(timer);
+    timer = setTimeout(function(){ state.page = 1; render(); }, 120);
+  });
+
+  clr.addEventListener('click', function(){
+    input.value = '';
+    state.q = '';
+    clr.classList.remove('on');
+    state.page = 1;
+    render();
+    input.focus();
+  });
+
+  chips.addEventListener('click', function(e){
+    var b = e.target.closest('.chip');
+    if(!b) return;
+    Array.prototype.forEach.call(chips.querySelectorAll('.chip'), function(x){ x.classList.remove('on'); });
+    b.classList.add('on');
+    state.sp = b.dataset.sp;
+    state.page = 1;
+    render();
+  });
+
+  document.getElementById('lucky').addEventListener('click', function(){
+    var pick = cards[Math.floor(Math.random() * cards.length)];
+    window.open(pick.getAttribute('href'), '_blank', 'noopener');
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

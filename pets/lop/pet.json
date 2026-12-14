@@ -1,0 +1,15 @@
+{
+  "name": "垂耳兔",
+  "species": "rabbit",
+  "emoji": "🐰",
+  "tagline": "两片耳朵垂下来，安静到不像活物。",
+  "alias": [
+    "荷兰垂耳兔",
+    "兔子",
+    "rabbit",
+    "lop"
+  ],
+  "order": 100,
+  "page": "index.html",
+  "cover": "cover.jpg"
+}

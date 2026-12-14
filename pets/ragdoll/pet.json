@@ -1,0 +1,14 @@
+{
+  "name": "布偶猫",
+  "species": "cat",
+  "emoji": "🎀",
+  "tagline": "抱起就融化的一团云朵，长得仙，性格像狗。",
+  "alias": [
+    "布偶",
+    "仙女猫",
+    "ragdoll"
+  ],
+  "order": 10,
+  "page": "index.html",
+  "cover": "cover.jpg"
+}
