@@ -98,7 +98,11 @@ python scripts/build_hub.py
 
 ## 部署
 
-推到 GitHub，仓库 Settings → Pages，Source 选 `main` 分支根目录，等一两分钟即可访问 `https://<用户名>.github.io/<仓库名>/`。
+仓库自带 `.github/workflows/deploy-pages.yml`，**推到 `main` 就自动部署到 GitHub Pages**，不需要在 Settings 里配置：工作流第一次运行时会自己开启 Pages（`configure-pages` 的 `enablement: true`）。
+
+- 线上地址：`https://<用户名>.github.io/<仓库名>/`
+- 每次 push 会重新上传整站，图鉴页和首页一起更新
+- 也可以去 Actions 页面点 `Run workflow` 手动触发
 
 整个站是纯静态的，Vercel / Netlify / Cloudflare Pages 拖进去也能直接跑，不需要任何构建配置。
 
