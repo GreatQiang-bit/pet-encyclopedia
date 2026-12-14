@@ -1,0 +1,17 @@
+{
+  "name": "边境牧羊犬",
+  "species": "dog",
+  "emoji": "🐕",
+  "tagline": "狗界第一学霸，精力旺盛，会看你的眼色行事。",
+  "alias": [
+    "边牧",
+    "边境牧羊犬",
+    "边境",
+    "柯利牧羊犬",
+    "border collie",
+    "collie"
+  ],
+  "order": 110,
+  "page": "index.html",
+  "cover": "cover.jpg"
+}
