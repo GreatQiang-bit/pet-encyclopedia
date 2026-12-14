@@ -82,6 +82,20 @@ def check(d):
     if not re.search(r"<title>\s*\S[^<]*</title>", html):
         errs.append("页面没有标题")
 
+    # 模板是布偶猫的示例页，最容易漏改的就是左上角标题和正文里的「布偶猫」
+    logo = re.search(r'class="logo cute">.*?<span>([^<]*)</span>', html, re.S)
+    logo_txt = logo.group(1).strip() if logo else ""
+    if meta.get("name") and meta["name"] not in logo_txt:
+        errs.append("左上角标题是「%s」，没有写宠物名「%s」" % (logo_txt or "?", meta.get("name")))
+    title = re.search(r"<title>([^<]*)</title>", html)
+    if meta.get("name") and title and meta["name"] not in title.group(1):
+        warns.append("浏览器标签标题里没有宠物名「%s」" % meta.get("name"))
+    visible = re.sub(r"<!--.*?-->|<script.*?</script>|<style.*?</style>", "", html, flags=re.S)
+    if meta.get("name") and "布偶" not in meta["name"] and "布偶" in visible:
+        errs.append("页面文字里还留着「布偶」")
+    if meta.get("species") and meta["species"] != "cat" and re.search(r"喵", visible):
+        warns.append("非猫页面的文字里还有「喵」")
+
     left = sorted(set(re.findall(r"\{\{[A-Z0-9_*]+\}\}", html)))
     if left:
         errs.append("页面里有没替换的占位符：" + ", ".join(left))
